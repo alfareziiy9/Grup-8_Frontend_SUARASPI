@@ -1,6 +1,4 @@
-import { apiClient, getStoredToken } from "./apiClient";
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+import { apiClient, API_BASE_URL, getStoredToken } from "./apiClient";
 
 const buildQuery = (params = {}) => {
   const sp = new URLSearchParams();
@@ -53,6 +51,9 @@ export const familyService = {
       method: "GET",
       headers: token ? { Authorization: `Bearer ${token}` } : {}
     });
+    if (res.status === 401 && token) {
+      window.dispatchEvent(new CustomEvent("auth:unauthorized"));
+    }
     if (!res.ok) {
       let msg = `Gagal mengunduh template (${res.status})`;
       try {
@@ -68,8 +69,10 @@ export const familyService = {
     const a = document.createElement("a");
     a.href = url;
     a.download = format === "csv" ? "template-impor-data-kk-rt.csv" : "template-impor-data-kk-rt.xlsx";
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   },
 
   previewImport: (file, updateExisting = false) => {

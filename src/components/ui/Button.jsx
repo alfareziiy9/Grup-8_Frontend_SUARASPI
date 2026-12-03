@@ -2,13 +2,15 @@ import { Loader2 } from "lucide-react";
 
 const VARIANT_CLASSES = {
   primary:
-    "bg-emerald-700 text-white border border-emerald-700 hover:bg-emerald-800 hover:border-emerald-800 focus-visible:ring-emerald-700",
+    "bg-[#0b4d36] text-white border border-[#0b4d36] hover:bg-[#083d2a] hover:border-[#083d2a] focus-visible:ring-[#0b4d36]",
+  accent:
+    "bg-[#e59f24] text-[#142a21] font-bold border border-[#e59f24] hover:bg-[#d18e19] hover:border-[#d18e19] focus-visible:ring-[#e59f24]",
   secondary:
-    "bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 focus-visible:ring-emerald-700",
+    "bg-[#e7f4ed] text-[#0b4d36] border border-[#cbe3d6] hover:bg-[#d8ede2] focus-visible:ring-[#0b4d36]",
   outline:
-    "bg-white text-slate-800 border border-slate-300 hover:bg-slate-50 hover:border-slate-400 focus-visible:ring-slate-500",
+    "bg-white text-[#0f261f] border border-[#d5e3db] hover:bg-[#f4faf7] hover:border-[#b7d0c2] focus-visible:ring-[#0b4d36]",
   ghost:
-    "bg-transparent text-slate-700 border border-transparent hover:bg-slate-100 focus-visible:ring-slate-500",
+    "bg-transparent text-[#244237] border border-transparent hover:bg-[#e7f4ed] focus-visible:ring-[#0b4d36]",
   danger:
     "bg-rose-700 text-white border border-rose-700 hover:bg-rose-800 hover:border-rose-800 focus-visible:ring-rose-700",
   "danger-outline":
@@ -16,9 +18,9 @@ const VARIANT_CLASSES = {
 };
 
 const SIZE_CLASSES = {
-  sm: "min-h-10 px-3.5 py-2 text-sm rounded-md gap-1.5",
-  md: "min-h-11 px-4 py-2.5 text-sm sm:text-base rounded-md gap-2",
-  lg: "min-h-12 px-5 py-3 text-base rounded-md gap-2"
+  sm: "min-h-10 px-3.5 py-2 text-sm rounded-xl gap-1.5",
+  md: "min-h-11 px-4 py-2.5 text-sm sm:text-base rounded-xl gap-2",
+  lg: "min-h-12 px-5 py-3 text-base rounded-xl gap-2"
 };
 
 export function Button({

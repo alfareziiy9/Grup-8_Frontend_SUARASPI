@@ -1,191 +1,96 @@
-import { Mail, MapPin, Phone, MessageCircle, Calendar } from "lucide-react";
+import { Mail, Phone, Smartphone } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useRtProfile } from "../../context/RtProfileContext";
-import { buildFooterCopyright, formatKelurahanAbbr } from "../../utils/formatters";
+import { buildFooterCopyright } from "../../utils/formatters";
 
 export function Footer({ navigate }) {
   const { isAuthenticated, isAdmin } = useAuth();
   const { profile } = useRtProfile();
+  const portalName = (profile.portal_name || "SUARASPI").trim();
   const cleanPhoneHref = profile.contact_phone
     ? `tel:${String(profile.contact_phone).replace(/[^+\d]/g, "")}`
     : "";
 
+  const areaLine = [profile.rt_label, profile.kelurahan, profile.kecamatan, profile.kota]
+    .filter(Boolean)
+    .join(", ");
+
   return (
-    <footer className="bg-emerald-950 text-slate-200 border-t border-emerald-900 mt-auto">
-      <div className="app-container py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* Identitas Portal & Logo Pojok Kiri */}
-        <div className="lg:col-span-5 space-y-3.5">
-          <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-lg bg-white p-1.5 flex items-center justify-center shrink-0">
-              <img
-                src="/images/logo-suaraspi.png"
-                alt={profile.portal_name || "SUARASPI"}
-                className="w-full h-full object-contain"
-              />
-            </div>
-            <div className="leading-tight">
-              {profile.portal_name && profile.portal_name.trim().toUpperCase() !== "SUARASPI" ? (
-                <>
-                  <span className="block text-base font-extrabold tracking-tight text-slate-100">
-                    {profile.portal_name}
-                  </span>
-                  <span className="block text-sm text-emerald-300 font-semibold mt-0.5">
-                    {profile.rt_label} · {formatKelurahanAbbr(profile.kelurahan)}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className="block text-base font-extrabold tracking-tight text-slate-100">
-                    {profile.rt_label}
-                  </span>
-                  <span className="block text-sm text-emerald-300 font-semibold mt-0.5">
-                    {formatKelurahanAbbr(profile.kelurahan)}, {profile.kota}
-                  </span>
-                </>
-              )}
-            </div>
+    <footer className="bg-[#e7f4ed] border-t border-[#d3e7dc] text-[#173329] mt-auto">
+      <div className="app-container py-10 flex flex-col md:flex-row md:justify-between md:items-start gap-8">
+        {/* Kiri: Identitas Portal */}
+        <div className="max-w-md space-y-3">
+          <div className="text-lg font-extrabold tracking-tight text-[#0b4d36]">
+            {portalName}
           </div>
-
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-md">
-            Layanan resmi aspirasi warga, informasi rapat RT, dan administrasi keluarga{" "}
-            {profile.rt_label} {profile.kelurahan}.
+          <p className="text-sm text-[#436055] leading-relaxed">
+            {`Portal pelaporan warga, aspirasi lingkungan, dan pelayanan administrasi pengurus ${areaLine}.`}
           </p>
-
-          {profile.meeting_schedule_note && (
-            <p className="text-sm text-slate-300 flex items-start gap-2.5 pt-1 leading-relaxed">
-              <Calendar className="w-4 h-4 text-emerald-300 shrink-0 mt-1" />
-              <span>{profile.meeting_schedule_note}</span>
-            </p>
-          )}
+          <div className="pt-1">
+            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#d3ebde] text-[#0b4d36] text-xs font-bold">
+              RT Guyub, Tanggap &amp; Terbuka
+            </span>
+          </div>
         </div>
 
-        {/* Kolom 1: Menu Layanan */}
-        <div className="lg:col-span-3">
-          <h4 className="text-sm font-bold text-slate-100 uppercase tracking-wider mb-4">
-            Menu Layanan
-          </h4>
-          <ul className="space-y-2.5 text-sm sm:text-base text-slate-300">
-            {isAuthenticated ? (
-              <>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigate(isAdmin ? "admin" : "portal")}
-                    className="text-left hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer"
-                  >
-                    {isAdmin ? "Dashboard Pengurus RT" : "Portal Warga"}
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigate("home", { view: "public" })}
-                    className="text-left hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer"
-                  >
-                    Ringkasan Publik
-                  </button>
-                </li>
-              </>
-            ) : (
-              <li>
-                <button
-                  type="button"
-                  onClick={() => navigate("home")}
-                  className="text-left hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer"
-                >
-                  Beranda
-                </button>
-              </li>
-            )}
-            {!isAdmin && (
-              <li>
-                <button
-                  type="button"
-                  onClick={() => navigate("submit")}
-                  className="text-left hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer"
-                >
-                  Kirim Laporan / Surat
-                </button>
-              </li>
-            )}
-            <li>
-              <button
-                type="button"
-                onClick={() => navigate("reports")}
-                className="text-left hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer"
-              >
-                Laporan Publik
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => navigate("activities")}
-                className="text-left hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer"
-              >
-                Info &amp; Rapat RT
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => navigate("track")}
-                className="text-left hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer"
-              >
-                Lacak Kode Tiket
-              </button>
-            </li>
-          </ul>
-        </div>
-
-        {/* Kolom 2: Kontak Sekretariat RT */}
-        <div className="lg:col-span-4">
-          <h4 className="text-sm font-bold text-slate-100 uppercase tracking-wider mb-4">
-            Kontak Sekretariat {profile.rt_label}
-          </h4>
-          <ul className="space-y-3 text-sm sm:text-base text-slate-300">
-            <li className="font-semibold text-slate-100">
-              Ketua RT: {profile.ketua_rt_name}
-            </li>
-            <li className="flex items-start gap-2.5">
-              <MapPin className="w-4 h-4 text-emerald-300 shrink-0 mt-1" />
-              <span>{profile.sekretariat_address}</span>
-            </li>
+        {/* Kanan: Kontak & Hotline */}
+        <div className="md:min-w-[260px] space-y-3">
+          <h4 className="text-sm font-extrabold text-[#0b4d36]">Kontak &amp; Hotline</h4>
+          <ul className="space-y-2.5 text-sm text-[#2d4a3f]">
             {profile.contact_phone && (
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-emerald-300 shrink-0" />
-                <a
-                  href={cleanPhoneHref}
-                  className="hover:text-white hover:underline underline-offset-4"
-                >
-                  WA / Telepon: {profile.contact_phone}
+                <Phone className="w-4 h-4 text-[#0b4d36] shrink-0" />
+                <a href={cleanPhoneHref} className="hover:underline underline-offset-4">
+                  {profile.contact_phone}
                 </a>
               </li>
             )}
+            <li className="flex items-center gap-2.5">
+              <Smartphone className="w-4 h-4 text-[#0b4d36] shrink-0" />
+              <span>{profile.whatsapp_group_name || `WhatsApp Pengurus ${profile.rt_label}`}</span>
+            </li>
             {profile.contact_email && (
               <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-emerald-300 shrink-0" />
+                <Mail className="w-4 h-4 text-[#0b4d36] shrink-0" />
                 <a
                   href={`mailto:${profile.contact_email}`}
-                  className="hover:text-white hover:underline underline-offset-4 break-all"
+                  className="hover:underline underline-offset-4 break-all"
                 >
                   {profile.contact_email}
                 </a>
-              </li>
-            )}
-            {profile.whatsapp_group_name && (
-              <li className="flex items-center gap-2.5">
-                <MessageCircle className="w-4 h-4 text-emerald-300 shrink-0" />
-                <span>Grup Info: {profile.whatsapp_group_name}</span>
               </li>
             )}
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-emerald-900 py-5">
-        <div className="app-container text-sm text-slate-300">
+      {/* Bottom Copyright & Links */}
+      <div className="border-t border-[#d3e7dc]">
+        <div className="app-container py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#526a61]">
           <p>{buildFooterCopyright(profile)}</p>
+          <div className="flex flex-wrap items-center gap-5 font-medium">
+            <button
+              type="button"
+              onClick={() => navigate("activities")}
+              className="hover:text-[#0b4d36] hover:underline underline-offset-4 cursor-pointer"
+            >
+              Info &amp; Rapat RT
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate(isAuthenticated && isAdmin ? "admin" : "portal")}
+              className="hover:text-[#0b4d36] hover:underline underline-offset-4 cursor-pointer"
+            >
+              {isAuthenticated && isAdmin ? "Dashboard RT" : "Portal Warga"}
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("transparency")}
+              className="hover:text-[#0b4d36] hover:underline underline-offset-4 cursor-pointer"
+            >
+              Transparansi
+            </button>
+          </div>
         </div>
       </div>
     </footer>

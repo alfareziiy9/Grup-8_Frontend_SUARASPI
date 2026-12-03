@@ -251,12 +251,26 @@ export function ReportDetailContent({
               <Share2 className="w-4 h-4" />
               Bagikan ke WA
             </Button>
-            {onUpvote && (
-              <Button variant="primary" size="sm" loading={upvoting} onClick={onUpvote}>
-                <ThumbsUp className="w-4 h-4" />
-                Dukung ({report.upvotes || 0})
-              </Button>
-            )}
+            {onUpvote && (() => {
+              const isUpvoted = Boolean(report.upvoted_by_me);
+              return (
+                <Button
+                  variant={isUpvoted ? "outline" : "primary"}
+                  size="sm"
+                  aria-pressed={isUpvoted}
+                  loading={upvoting}
+                  onClick={onUpvote}
+                >
+                  <ThumbsUp
+                    className="w-4 h-4"
+                    fill={isUpvoted ? "currentColor" : "none"}
+                  />
+                  {isUpvoted
+                    ? `Didukung (${report.upvotes || 0})`
+                    : `Dukung (${report.upvotes || 0})`}
+                </Button>
+              );
+            })()}
           </div>
         </div>
       )}

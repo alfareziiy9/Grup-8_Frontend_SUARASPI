@@ -332,6 +332,10 @@ export function AdminFamiliesTab({ onStatsUpdate }) {
 
   const handleLinkUser = async (e) => {
     e.preventDefault();
+    if (!linkMemberId) {
+      showToast("Pilih anggota keluarga yang akan ditautkan.", "error");
+      return;
+    }
     setLinking(true);
     try {
       await familyService.linkUser(
@@ -1157,6 +1161,7 @@ export function AdminFamiliesTab({ onStatsUpdate }) {
             label="Pilih Anggota Keluarga"
             value={linkMemberId}
             onChange={(e) => setLinkMemberId(e.target.value)}
+            required
           >
             <option value="">-- Pilih Anggota Keluarga --</option>
             {(linkModalFamily?.members || [])
@@ -1171,7 +1176,11 @@ export function AdminFamiliesTab({ onStatsUpdate }) {
             <Button variant="outline" onClick={() => setLinkModalFamily(null)}>
               Batal
             </Button>
-            <Button type="submit" loading={linking}>
+            <Button
+              type="submit"
+              loading={linking}
+              disabled={(linkModalFamily?.members || []).filter((m) => !m.user_id).length === 0}
+            >
               Tautkan Akun
             </Button>
           </div>

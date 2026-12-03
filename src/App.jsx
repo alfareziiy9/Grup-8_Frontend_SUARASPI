@@ -32,6 +32,9 @@ const LoginPage = lazy(() =>
 const AdminDashboardPage = lazy(() =>
   import("./features/admin/AdminDashboardPage").then((m) => ({ default: m.AdminDashboardPage }))
 );
+const TransparencyPage = lazy(() =>
+  import("./features/transparency/TransparencyPage").then((m) => ({ default: m.TransparencyPage }))
+);
 
 const PATH_TO_PAGE = {
   "/": "home",
@@ -40,6 +43,7 @@ const PATH_TO_PAGE = {
   "/kirim": "submit",
   "/lacak": "track",
   "/kegiatan": "activities",
+  "/transparansi": "transparency",
   "/warga": "portal",
   "/login": "login",
   "/admin": "admin"
@@ -51,13 +55,14 @@ const PAGE_TO_PATH = {
   submit: "/kirim",
   track: "/lacak",
   activities: "/kegiatan",
+  transparency: "/transparansi",
   portal: "/warga",
   login: "/login",
   admin: "/admin"
 };
 
 const resolveRouteFromLocation = () => {
-  const path = window.location.pathname.toLowerCase();
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, "") || "/";
   const page = PATH_TO_PAGE[path] || "home";
   const params = new URLSearchParams(window.location.search);
   const code = params.get("code") || "";
@@ -101,22 +106,30 @@ function AppShell() {
   useEffect(() => {
     if (loadingAuth || !isAuthenticated) return;
     const defaultPage = isAdmin ? "admin" : "portal";
+    const hasValidRedirect =
+      currentPage === "login" &&
+      routeParams.redirect &&
+      Object.hasOwn(PAGE_TO_PATH, routeParams.redirect) &&
+      routeParams.redirect !== "login" &&
+      (routeParams.redirect !== "admin" || isAdmin);
+    const targetPage = hasValidRedirect ? routeParams.redirect : defaultPage;
     const isExplicitPublicHome = currentPage === "home" && routeParams.view === "public";
     if ((currentPage === "home" && !isExplicitPublicHome) || currentPage === "login") {
-      const targetPath = PAGE_TO_PATH[defaultPage] || "/warga";
+      const targetPath = PAGE_TO_PATH[targetPage] || "/warga";
       if (window.location.pathname + window.location.search !== targetPath) {
         window.history.replaceState({}, "", targetPath);
       }
-      setCurrentPage(defaultPage);
+      setCurrentPage(targetPage);
       setRouteParams({});
     }
-  }, [loadingAuth, isAuthenticated, isAdmin, currentPage, routeParams.view]);
+  }, [loadingAuth, isAuthenticated, isAdmin, currentPage, routeParams.view, routeParams.redirect]);
 
   const navigate = useCallback((destination, params = {}) => {
+    const safeDest = Object.hasOwn(PAGE_TO_PATH, destination) ? destination : "home";
     const basePath =
-      destination === "home" && params.view === "public"
+      safeDest === "home" && params.view === "public"
         ? "/beranda"
-        : PAGE_TO_PATH[destination] || "/";
+        : PAGE_TO_PATH[safeDest] || "/";
     const search = new URLSearchParams();
     if (params.code) search.set("code", params.code);
     if (params.tab) search.set("tab", params.tab);
@@ -129,14 +142,16 @@ function AppShell() {
       window.history.pushState({}, "", targetUrl);
     }
 
-    setCurrentPage(destination);
+    setCurrentPage(safeDest);
     setRouteParams(params);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
+  const showAdminShell = currentPage === "admin" && isAdmin && !loadingAuth;
+
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar currentPage={currentPage} navigate={navigate} />
+      {!showAdminShell && <Navbar currentPage={currentPage} navigate={navigate} />}
 
       <main className="flex-1">
         <Suspense fallback={<PageLoader />}>
@@ -147,6 +162,7 @@ function AppShell() {
             <TrackReportPage initialCode={routeParams.code || ""} navigate={navigate} />
           )}
           {currentPage === "activities" && <ActivitiesPage navigate={navigate} />}
+          {currentPage === "transparency" && <TransparencyPage navigate={navigate} />}
           {currentPage === "portal" && (
             <CitizenPortalPage initialTab={routeParams.tab || "family"} navigate={navigate} />
           )}
@@ -161,7 +177,7 @@ function AppShell() {
         </Suspense>
       </main>
 
-      <Footer navigate={navigate} />
+      {!showAdminShell && <Footer navigate={navigate} />}
     </div>
   );
 }

@@ -65,9 +65,11 @@ export function AuthProvider({ children }) {
         const res = await authService.getProfile();
         setUser(res.data);
         refreshNotifications();
-      } catch {
-        clearStoredToken();
-        setUser(null);
+      } catch (err) {
+        if ([401, 403, 404].includes(err?.status)) {
+          clearStoredToken();
+          setUser(null);
+        }
       } finally {
         setLoadingAuth(false);
       }

@@ -5,6 +5,7 @@ import { formatDateTime, formatFileSize } from "../../utils/formatters";
 
 export function ReportBeforeAfterGallery({ reportId = null, trackingCode = null, photos = [] }) {
   const [resolvedUrls, setResolvedUrls] = useState({});
+  const [failedIds, setFailedIds] = useState({});
   const [zoomPhoto, setZoomPhoto] = useState(null);
 
   const beforePhotos = (photos || []).filter((p) => p.phase === "before");
@@ -33,10 +34,13 @@ export function ReportBeforeAfterGallery({ reportId = null, trackingCode = null,
       );
       if (!cancelled) {
         const nextMap = {};
+        const nextFailed = {};
         entries.forEach(([id, url]) => {
           if (url) nextMap[id] = url;
+          else nextFailed[id] = true;
         });
         setResolvedUrls(nextMap);
+        setFailedIds(nextFailed);
       }
     };
 
@@ -45,6 +49,18 @@ export function ReportBeforeAfterGallery({ reportId = null, trackingCode = null,
       cancelled = true;
     };
   }, [photos, reportId, trackingCode]);
+
+  useEffect(() => {
+    if (!zoomPhoto) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        setZoomPhoto(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown, true);
+    return () => window.removeEventListener("keydown", handleKeyDown, true);
+  }, [zoomPhoto]);
 
   if (beforePhotos.length === 0 && afterPhotos.length === 0) {
     return null;
@@ -57,13 +73,16 @@ export function ReportBeforeAfterGallery({ reportId = null, trackingCode = null,
 
   const renderPhotoCard = (photo, label) => {
     const src = getPhotoSrc(photo);
+    const hasFailed = !src && Boolean(failedIds[photo.id]);
     return (
       <button
         key={photo.id}
         type="button"
         onClick={() => src && setZoomPhoto({ ...photo, src, label })}
         disabled={!src}
-        className="group relative rounded-lg overflow-hidden border border-slate-200 bg-slate-100 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 cursor-pointer disabled:cursor-wait"
+        className={`group relative rounded-lg overflow-hidden border border-slate-200 bg-slate-100 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 cursor-pointer ${
+          hasFailed ? "disabled:cursor-not-allowed" : "disabled:cursor-wait"
+        }`}
       >
         {src ? (
           <img
@@ -74,7 +93,7 @@ export function ReportBeforeAfterGallery({ reportId = null, trackingCode = null,
           />
         ) : (
           <div className="w-full h-44 flex items-center justify-center text-sm text-slate-600">
-            Memuat foto...
+            {hasFailed ? "Gagal memuat foto" : "Memuat foto..."}
           </div>
         )}
         <div className="px-3 py-2 bg-white border-t border-slate-200 flex items-center justify-between gap-2 text-xs sm:text-sm text-slate-700">

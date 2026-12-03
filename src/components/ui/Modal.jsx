@@ -1,11 +1,18 @@
-import { useEffect } from "react";
+import { useEffect, useId, useRef } from "react";
 import { X } from "lucide-react";
 
 export function Modal({ isOpen, onClose, title, subtitle, children, size = "lg" }) {
+  const titleId = useId();
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!isOpen) return undefined;
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") onCloseRef.current?.();
     };
     window.addEventListener("keydown", handleKeyDown);
     document.body.style.overflow = "hidden";
@@ -13,7 +20,7 @@ export function Modal({ isOpen, onClose, title, subtitle, children, size = "lg" 
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -30,6 +37,7 @@ export function Modal({ isOpen, onClose, title, subtitle, children, size = "lg" 
       onClick={onClose}
       role="dialog"
       aria-modal="true"
+      aria-labelledby={titleId}
     >
       <div
         className={`w-full ${sizeClass} bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden max-h-[90vh] flex flex-col`}
@@ -37,7 +45,7 @@ export function Modal({ isOpen, onClose, title, subtitle, children, size = "lg" 
       >
         <div className="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-slate-200 bg-white">
           <div className="min-w-0">
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 leading-snug">{title}</h3>
+            <h3 id={titleId} className="text-lg sm:text-xl font-bold text-slate-900 leading-snug">{title}</h3>
             {subtitle && <p className="text-sm text-slate-600 mt-0.5">{subtitle}</p>}
           </div>
           <button

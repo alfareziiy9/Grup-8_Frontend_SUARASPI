@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
 export function Input({
   label,
@@ -11,7 +11,8 @@ export function Input({
   className = "",
   ...props
 }) {
-  const inputId = id || props.name;
+  const fallbackId = useId();
+  const inputId = id || props.name || fallbackId;
   const [visible, setVisible] = useState(false);
   const canToggle = showPasswordToggle && type === "password";
   const resolvedType = canToggle && visible ? "text" : type;
@@ -23,9 +24,6 @@ export function Input({
           {label}
           {required && <span className="text-rose-600 ml-1" aria-hidden="true">*</span>}
         </label>
-      )}
-      {!error && hint && (
-        <p className="text-sm text-slate-600 leading-snug">{hint}</p>
       )}
       <div className="relative">
         <input
@@ -50,6 +48,9 @@ export function Input({
           </button>
         )}
       </div>
+      {!error && hint && (
+        <p className="text-xs sm:text-sm text-[#526a61] leading-snug">{hint}</p>
+      )}
       {error && (
         <p role="alert" className="text-sm font-semibold text-rose-700">
           {error}

@@ -1,16 +1,21 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
-  CheckCircle2,
-  Copy,
-  Check,
-  Send,
-  Lock,
-  Globe,
-  FileBadge2,
-  LogIn,
-  UserPlus,
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
   BadgeCheck,
   Camera,
+  Check,
+  CheckCircle2,
+  Copy,
+  EyeOff,
+  FileText,
+  Info,
+  Layers,
+  Lock,
+  LogIn,
+  Send,
+  UserPlus,
   X
 } from "lucide-react";
 import { Card } from "../../components/ui/Card";
@@ -28,7 +33,11 @@ import { useRtProfile } from "../../context/RtProfileContext";
 import { useToast } from "../../context/ToastContext";
 import { sanitizeInput } from "../../utils/sanitize";
 import { validateReportForm } from "../../utils/validators";
-import { LETTER_TYPE_OPTIONS, formatFileSize } from "../../utils/formatters";
+import {
+  LETTER_TYPE_OPTIONS,
+  formatFileSize,
+  formatKelurahanShort
+} from "../../utils/formatters";
 import { compressImageFile } from "../../utils/imageCompressor";
 
 export function SubmitReportPage({ navigate }) {
@@ -37,18 +46,24 @@ export function SubmitReportPage({ navigate }) {
   const { showToast } = useToast();
 
   const [categories, setCategories] = useState([]);
+  const [step, setStep] = useState(2); // 2 = Isi Detail, 3 = Tinjau & Kirim
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState({});
   const [createdReport, setCreatedReport] = useState(null);
   const [copied, setCopied] = useState(false);
   const [photoItems, setPhotoItems] = useState([]);
   const [compressingPhotos, setCompressingPhotos] = useState(false);
+  const photoItemsRef = useRef([]);
+
+  useEffect(() => {
+    photoItemsRef.current = photoItems;
+  }, [photoItems]);
 
   useEffect(() => {
     return () => {
-      photoItems.forEach((p) => URL.revokeObjectURL(p.previewUrl));
+      photoItemsRef.current.forEach((p) => URL.revokeObjectURL(p.previewUrl));
     };
-  }, [photoItems]);
+  }, []);
 
   const handlePhotoPick = async (e) => {
     const selected = Array.from(e.target.files || []);
@@ -67,14 +82,17 @@ export function SubmitReportPage({ navigate }) {
     }
 
     setCompressingPhotos(true);
+    const processed = [];
     try {
-      const processed = [];
       for (const rawFile of toProcess) {
         const result = await compressImageFile(rawFile);
         processed.push(result);
       }
       setPhotoItems((prev) => [...prev, ...processed].slice(0, 2));
     } catch (err) {
+      processed.forEach((p) => {
+        if (p?.previewUrl) URL.revokeObjectURL(p.previewUrl);
+      });
       showToast(err.message || "Gagal memproses foto.", "error");
     } finally {
       setCompressingPhotos(false);
@@ -151,21 +169,22 @@ export function SubmitReportPage({ navigate }) {
     setErrors({});
   };
 
+  const handleCategorySelect = (cat) => {
+    const isCatAdmin = Boolean(cat.requires_identity || cat.default_visibility === "private");
+    setForm((prev) => ({
+      ...prev,
+      category_id: String(cat.id),
+      report_type: isCatAdmin ? "administrasi" : "lingkungan",
+      is_anonymous: isCatAdmin ? false : prev.is_anonymous
+    }));
+    if (errors.category_id) {
+      setErrors((prev) => ({ ...prev, category_id: undefined }));
+    }
+  };
+
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
-    if (name === "category_id") {
-      const picked = categories.find((c) => String(c.id) === String(value));
-      if (picked && (picked.requires_identity || picked.default_visibility === "private")) {
-        setForm((prev) => ({
-          ...prev,
-          category_id: value,
-          report_type: "administrasi",
-          is_anonymous: false
-        }));
-      } else {
-        setForm((prev) => ({ ...prev, category_id: value }));
-      }
-    } else if (name === "letter_type") {
+    if (name === "letter_type") {
       setForm((prev) => ({
         ...prev,
         letter_type: value,
@@ -183,6 +202,24 @@ export function SubmitReportPage({ navigate }) {
     }
   };
 
+  const handleNextToReview = () => {
+    if (isPrivateLetterBlocked) {
+      showToast(
+        "Pengajuan surat pengantar privat mewajibkan akun tertaut Data Induk KK terlebih dahulu.",
+        "error"
+      );
+      return;
+    }
+    const validationErrors = validateReportForm(form);
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      showToast("Mohon lengkapi isian formulir yang bertanda wajib (*).", "error");
+      return;
+    }
+    setStep(3);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (isPrivateLetterBlocked) {
@@ -195,6 +232,7 @@ export function SubmitReportPage({ navigate }) {
     const validationErrors = validateReportForm(form);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      setStep(2);
       showToast("Mohon periksa kembali isian formulir Anda.", "error");
       return;
     }
@@ -220,6 +258,7 @@ export function SubmitReportPage({ navigate }) {
       showToast("Laporan berhasil dikirim dan dicatat.", "success");
       photoItems.forEach((p) => URL.revokeObjectURL(p.previewUrl));
       setPhotoItems([]);
+      setStep(2);
       setForm({
         report_type: "lingkungan",
         letter_type: "",
@@ -256,7 +295,7 @@ export function SubmitReportPage({ navigate }) {
 
   if (loadingAuth) {
     return (
-      <div className="app-container py-10 max-w-2xl space-y-4">
+      <div className="app-container py-10 max-w-3xl space-y-4">
         <Skeleton className="h-9 w-64" />
         <Skeleton className="h-72 w-full" />
       </div>
@@ -268,10 +307,10 @@ export function SubmitReportPage({ navigate }) {
       <div className="app-container py-12 flex justify-center">
         <Card className="max-w-lg w-full p-6 sm:p-8 space-y-5">
           <div className="space-y-2">
-            <h1 className="text-2xl font-extrabold text-slate-900">
+            <h1 className="text-2xl font-extrabold text-[#0f261f]">
               Masuk Terlebih Dahulu untuk Melapor
             </h1>
-            <p className="text-base text-slate-600 leading-relaxed">
+            <p className="text-base text-[#526a61] leading-relaxed">
               Masuk menggunakan Nomor WhatsApp dan password untuk menyampaikan laporan lingkungan
               (tetap tersedia pilihan anonim) maupun pengajuan surat pengantar RT.
             </p>
@@ -297,14 +336,14 @@ export function SubmitReportPage({ navigate }) {
             </Button>
           </div>
 
-          <p className="text-sm text-slate-600 pt-2 border-t border-slate-200">
+          <p className="text-sm text-[#526a61] pt-2 border-t border-[#dceae2]">
             Ingin melihat laporan lingkungan tanpa login?{" "}
             <button
               type="button"
               onClick={() => navigate("reports")}
-              className="font-semibold text-emerald-800 hover:underline underline-offset-4 cursor-pointer"
+              className="font-semibold text-[#0b4d36] hover:underline underline-offset-4 cursor-pointer"
             >
-              Buka Laporan Publik →
+              Buka Papan Aspirasi →
             </button>
           </p>
         </Card>
@@ -312,12 +351,17 @@ export function SubmitReportPage({ navigate }) {
     );
   }
 
+  const kelShort = formatKelurahanShort(profile.kelurahan);
+  const selectedCategoryName =
+    categories.find((c) => String(c.id) === String(form.category_id))?.name || "-";
+
   return (
     <div className="app-container py-8 sm:py-10 max-w-3xl space-y-6">
-      <div className="space-y-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            Buat Laporan atau Pengajuan Surat
+      {/* Header */}
+      <div className="space-y-1">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0f261f] tracking-tight">
+            Sampaikan Laporan Warga
           </h1>
           {user?.family_verified && (
             <Badge variant="success">
@@ -326,323 +370,539 @@ export function SubmitReportPage({ navigate }) {
             </Badge>
           )}
         </div>
-        <p className="text-base text-slate-600">
-          Pilih jenis layanan terlebih dahulu. Nomor WhatsApp Anda selalu dirahasiakan dari tampilan publik.
+        <p className="text-sm text-[#526a61]">
+          {profile.rt_label} {kelShort}
         </p>
       </div>
 
-      {/* Formulir 1 Kolom Fokus (Standar GOV.UK) */}
+      {/* Main Card */}
       <Card className="p-5 sm:p-8 space-y-7">
-        {/* Bagian 1: Pilih Jenis Layanan */}
-        <section className="space-y-3">
-          <h2 className="text-base sm:text-lg font-bold text-slate-900">
-            1. Pilih Jenis Layanan <span className="text-rose-600">*</span>
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <button
-              type="button"
-              onClick={() => handleTypeSwitch("lingkungan")}
-              className={`p-4 rounded-lg border-2 text-left transition-colors cursor-pointer space-y-1.5 ${
-                !isAdministrasi
-                  ? "border-emerald-700 bg-emerald-50/50"
-                  : "border-slate-200 hover:border-slate-300 bg-white"
-              }`}
-            >
-              <div className="flex items-center gap-2 text-base font-bold text-slate-900">
-                <Globe className="w-4 h-4 text-emerald-700 shrink-0" />
-                Laporan Lingkungan (Publik)
-              </div>
-              <p className="text-sm text-slate-600 leading-snug">
-                Jalan, got/sampah, PJU, keamanan, dan fasilitas umum. Tampil terbuka dan boleh anonim.
-              </p>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleTypeSwitch("administrasi")}
-              className={`p-4 rounded-lg border-2 text-left transition-colors cursor-pointer space-y-1.5 ${
-                isAdministrasi
-                  ? "border-emerald-700 bg-emerald-50/50"
-                  : "border-slate-200 hover:border-slate-300 bg-white"
-              }`}
-            >
-              <div className="flex flex-wrap items-center justify-between gap-1.5">
-                <div className="flex items-center gap-2 text-base font-bold text-slate-900">
-                  <FileBadge2 className="w-4 h-4 text-emerald-700 shrink-0" />
-                  Surat Pengantar (Privat)
+        {/* Stepper Header 3 Tahap */}
+        <div className="bg-[#f2faf5] border border-[#dceae2] rounded-xl px-4 py-3 flex items-center justify-between gap-2 sm:gap-3">
+          {[
+            { num: 1, title: "1. Jenis", sub: form.category_id ? "Dipilih" : "Pilih kategori" },
+            { num: 2, title: "2. Detail", sub: step === 2 ? "Aktif" : "Selesai" },
+            { num: 3, title: "3. Tinjau", sub: step === 3 ? "Aktif" : "Kirim" }
+          ].map((item, idx, arr) => {
+            const isDone =
+              (item.num === 1 && Boolean(form.category_id)) ||
+              (item.num === 2 && step === 3);
+            const isActive =
+              (item.num === 1 && !form.category_id && step === 2) ||
+              (item.num === 2 && Boolean(form.category_id) && step === 2) ||
+              (item.num === 3 && step === 3);
+            return (
+              <div key={item.num} className="contents">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span
+                    className={`w-7 h-7 rounded-full text-xs font-extrabold inline-flex items-center justify-center shrink-0 ${
+                      isActive
+                        ? "bg-[#0b4d36] text-white"
+                        : isDone
+                          ? "bg-[#dceee4] text-[#0b4d36]"
+                          : "bg-white border border-[#dceae2] text-[#6b857a]"
+                    }`}
+                  >
+                    {isDone && !isActive ? <Check className="w-3.5 h-3.5" /> : item.num}
+                  </span>
+                  <div className="leading-tight min-w-0">
+                    <div
+                      className={`text-xs font-bold whitespace-nowrap ${
+                        isActive || isDone ? "text-[#0f261f]" : "text-[#6b857a]"
+                      }`}
+                    >
+                      {item.title}
+                    </div>
+                    <div
+                      className={`text-[11px] whitespace-nowrap hidden sm:block ${
+                        isActive ? "font-bold text-[#0b4d36]" : "text-[#6b857a]"
+                      }`}
+                    >
+                      {item.sub}
+                    </div>
+                  </div>
                 </div>
-                {!isKkLinked && (
-                  <Badge variant="warning">
-                    <Lock className="w-3 h-3" />
-                    Wajib Tertaut KK
-                  </Badge>
+                {idx < arr.length - 1 && (
+                  <div className="hidden sm:block flex-1 h-px bg-[#cde0d5]" />
                 )}
               </div>
-              <p className="text-sm text-slate-600 leading-snug">
-                Surat pengantar RT, domisili, SKTM, dan dokumen pribadi. Hanya dilihat Anda dan Ketua RT.
-              </p>
-            </button>
-          </div>
-        </section>
+            );
+          })}
+        </div>
 
-        {isPrivateLetterBlocked ? (
-          <div className="p-5 rounded-lg border-l-4 border-l-amber-600 bg-amber-50/60 border border-amber-200 space-y-4">
-            <div className="space-y-1.5">
-              <h3 className="text-base sm:text-lg font-bold text-slate-900">
-                Pengajuan Surat Privat Khusus Warga Tertaut Data KK
-              </h3>
-              <p className="text-sm sm:text-base text-slate-800 leading-relaxed">
-                Akun Anda belum tertaut dengan Data Induk Kartu Keluarga (KK) {profile.rt_label}.
-                Silakan ajukan penautan KK di Portal Warga terlebih dahulu agar permohonan surat
-                dapat diproses Pengurus RT.
-              </p>
-              <p className="text-sm text-slate-700">
-                Untuk keluhan fasilitas atau lingkungan umum, Anda tetap bisa langsung mengirim
-                <strong> Laporan Lingkungan (Publik)</strong> sekarang.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <Button onClick={() => navigate("portal", { tab: "family" })}>
-                Tautkan Data KK Sekarang →
-              </Button>
-              <Button variant="outline" onClick={() => handleTypeSwitch("lingkungan")}>
-                Kembali ke Laporan Lingkungan
-              </Button>
-            </div>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-7" noValidate>
-            {/* Bagian 2: Identitas & Detail Laporan */}
-            <section className="pt-6 border-t border-slate-200 space-y-5">
-              <h2 className="text-base sm:text-lg font-bold text-slate-900">
-                2. Identitas &amp; Detail {isAdministrasi ? "Permohonan Surat" : "Laporan"}
-              </h2>
+        {step === 2 ? (
+          <div className="space-y-6">
+            {/* Kategori Laporan Pill Buttons */}
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <label className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0f261f]">
+                  <Layers className="w-4 h-4 text-[#0b4d36]" />
+                  Kategori Laporan <span className="text-rose-600">*</span>
+                </label>
+                <span className="text-xs text-[#6b857a]">Pilih salah satu</span>
+              </div>
 
-              {!isAdministrasi ? (
-                <label className="flex items-start gap-3 p-4 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    name="is_anonymous"
-                    checked={form.is_anonymous}
-                    onChange={handleChange}
-                    className="mt-1 w-5 h-5 accent-emerald-700 rounded cursor-pointer shrink-0"
-                  />
-                  <div className="space-y-0.5">
-                    <div className="text-sm sm:text-base font-bold text-slate-900">
-                      Kirim sebagai Warga Anonim
+              <div className="flex flex-wrap gap-2">
+                {displayCategories.map((cat) => {
+                  const active = String(form.category_id) === String(cat.id);
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => handleCategorySelect(cat)}
+                      className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+                        active
+                          ? "bg-[#0b4d36] border-[#0b4d36] text-white"
+                          : "bg-white border-[#dceae2] text-[#244237] hover:bg-[#f4faf7]"
+                      }`}
+                    >
+                      {active && <Check className="w-3.5 h-3.5" />}
+                      {cat.name}
+                    </button>
+                  );
+                })}
+              </div>
+              {errors.category_id && (
+                <p role="alert" className="text-xs font-semibold text-rose-700">
+                  {errors.category_id}
+                </p>
+              )}
+            </div>
+
+            {/* Tipe Pengajuan: 2 Card Radio */}
+            <div className="space-y-2.5">
+              <label className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0f261f]">
+                <FileText className="w-4 h-4 text-[#0b4d36]" />
+                Tipe Pengajuan <span className="text-rose-600">*</span>
+              </label>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <button
+                  type="button"
+                  onClick={() => handleTypeSwitch("lingkungan")}
+                  className={`p-4 rounded-xl border-2 text-left transition-colors cursor-pointer flex items-start justify-between gap-3 ${
+                    !isAdministrasi
+                      ? "border-[#0b4d36] bg-[#f4faf7]"
+                      : "border-[#dceae2] bg-white hover:border-[#b7d0c2]"
+                  }`}
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2 text-sm font-extrabold text-[#0f261f]">
+                      <span>Pengaduan / Keluhan</span>
+                      {!isAdministrasi && <Badge variant="success">Aktif</Badge>}
                     </div>
-                    <p className="text-sm text-slate-600">
-                      Nama Anda disembunyikan di daftar publik, namun Anda tetap menerima kode tiket.
+                    <p className="text-xs text-[#526a61] leading-snug">
+                      Laporan kendala fasilitas lingkungan atau ketertiban umum.
                     </p>
                   </div>
-                </label>
-              ) : (
-                <div className="p-4 rounded-md border-l-4 border-l-emerald-700 bg-emerald-50/50 text-sm text-slate-800 space-y-1">
-                  <div className="font-bold text-slate-900">Mode Privat Aktif</div>
-                  <p>
-                    Permohonan surat hanya dapat dilihat oleh Anda dan Pengurus RT.
-                    {user?.family_verified && user?.family_kk_masked
-                      ? ` Data diri terisi otomatis dari KK terverifikasi (${user.family_kk_masked}).`
-                      : ""}
+                  <span
+                    className={`w-4 h-4 rounded-full border-2 mt-0.5 shrink-0 flex items-center justify-center ${
+                      !isAdministrasi ? "border-[#0b4d36]" : "border-[#9fb8ac]"
+                    }`}
+                  >
+                    {!isAdministrasi && <span className="w-2 h-2 rounded-full bg-[#0b4d36]" />}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleTypeSwitch("administrasi")}
+                  className={`p-4 rounded-xl border-2 text-left transition-colors cursor-pointer flex items-start justify-between gap-3 ${
+                    isAdministrasi
+                      ? "border-[#0b4d36] bg-[#f4faf7]"
+                      : "border-[#dceae2] bg-white hover:border-[#b7d0c2]"
+                  }`}
+                >
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-1.5 text-sm font-extrabold text-[#0f261f]">
+                      <span>Permohonan Layanan</span>
+                      {isAdministrasi && <Badge variant="success">Aktif</Badge>}
+                      {!isKkLinked && (
+                        <Badge variant="warning">
+                          <Lock className="w-3 h-3" />
+                          Wajib KK
+                        </Badge>
+                      )}
+                    </div>
+                    <p className="text-xs text-[#526a61] leading-snug">
+                      Surat pengantar RT atau layanan privat (memerlukan identitas).
+                    </p>
+                  </div>
+                  <span
+                    className={`w-4 h-4 rounded-full border-2 mt-0.5 shrink-0 flex items-center justify-center ${
+                      isAdministrasi ? "border-[#0b4d36]" : "border-[#9fb8ac]"
+                    }`}
+                  >
+                    {isAdministrasi && <span className="w-2 h-2 rounded-full bg-[#0b4d36]" />}
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {isPrivateLetterBlocked ? (
+              <div className="p-5 rounded-xl border-l-4 border-l-amber-600 bg-amber-50/70 border border-amber-200 space-y-4">
+                <div className="space-y-1.5">
+                  <h3 className="text-base font-bold text-[#0f261f]">
+                    Pengajuan Surat Privat Khusus Warga Tertaut Data KK
+                  </h3>
+                  <p className="text-sm text-[#3b574c] leading-relaxed">
+                    Akun Anda belum tertaut dengan Data Induk Kartu Keluarga (KK) {profile.rt_label}.
+                    Silakan ajukan penautan KK di Portal Warga terlebih dahulu agar permohonan surat
+                    dapat diproses Pengurus RT.
                   </p>
                 </div>
-              )}
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <Input
-                  label="Nama Pelapor"
-                  name="reporter_name"
-                  value={isAnonymousActive ? "Warga Anonim" : form.reporter_name}
-                  onChange={handleChange}
-                  placeholder="Contoh: Budi Santoso"
-                  disabled={isAnonymousActive}
-                  error={errors.reporter_name}
-                  required={!isAnonymousActive}
-                />
-                <Input
-                  label={isAdministrasi ? "Nomor WhatsApp Aktif" : "Nomor WhatsApp (Opsional)"}
-                  name="reporter_contact"
-                  type="tel"
-                  inputMode="numeric"
-                  value={form.reporter_contact}
-                  onChange={handleChange}
-                  placeholder="0812xxxxxxxx"
-                  error={errors.reporter_contact}
-                  hint="Hanya dilihat Pengurus RT untuk konfirmasi"
-                  required={isAdministrasi}
-                />
-              </div>
-
-              {isAdministrasi && (
-                <Select
-                  label="Jenis Keperluan Surat"
-                  name="letter_type"
-                  value={form.letter_type}
-                  onChange={handleChange}
-                  error={errors.letter_type}
-                  required
-                >
-                  <option value="">-- Pilih Jenis Surat --</option>
-                  {LETTER_TYPE_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </Select>
-              )}
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <Select
-                  label="Kategori"
-                  name="category_id"
-                  value={form.category_id}
-                  onChange={handleChange}
-                  error={errors.category_id}
-                  required
-                >
-                  <option value="">-- Pilih Kategori --</option>
-                  {displayCategories.map((cat) => (
-                    <option key={cat.id} value={cat.id}>
-                      {cat.name}
-                    </option>
-                  ))}
-                </Select>
-
-                <Select
-                  label="Tingkat Urgensi"
-                  name="urgency"
-                  value={form.urgency}
-                  onChange={handleChange}
-                  required
-                >
-                  <option value="Rendah">Rendah (Saran / Usulan)</option>
-                  <option value="Sedang">Sedang (Penanganan Terjadwal)</option>
-                  <option value="Tinggi">Tinggi (Mengganggu Warga)</option>
-                  <option value="Darurat">Darurat (Tindakan Cepat)</option>
-                </Select>
-              </div>
-
-              <Input
-                label={isAdministrasi ? "Judul Permohonan Surat" : "Judul Laporan"}
-                name="title"
-                value={form.title}
-                onChange={handleChange}
-                placeholder={
-                  isAdministrasi
-                    ? "Contoh: Permohonan Surat Pengantar Pembaruan KK"
-                    : "Contoh: Saluran Got Tersumbat di Gang II Depan Rumah No. 14"
-                }
-                error={errors.title}
-                required
-              />
-
-              <Input
-                label="Lokasi (Gang / Nomor Rumah / Patokan)"
-                name="location"
-                value={form.location}
-                onChange={handleChange}
-                placeholder={`Contoh: Gang II ${profile.rt_label} Depan Rumah No. 14`}
-                error={errors.location}
-                required
-              />
-
-              <Textarea
-                label={isAdministrasi ? "Keperluan & Kelengkapan Berkas" : "Uraian Permasalahan"}
-                name="description"
-                value={form.description}
-                onChange={handleChange}
-                rows={4}
-                placeholder={
-                  isAdministrasi
-                    ? "Tuliskan keperluan surat dan dokumen pendukung yang sudah disiapkan..."
-                    : "Jelaskan kondisi di lapangan, sejak kapan terjadi, dan dampaknya bagi warga..."
-                }
-                error={errors.description}
-                hint={`Minimal 10 karakter (${form.description.length} karakter terisi)`}
-                required
-              />
-
-              <Textarea
-                label="Usulan Solusi / Harapan Warga (Opsional)"
-                name="proposed_solution"
-                value={form.proposed_solution}
-                onChange={handleChange}
-                rows={3}
-                placeholder="Contoh: Mohon dijadwalkan kerja bakti Minggu pagi atau dikoordinasikan ke Kelurahan..."
-              />
-            </section>
-
-            {/* Bagian 3: Foto Bukti (Opsional) */}
-            <section className="pt-6 border-t border-slate-200 space-y-3">
-              <div className="space-y-1">
-                <h2 className="text-base sm:text-lg font-bold text-slate-900">
-                  3. {isAdministrasi ? "Foto Berkas Pendukung" : "Foto Kondisi Awal"} (Opsional)
-                </h2>
-                <p className="text-sm text-slate-600">
-                  {isAdministrasi
-                    ? "Maksimal 2 foto berkas (JPG, PNG, WEBP). Disimpan privat untuk verifikasi Ketua RT."
-                    : "Maksimal 2 foto kondisi lapangan (JPG, PNG, WEBP) untuk memudahkan pengecekan pengurus."}
-                </p>
-              </div>
-
-              {photoItems.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {photoItems.map((item, idx) => (
-                    <div
-                      key={item.previewUrl}
-                      className="rounded-lg overflow-hidden border border-slate-200 bg-white"
-                    >
-                      <img
-                        src={item.previewUrl}
-                        alt={`Foto ${idx + 1}`}
-                        className="w-full h-40 object-cover"
-                      />
-                      <div className="px-3 py-2 flex items-center justify-between gap-2 text-sm text-slate-700 border-t border-slate-200">
-                        <span className="truncate font-medium">
-                          {item.file.name} ({formatFileSize(item.compressedSize)})
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => handleRemovePhoto(idx)}
-                          className="text-rose-700 font-semibold hover:underline cursor-pointer shrink-0 inline-flex items-center gap-1"
-                        >
-                          <X className="w-4 h-4" />
-                          Hapus
-                        </button>
-                      </div>
-                    </div>
-                  ))}
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button onClick={() => navigate("portal", { tab: "family" })}>
+                    Tautkan Data KK Sekarang →
+                  </Button>
+                  <Button variant="outline" onClick={() => handleTypeSwitch("lingkungan")}>
+                    Kembali ke Pengaduan Lingkungan
+                  </Button>
                 </div>
-              )}
+              </div>
+            ) : (
+              <div className="space-y-5">
+                {isAdministrasi && (
+                  <Select
+                    label="Jenis Keperluan Surat"
+                    name="letter_type"
+                    value={form.letter_type}
+                    onChange={handleChange}
+                    error={errors.letter_type}
+                    required
+                  >
+                    <option value="">-- Pilih Jenis Surat --</option>
+                    {LETTER_TYPE_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </Select>
+                )}
 
-              {photoItems.length < 2 && (
-                <label className="min-h-12 flex items-center justify-center gap-2 px-4 py-3 rounded-md border border-dashed border-slate-400 bg-slate-50 hover:border-emerald-700 hover:bg-emerald-50/40 text-sm sm:text-base font-semibold text-slate-800 cursor-pointer transition-colors">
-                  <Camera className="w-5 h-5 text-emerald-700" />
-                  {compressingPhotos
-                    ? "Memproses foto..."
-                    : photoItems.length === 0
-                      ? "Pilih 1–2 Foto dari Kamera / Galeri"
-                      : "Tambah 1 Foto Lagi (1/2 terpasang)"}
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp"
-                    multiple
-                    disabled={compressingPhotos}
-                    onChange={handlePhotoPick}
-                    className="hidden"
+                <Input
+                  label={isAdministrasi ? "Judul Permohonan Surat" : "Judul Laporan"}
+                  name="title"
+                  value={form.title}
+                  onChange={handleChange}
+                  placeholder={
+                    isAdministrasi
+                      ? "Contoh: Permohonan Surat Pengantar KK"
+                      : "Contoh: Lampu jalan mati di Gang 2"
+                  }
+                  hint="Tuliskan ringkasan pokok masalah secara singkat dan jelas."
+                  error={errors.title}
+                  required
+                />
+
+                {/* Deskripsi Masalah + Counter & Hint */}
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <label
+                      htmlFor="submit-description"
+                      className="text-sm sm:text-base font-semibold text-[#0f261f]"
+                    >
+                      {isAdministrasi ? "Keperluan & Kelengkapan Berkas" : "Deskripsi Masalah"}{" "}
+                      <span className="text-rose-600">*</span>
+                    </label>
+                    <span className="text-xs font-medium text-[#6b857a]">
+                      {form.description.length} / 500 karakter
+                    </span>
+                  </div>
+                  <textarea
+                    id="submit-description"
+                    name="description"
+                    rows={4}
+                    maxLength={500}
+                    value={form.description}
+                    onChange={handleChange}
+                    placeholder={
+                      isAdministrasi
+                        ? "Tuliskan keperluan surat dan dokumen pendukung yang sudah disiapkan..."
+                        : "Jelaskan kondisi di lapangan, sejak kapan terjadi, dan dampaknya bagi warga..."
+                    }
+                    className={`w-full px-3.5 py-2.5 text-sm sm:text-base bg-white border rounded-xl text-[#0f261f] placeholder:text-[#7c968b] focus:outline-none focus:ring-2 ${
+                      errors.description
+                        ? "border-rose-500 focus:border-rose-600 focus:ring-rose-200"
+                        : "border-[#dceae2] focus:border-[#0b4d36] focus:ring-[#0b4d36]/15"
+                    }`}
                   />
-                </label>
-              )}
-            </section>
+                  {errors.description && (
+                    <p role="alert" className="text-xs font-semibold text-rose-700">
+                      {errors.description}
+                    </p>
+                  )}
+                  {form.description.trim().length > 0 && form.description.trim().length < 30 && (
+                    <div className="px-3.5 py-2 rounded-xl bg-[#e7f4ed] border border-[#cde4d7] text-xs text-[#0b4d36] flex items-center gap-2">
+                      <Info className="w-4 h-4 shrink-0" />
+                      <span>
+                        <strong>Saran perbaikan:</strong> Mohon tambahkan sedikit detail patokan
+                        lokasi atau dampaknya (min. 30 karakter).
+                      </span>
+                    </div>
+                  )}
+                </div>
 
-            {/* Tombol Aksi Akhir */}
-            <div className="flex flex-wrap items-center justify-end gap-3 pt-5 border-t border-slate-200">
-              <Button variant="outline" onClick={() => navigate(isAdmin ? "admin" : "portal")}>
-                Batal
+                <Input
+                  label="Lokasi Kejadian"
+                  name="location"
+                  value={form.location}
+                  onChange={handleChange}
+                  placeholder={`Contoh: Tikungan dekat Pos Ronda ${profile.rt_label}`}
+                  hint={`Tuliskan lokasi atau patokan fisik kejadian di lingkungan ${profile.rt_label}.`}
+                  error={errors.location}
+                  required
+                />
+
+                {/* Tingkat Urgensi Pills */}
+                <div className="space-y-2">
+                  <label className="block text-sm font-bold text-[#0f261f]">
+                    Tingkat Urgensi <span className="text-rose-600">*</span>
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      { value: "Sedang", label: "Biasa", icon: Check },
+                      { value: "Tinggi", label: "Mendesak", icon: AlertCircle },
+                      { value: "Darurat", label: "Darurat", icon: AlertCircle }
+                    ].map((opt) => {
+                      const active = form.urgency === opt.value;
+                      const Icon = opt.icon;
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() => setForm((prev) => ({ ...prev, urgency: opt.value }))}
+                          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+                            active
+                              ? "bg-[#0b4d36] border-[#0b4d36] text-white"
+                              : opt.value !== "Sedang"
+                                ? "bg-white border-[#dceae2] text-rose-700 hover:bg-rose-50"
+                                : "bg-white border-[#dceae2] text-[#244237] hover:bg-[#f4faf7]"
+                          }`}
+                        >
+                          <Icon className="w-3.5 h-3.5" />
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Foto Bukti Lapangan */}
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="text-sm font-bold text-[#0f261f]">
+                      {isAdministrasi ? "Foto Berkas Pendukung" : "Foto Bukti Lapangan"}
+                    </label>
+                    <span className="text-xs text-[#6b857a]">
+                      {photoItems.length} dari 2 foto terunggah
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#526a61]">
+                    {isAdministrasi
+                      ? "Unggah foto berkas (maks. 2 foto, JPG/PNG/WEBP). Disimpan privat untuk verifikasi Ketua RT."
+                      : "Unggah foto pendukung agar tim teknis RT dapat memperkirakan kebutuhan perbaikan (maks. 2 foto, JPG/PNG/WEBP)."}
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {photoItems.map((item, idx) => (
+                      <div
+                        key={item.previewUrl}
+                        className="rounded-xl overflow-hidden border border-[#dceae2] bg-white"
+                      >
+                        <img
+                          src={item.previewUrl}
+                          alt={`Foto ${idx + 1}`}
+                          className="w-full h-28 object-cover"
+                        />
+                        <div className="px-2.5 py-2 flex items-center justify-between gap-2 text-xs text-[#244237] border-t border-[#ebf3ee]">
+                          <div className="min-w-0">
+                            <div className="truncate font-semibold">{item.file.name}</div>
+                            <div className="text-[11px] text-[#6b857a]">
+                              {formatFileSize(item.compressedSize)}
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => handleRemovePhoto(idx)}
+                            aria-label="Hapus foto"
+                            className="text-rose-700 hover:bg-rose-50 p-1 rounded cursor-pointer shrink-0"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+
+                    {photoItems.length < 2 && (
+                      <label className="min-h-[146px] rounded-xl border-2 border-dashed border-[#c7ddd1] bg-[#f7fbf9] hover:border-[#0b4d36] hover:bg-[#eff8f3] flex flex-col items-center justify-center gap-1.5 p-4 text-center cursor-pointer transition-colors">
+                        <Camera className="w-5 h-5 text-[#0b4d36]" />
+                        <span className="text-xs font-bold text-[#0b4d36]">
+                          {compressingPhotos ? "Memproses..." : "+ Tambah Foto"}
+                        </span>
+                        <span className="text-[11px] text-[#6b857a]">Format JPG/PNG/WEBP</span>
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp"
+                          multiple
+                          disabled={compressingPhotos}
+                          onChange={handlePhotoPick}
+                          className="hidden"
+                        />
+                      </label>
+                    )}
+                  </div>
+                </div>
+
+                {/* Toggle Anonim */}
+                <div className="p-4 rounded-xl bg-[#f3faf6] border border-[#dceae2] flex items-center justify-between gap-4">
+                  <div className="flex items-start gap-2.5">
+                    <EyeOff className="w-4 h-4 text-[#0b4d36] shrink-0 mt-0.5" />
+                    <div className="space-y-0.5">
+                      <div className="text-sm font-bold text-[#0f261f]">
+                        Kirim Sebagai Laporan Anonim
+                      </div>
+                      <p className="text-xs text-[#526a61]">
+                        {isAdministrasi
+                          ? "Permohonan layanan memerlukan identitas Anda."
+                          : "Nama dan identitas Anda akan disamarkan dari publik pada laporan umum."}
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={isAnonymousActive}
+                    disabled={isAdministrasi}
+                    onClick={() =>
+                      !isAdministrasi &&
+                      setForm((prev) => ({ ...prev, is_anonymous: !prev.is_anonymous }))
+                    }
+                    className={`w-11 h-6 rounded-full p-0.5 transition-colors shrink-0 ${
+                      isAdministrasi
+                        ? "bg-slate-200 cursor-not-allowed"
+                        : isAnonymousActive
+                          ? "bg-[#0b4d36] cursor-pointer"
+                          : "bg-[#c8dad0] cursor-pointer"
+                    }`}
+                  >
+                    <span
+                      className={`block w-5 h-5 rounded-full bg-white shadow transition-transform ${
+                        isAnonymousActive ? "translate-x-5" : "translate-x-0"
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {/* Nama & Kontak Pelapor */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Input
+                    label="Nama Pelapor"
+                    name="reporter_name"
+                    value={isAnonymousActive ? "Warga Anonim" : form.reporter_name}
+                    onChange={handleChange}
+                    disabled={isAnonymousActive}
+                    error={errors.reporter_name}
+                    hint={
+                      isAdministrasi
+                        ? "Permohonan layanan memerlukan identitas Anda."
+                        : undefined
+                    }
+                    required={!isAnonymousActive}
+                  />
+                  <Input
+                    label="Nomor Kontak / WhatsApp"
+                    name="reporter_contact"
+                    type="tel"
+                    inputMode="numeric"
+                    value={form.reporter_contact}
+                    onChange={handleChange}
+                    error={errors.reporter_contact}
+                    hint="Untuk menerima notifikasi status progres laporan."
+                    required={isAdministrasi}
+                  />
+                </div>
+
+                {/* Tombol Footer Step 2 */}
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#ebf3ee]">
+                  <Button
+                    variant="outline"
+                    onClick={() => navigate(isAdmin ? "admin" : "reports")}
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                    Kembali
+                  </Button>
+                  <Button onClick={handleNextToReview}>
+                    Lanjut ke Tinjau
+                    <ArrowRight className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
+        ) : (
+          /* STEP 3: Tinjau & Kirim */
+          <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+            <div className="bg-[#f4faf7] border border-[#dceae2] rounded-xl p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-base font-extrabold text-[#0f261f]">
+                  Ringkasan Laporan Sebelum Dikirim
+                </h2>
+                <Badge variant={isAdministrasi ? "warning" : "success"}>
+                  {isAdministrasi ? "Privat (Layanan Surat)" : "Publik (Lingkungan)"}
+                </Badge>
+              </div>
+
+              <dl className="divide-y divide-[#dceae2] text-sm">
+                <div className="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                  <dt className="text-[#526a61] font-medium">Kategori</dt>
+                  <dd className="sm:col-span-2 font-bold text-[#0f261f]">
+                    {selectedCategoryName}
+                    {isAdministrasi && form.letter_type ? ` · ${form.letter_type}` : ""}
+                  </dd>
+                </div>
+                <div className="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                  <dt className="text-[#526a61] font-medium">Judul</dt>
+                  <dd className="sm:col-span-2 font-bold text-[#0f261f]">{form.title}</dd>
+                </div>
+                <div className="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                  <dt className="text-[#526a61] font-medium">Lokasi</dt>
+                  <dd className="sm:col-span-2 font-semibold text-[#0f261f]">{form.location}</dd>
+                </div>
+                <div className="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                  <dt className="text-[#526a61] font-medium">Urgensi &amp; Pelapor</dt>
+                  <dd className="sm:col-span-2 text-[#0f261f]">
+                    {form.urgency} ·{" "}
+                    <strong>
+                      {isAnonymousActive ? "Warga Anonim" : form.reporter_name}
+                    </strong>
+                    {form.reporter_contact ? ` (${form.reporter_contact})` : ""}
+                  </dd>
+                </div>
+                <div className="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                  <dt className="text-[#526a61] font-medium">Uraian</dt>
+                  <dd className="sm:col-span-2 text-[#244237] whitespace-pre-line">
+                    {form.description}
+                  </dd>
+                </div>
+                <div className="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                  <dt className="text-[#526a61] font-medium">Foto Lampiran</dt>
+                  <dd className="sm:col-span-2 text-[#0f261f]">
+                    {photoItems.length > 0 ? `${photoItems.length} foto siap diunggah` : "Tidak ada"}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <Button variant="outline" onClick={() => setStep(2)}>
+                <ArrowLeft className="w-4 h-4" />
+                Ubah Detail
               </Button>
               <Button type="submit" size="lg" loading={submitting}>
                 <Send className="w-4 h-4" />
-                {isAdministrasi ? "Kirim Permohonan Surat" : "Kirim Laporan"}
+                {isAdministrasi ? "Kirim Permohonan Surat" : "Kirim Laporan Sekarang"}
               </Button>
             </div>
           </form>
@@ -658,13 +918,13 @@ export function SubmitReportPage({ navigate }) {
       >
         {createdReport && (
           <div className="space-y-5">
-            <div className="flex items-start gap-3 p-4 rounded-md border-l-4 border-l-emerald-700 bg-emerald-50/60">
-              <CheckCircle2 className="w-6 h-6 text-emerald-700 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-3 p-4 rounded-xl border-l-4 border-l-[#0b4d36] bg-[#f3faf6]">
+              <CheckCircle2 className="w-6 h-6 text-[#0b4d36] shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <h4 className="text-base sm:text-lg font-bold text-slate-900">
+                <h4 className="text-base sm:text-lg font-bold text-[#0f261f]">
                   {createdReport.title}
                 </h4>
-                <p className="text-sm sm:text-base text-slate-700">
+                <p className="text-sm text-[#526a61]">
                   {createdReport.visibility === "private"
                     ? "Permohonan surat Anda disimpan secara privat dan menunggu verifikasi Pengurus RT."
                     : "Laporan lingkungan Anda sudah tercatat dan dapat dipantau progresnya."}
@@ -672,18 +932,18 @@ export function SubmitReportPage({ navigate }) {
               </div>
             </div>
 
-            <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2 text-center">
-              <span className="block text-sm font-semibold text-slate-700">
+            <div className="p-4 rounded-xl bg-[#f4faf7] border border-[#dceae2] space-y-2 text-center">
+              <span className="block text-sm font-semibold text-[#526a61]">
                 Kode Tiket Pelacakan (Simpan untuk Memantau Progres)
               </span>
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <span className="text-2xl font-mono font-extrabold text-emerald-800">
+                <span className="text-2xl font-mono font-extrabold text-[#0b4d36]">
                   {createdReport.tracking_code}
                 </span>
                 <Button variant="outline" size="sm" onClick={handleCopyTicket}>
                   {copied ? (
                     <>
-                      <Check className="w-4 h-4 text-emerald-700" />
+                      <Check className="w-4 h-4 text-[#0b4d36]" />
                       Disalin
                     </>
                   ) : (
@@ -716,7 +976,7 @@ export function SubmitReportPage({ navigate }) {
               >
                 {createdReport.visibility === "private" && user
                   ? "Lihat Laporan Saya"
-                  : "Lihat Laporan Publik"}
+                  : "Lihat Papan Aspirasi"}
               </Button>
             </div>
           </div>

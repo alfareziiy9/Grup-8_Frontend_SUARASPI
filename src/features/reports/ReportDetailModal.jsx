@@ -3,6 +3,7 @@ import { Modal } from "../../components/ui/Modal";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { ReportDetailContent } from "../../components/reports/ReportDetailContent";
 import { reportService } from "../../services/reportService";
+import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 
 export function ReportDetailModal({
@@ -10,8 +11,10 @@ export function ReportDetailModal({
   initialReport = null,
   isOpen,
   onClose,
-  onUpvoteSuccess
+  onUpvoteSuccess,
+  onRequireLogin
 }) {
+  const { isAuthenticated } = useAuth();
   const { showToast } = useToast();
   const [report, setReport] = useState(initialReport);
   const [loading, setLoading] = useState(false);
@@ -19,31 +22,49 @@ export function ReportDetailModal({
 
   useEffect(() => {
     if (!isOpen || !reportId) return;
+    let cancelled = false;
     setReport(initialReport);
 
     const fetchDetail = async () => {
       setLoading(true);
       try {
         const res = await reportService.getById(reportId);
-        setReport(res.data);
+        if (!cancelled) setReport(res.data);
       } catch (err) {
-        showToast(err.message || "Gagal memuat detail laporan.", "error");
+        if (!cancelled) showToast(err.message || "Gagal memuat detail laporan.", "error");
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchDetail();
+    return () => {
+      cancelled = true;
+    };
   }, [isOpen, reportId, initialReport, showToast]);
 
   const handleUpvote = async () => {
     if (!report || upvoting || report.visibility === "private") return;
+    if (!isAuthenticated) {
+      showToast("Silakan login terlebih dahulu untuk mendukung aspirasi.", "info");
+      onRequireLogin?.();
+      return;
+    }
     setUpvoting(true);
     try {
       const res = await reportService.upvote(report.id);
-      setReport((prev) => ({ ...prev, upvotes: res.data.upvotes }));
-      showToast("Dukungan Anda berhasil ditambahkan.", "success");
-      if (onUpvoteSuccess) onUpvoteSuccess(report.id, res.data.upvotes);
+      const nextUpvotes = res.data.upvotes;
+      const nextUpvoted = Boolean(res.data.upvoted);
+      setReport((prev) => ({
+        ...prev,
+        upvotes: nextUpvotes,
+        upvoted_by_me: nextUpvoted
+      }));
+      showToast(
+        nextUpvoted ? "Dukungan aspirasi tercatat." : "Dukungan aspirasi dibatalkan.",
+        "success"
+      );
+      if (onUpvoteSuccess) onUpvoteSuccess(report.id, nextUpvotes, nextUpvoted);
     } catch (err) {
       showToast(err.message || "Gagal memberikan dukungan.", "error");
     } finally {

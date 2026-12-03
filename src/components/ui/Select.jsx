@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 export function Select({
   label,
   id,
@@ -8,7 +10,8 @@ export function Select({
   className = "",
   ...props
 }) {
-  const selectId = id || props.name;
+  const fallbackId = useId();
+  const selectId = id || props.name || fallbackId;
   return (
     <div className="space-y-1.5">
       {label && (
@@ -16,9 +19,6 @@ export function Select({
           {label}
           {required && <span className="text-rose-600 ml-1" aria-hidden="true">*</span>}
         </label>
-      )}
-      {!error && hint && (
-        <p className="text-sm text-slate-600 leading-snug">{hint}</p>
       )}
       <select
         id={selectId}
@@ -31,6 +31,9 @@ export function Select({
       >
         {children}
       </select>
+      {!error && hint && (
+        <p className="text-xs sm:text-sm text-[#526a61] leading-snug">{hint}</p>
+      )}
       {error && (
         <p role="alert" className="text-sm font-semibold text-rose-700">
           {error}

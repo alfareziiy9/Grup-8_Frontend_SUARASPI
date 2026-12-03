@@ -1,4 +1,4 @@
-const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/+$/, "");
+export const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/+$/, "");
 const TOKEN_STORAGE_KEY = "suaraspi_token";
 const LEGACY_TOKEN_KEY = "portal_desa_token";
 
@@ -62,7 +62,13 @@ const request = async (endpoint, options = {}) => {
         ? await response.json()
         : { message: await response.text() };
 
-      if (response.status === 401) {
+      if (
+        response.status === 401 &&
+        token &&
+        !options.skipAuthRedirect &&
+        !endpoint.startsWith("/auth/login") &&
+        !endpoint.startsWith("/auth/admin/")
+      ) {
         window.dispatchEvent(new CustomEvent("auth:unauthorized"));
       }
 
