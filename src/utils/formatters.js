@@ -22,6 +22,21 @@ export const formatDateTime = (dateInput) => {
   });
 };
 
+export const formatRelativeTime = (dateInput) => {
+  if (!dateInput) return "-";
+  const date = new Date(dateInput);
+  if (Number.isNaN(date.getTime())) return "-";
+  const diffMs = Date.now() - date.getTime();
+  if (diffMs < 60000) return "Baru saja";
+  const mins = Math.floor(diffMs / 60000);
+  if (mins < 60) return `${mins} menit lalu`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `${hours} jam lalu`;
+  const days = Math.floor(hours / 24);
+  if (days <= 7) return `${days} hari lalu`;
+  return formatDate(dateInput);
+};
+
 export const STATUS_CONFIG = {
   Menunggu: {
     variant: "warning",
@@ -42,9 +57,9 @@ export const STATUS_CONFIG = {
     stepIndex: 2
   },
   Diproses: {
-    variant: "info",
+    variant: "warning",
     label: "Sedang Ditindaklanjuti",
-    dot: "bg-sky-500",
+    dot: "bg-amber-500",
     stepIndex: 2
   },
   Selesai: {

@@ -1,89 +1,73 @@
 import { useState } from "react";
-import { Menu, X, LogOut, LogIn, Plus } from "lucide-react";
+import { Menu, X, LogOut } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useRtProfile } from "../../context/RtProfileContext";
-import { ROLE_LABELS, formatKelurahanAbbr } from "../../utils/formatters";
-import { Button } from "../ui/Button";
-
-const BASE_NAV_ITEMS = [
-  { id: "home", label: "Beranda" },
-  { id: "reports", label: "Laporan Publik" },
-  { id: "activities", label: "Info & Rapat RT" },
-  { id: "track", label: "Lacak Tiket" }
-];
+import { ROLE_LABELS } from "../../utils/formatters";
 
 export function Navbar({ currentPage, navigate }) {
   const { user, isAdmin, isAuthenticated, unreadNotifications, logout } = useAuth();
   const { profile } = useRtProfile();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleNav = (page, params) => {
+  const handleNav = (page, params = {}) => {
     navigate(page, params);
     setMobileOpen(false);
   };
 
-  // Menu navigasi menyesuaikan status login & peran tanpa duplikasi tombol:
-  // - Tamu: Beranda, Laporan Publik, Info & Rapat RT, Lacak Tiket + [Buat Laporan] [Masuk]
-  // - Warga login: Laporan Publik, Info & Rapat RT, Lacak Tiket, Portal Warga + [Buat Laporan] [Nama & Keluar]
-  // - Pengurus RT: Laporan Publik, Info & Rapat RT, Lacak Tiket, Dashboard RT + [Nama & Keluar]
-  const visibleNavItems = BASE_NAV_ITEMS.filter((item) => {
-    if (isAuthenticated && item.id === "home") return false;
-    return true;
-  });
+  const navItems = [
+    {
+      id: "home",
+      label: "Beranda",
+      params: isAuthenticated ? { view: "public" } : {}
+    },
+    ...(!isAdmin ? [{ id: "submit", label: "Lapor" }] : []),
+    { id: "track", label: "Lacak" },
+    { id: "reports", label: "Aspirasi" },
+    { id: "transparency", label: "Transparansi" }
+  ];
 
-  const brandTarget = !isAuthenticated ? "home" : isAdmin ? "admin" : "portal";
+  const portalName = (profile.portal_name || "SUARASPI").trim();
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
-      <div className="app-container h-16 sm:h-18 flex items-center justify-between gap-4">
-        {/* Brand Logo & Wilayah */}
+    <header className="sticky top-0 z-40 bg-[#0b4d36] text-white border-b border-[#083d2a] shadow-xs">
+      <div className="app-container h-16 flex items-center justify-between gap-4">
+        {/* Brand Logo */}
         <button
           type="button"
-          onClick={() => handleNav(brandTarget)}
-          aria-label={`${profile.portal_name || "SUARASPI"} — ${profile.rt_label}`}
-          className="flex items-center gap-3 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 rounded-md shrink-0"
+          onClick={() => handleNav("home", isAuthenticated ? { view: "public" } : {})}
+          aria-label={`${portalName} — ${profile.rt_label}`}
+          className="flex items-center gap-3 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200 rounded-xl shrink-0"
         >
-          <img
-            src="/images/logo-suaraspi.png"
-            alt={profile.portal_name || "SUARASPI"}
-            className="h-11 w-11 sm:h-12 sm:w-12 object-contain shrink-0"
-          />
-          <div className="pl-2.5 border-l border-slate-200 leading-tight">
-            {profile.portal_name && profile.portal_name.trim().toUpperCase() !== "SUARASPI" ? (
-              <>
-                <div className="text-sm sm:text-base font-extrabold tracking-tight text-slate-900">
-                  {profile.portal_name}
-                </div>
-                <div className="text-xs sm:text-sm font-medium text-slate-600">
-                  {profile.rt_label} · {formatKelurahanAbbr(profile.kelurahan)}
-                </div>
-              </>
-            ) : (
-              <>
-                <div className="text-sm font-extrabold tracking-tight text-slate-900">
-                  {profile.rt_label}
-                </div>
-                <div className="text-xs sm:text-sm font-medium text-slate-600">
-                  {formatKelurahanAbbr(profile.kelurahan)}
-                </div>
-              </>
-            )}
+          <div className="w-10 h-10 rounded-xl bg-white/15 border border-white/15 p-1.5 flex items-center justify-center shrink-0">
+            <img
+              src="/images/logo-suaraspi.png"
+              alt={portalName}
+              className="w-full h-full object-contain brightness-0 invert"
+            />
+          </div>
+          <div className="leading-tight">
+            <div className="text-base font-extrabold tracking-tight text-white">
+              {portalName}
+            </div>
+            <div className="text-[11px] font-medium text-emerald-100/80">
+              Suara Warga &amp; Pelayanan
+            </div>
           </div>
         </button>
 
-        {/* Desktop Navigation (aktif mulai lg / 1024px) */}
-        <nav className="hidden lg:flex items-center h-full gap-1" aria-label="Navigasi utama">
-          {visibleNavItems.map((item) => {
+        {/* Desktop Center Navigation */}
+        <nav className="hidden lg:flex items-center gap-1.5" aria-label="Navigasi utama">
+          {navItems.map((item) => {
             const active = currentPage === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
-                onClick={() => handleNav(item.id)}
-                className={`h-full inline-flex items-center px-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
+                onClick={() => handleNav(item.id, item.params)}
+                className={`px-4 py-2 rounded-xl text-sm transition-colors cursor-pointer ${
                   active
-                    ? "border-emerald-700 text-emerald-800"
-                    : "border-transparent text-slate-700 hover:text-slate-950 hover:border-slate-300"
+                    ? "bg-[#e6f4ee] text-[#0b4d36] font-bold"
+                    : "text-emerald-100/90 hover:text-white hover:bg-white/10 font-medium"
                 }`}
               >
                 {item.label}
@@ -95,15 +79,15 @@ export function Navbar({ currentPage, navigate }) {
             <button
               type="button"
               onClick={() => handleNav("portal")}
-              className={`h-full inline-flex items-center gap-1.5 px-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm transition-colors cursor-pointer ${
                 currentPage === "portal"
-                  ? "border-emerald-700 text-emerald-800"
-                  : "border-transparent text-slate-700 hover:text-slate-950 hover:border-slate-300"
+                  ? "bg-[#e6f4ee] text-[#0b4d36] font-bold"
+                  : "text-emerald-100/90 hover:text-white hover:bg-white/10 font-medium"
               }`}
             >
               <span>Portal Warga</span>
               {unreadNotifications > 0 && (
-                <span className="min-w-5 h-5 px-1.5 rounded-full bg-rose-700 text-white text-xs font-bold inline-flex items-center justify-center">
+                <span className="min-w-5 h-5 px-1.5 rounded-full bg-rose-600 text-white text-xs font-bold inline-flex items-center justify-center">
                   {unreadNotifications > 9 ? "9+" : unreadNotifications}
                 </span>
               )}
@@ -114,10 +98,10 @@ export function Navbar({ currentPage, navigate }) {
             <button
               type="button"
               onClick={() => handleNav("admin")}
-              className={`h-full inline-flex items-center px-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
+              className={`px-4 py-2 rounded-xl text-sm transition-colors cursor-pointer ${
                 currentPage === "admin"
-                  ? "border-emerald-700 text-emerald-800"
-                  : "border-transparent text-slate-700 hover:text-slate-950 hover:border-slate-300"
+                  ? "bg-[#e6f4ee] text-[#0b4d36] font-bold"
+                  : "text-emerald-100/90 hover:text-white hover:bg-white/10 font-medium"
               }`}
             >
               Dashboard RT
@@ -125,44 +109,36 @@ export function Navbar({ currentPage, navigate }) {
           )}
         </nav>
 
-        {/* Desktop Actions */}
-        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
-          {!isAdmin && (
-            <Button
-              variant={isAuthenticated ? "primary" : "secondary"}
-              size="sm"
-              onClick={() => handleNav("submit")}
-            >
-              <Plus className="w-4 h-4" />
-              Buat Laporan
-            </Button>
-          )}
-
+        {/* Desktop Right Action */}
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
           {isAuthenticated ? (
-            <div className="flex items-center gap-3 pl-3 border-l border-slate-200">
-              <div className="text-right leading-tight max-w-[155px]">
-                <p className="text-sm font-bold text-slate-900 truncate">{user.name}</p>
-                <p className="text-xs font-semibold text-emerald-800">
+            <div className="flex items-center gap-3 pl-3 border-l border-white/15">
+              <div className="text-right leading-tight max-w-[160px]">
+                <p className="text-sm font-bold text-white truncate">{user.name}</p>
+                <p className="text-[11px] font-medium text-emerald-100/80">
                   {ROLE_LABELS[user.role] || user.role}
                 </p>
               </div>
-              <Button
-                variant="outline"
-                size="sm"
+              <button
+                type="button"
                 onClick={() => {
                   logout();
                   handleNav("home");
                 }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors cursor-pointer"
               >
-                <LogOut className="w-4 h-4" />
+                <LogOut className="w-3.5 h-3.5" />
                 Keluar
-              </Button>
+              </button>
             </div>
           ) : (
-            <Button size="sm" onClick={() => handleNav("login")}>
-              <LogIn className="w-4 h-4" />
+            <button
+              type="button"
+              onClick={() => handleNav("login")}
+              className="text-sm font-semibold text-white bg-white/15 hover:bg-white/25 px-4 py-2 rounded-xl transition-colors cursor-pointer"
+            >
               Masuk
-            </Button>
+            </button>
           )}
         </div>
 
@@ -170,7 +146,7 @@ export function Navbar({ currentPage, navigate }) {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden min-h-11 px-3 rounded-md border border-slate-300 text-slate-800 hover:bg-slate-100 inline-flex items-center gap-1.5 text-sm font-semibold cursor-pointer"
+          className="lg:hidden min-h-10 px-3 rounded-xl border border-white/20 text-white hover:bg-white/10 inline-flex items-center gap-1.5 text-sm font-semibold cursor-pointer"
           aria-expanded={mobileOpen}
           aria-label="Buka menu navigasi"
         >
@@ -181,49 +157,47 @@ export function Navbar({ currentPage, navigate }) {
 
       {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-1.5">
-          {visibleNavItems.map((item) => (
+        <div className="lg:hidden border-t border-white/15 bg-[#083d2a] px-4 py-4 space-y-1.5">
+          {navItems.map((item) => (
             <button
               key={item.id}
               type="button"
-              onClick={() => handleNav(item.id)}
-              className={`block w-full text-left min-h-11 px-3.5 py-2.5 rounded-md text-base font-semibold cursor-pointer ${
+              onClick={() => handleNav(item.id, item.params)}
+              className={`block w-full text-left min-h-11 px-3.5 py-2.5 rounded-xl text-base font-semibold cursor-pointer ${
                 currentPage === item.id
-                  ? "bg-emerald-50 text-emerald-800 border-l-4 border-emerald-700"
-                  : "text-slate-800 hover:bg-slate-50"
+                  ? "bg-[#e6f4ee] text-[#0b4d36]"
+                  : "text-emerald-50 hover:bg-white/10"
               }`}
             >
               {item.label}
             </button>
           ))}
 
-          {!isAdmin && (
-            <button
-              type="button"
-              onClick={() => handleNav("submit")}
-              className={`block w-full text-left min-h-11 px-3.5 py-2.5 rounded-md text-base font-semibold cursor-pointer ${
-                currentPage === "submit"
-                  ? "bg-emerald-50 text-emerald-800 border-l-4 border-emerald-700"
-                  : "text-slate-800 hover:bg-slate-50"
-              }`}
-            >
-              Buat Laporan / Ajukan Surat
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => handleNav("activities")}
+            className={`block w-full text-left min-h-11 px-3.5 py-2.5 rounded-xl text-base font-semibold cursor-pointer ${
+              currentPage === "activities"
+                ? "bg-[#e6f4ee] text-[#0b4d36]"
+                : "text-emerald-50 hover:bg-white/10"
+            }`}
+          >
+            Info &amp; Rapat RT
+          </button>
 
           {isAuthenticated && !isAdmin && (
             <button
               type="button"
               onClick={() => handleNav("portal")}
-              className={`flex items-center justify-between w-full text-left min-h-11 px-3.5 py-2.5 rounded-md text-base font-semibold cursor-pointer ${
+              className={`flex items-center justify-between w-full text-left min-h-11 px-3.5 py-2.5 rounded-xl text-base font-semibold cursor-pointer ${
                 currentPage === "portal"
-                  ? "bg-emerald-50 text-emerald-800 border-l-4 border-emerald-700"
-                  : "text-slate-800 hover:bg-slate-50"
+                  ? "bg-[#e6f4ee] text-[#0b4d36]"
+                  : "text-emerald-50 hover:bg-white/10"
               }`}
             >
-              <span>Portal Warga (KK &amp; Laporan Saya)</span>
+              <span>Portal Warga</span>
               {unreadNotifications > 0 && (
-                <span className="px-2 py-0.5 rounded-full bg-rose-700 text-white text-xs font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-rose-600 text-white text-xs font-bold">
                   {unreadNotifications}
                 </span>
               )}
@@ -234,40 +208,43 @@ export function Navbar({ currentPage, navigate }) {
             <button
               type="button"
               onClick={() => handleNav("admin")}
-              className={`block w-full text-left min-h-11 px-3.5 py-2.5 rounded-md text-base font-semibold cursor-pointer ${
+              className={`block w-full text-left min-h-11 px-3.5 py-2.5 rounded-xl text-base font-semibold cursor-pointer ${
                 currentPage === "admin"
-                  ? "bg-emerald-50 text-emerald-800 border-l-4 border-emerald-700"
-                  : "text-slate-800 hover:bg-slate-50"
+                  ? "bg-[#e6f4ee] text-[#0b4d36]"
+                  : "text-emerald-50 hover:bg-white/10"
               }`}
             >
               Dashboard Pengurus RT
             </button>
           )}
 
-          <div className="pt-3 mt-2 border-t border-slate-200">
+          <div className="pt-3 mt-2 border-t border-white/15">
             {isAuthenticated ? (
               <div className="space-y-2.5">
-                <div className="px-1 text-sm text-slate-700">
-                  Masuk sebagai <strong className="text-slate-900">{user.name}</strong> (
+                <div className="px-1 text-sm text-emerald-100">
+                  Masuk sebagai <strong className="text-white">{user.name}</strong> (
                   {ROLE_LABELS[user.role] || user.role})
                 </div>
-                <Button
-                  variant="outline"
-                  className="w-full"
+                <button
+                  type="button"
                   onClick={() => {
                     logout();
                     handleNav("home");
                   }}
+                  className="w-full min-h-11 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <LogOut className="w-4 h-4" />
                   Keluar dari Akun
-                </Button>
+                </button>
               </div>
             ) : (
-              <Button className="w-full" onClick={() => handleNav("login")}>
-                <LogIn className="w-4 h-4" />
-                Masuk / Daftar Warga
-              </Button>
+              <button
+                type="button"
+                onClick={() => handleNav("login")}
+                className="w-full min-h-11 rounded-xl bg-[#e6f4ee] text-[#0b4d36] font-bold inline-flex items-center justify-center cursor-pointer"
+              >
+                Masuk
+              </button>
             )}
           </div>
         </div>

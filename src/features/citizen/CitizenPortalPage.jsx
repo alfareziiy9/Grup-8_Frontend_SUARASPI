@@ -20,7 +20,7 @@ import { Input } from "../../components/ui/Input";
 import { Select } from "../../components/ui/Select";
 import { Textarea } from "../../components/ui/Textarea";
 import { Modal } from "../../components/ui/Modal";
-import { Skeleton } from "../../components/ui/Skeleton";
+import { PageLoader, Skeleton } from "../../components/ui/Skeleton";
 import { useAuth } from "../../context/AuthContext";
 import { useRtProfile } from "../../context/RtProfileContext";
 import { useToast } from "../../context/ToastContext";
@@ -39,7 +39,7 @@ import {
 import { ReportDetailModal } from "../reports/ReportDetailModal";
 
 export function CitizenPortalPage({ initialTab = "family", navigate }) {
-  const { user, isAuthenticated, refreshNotifications, refreshUser } = useAuth();
+  const { user, isAuthenticated, loadingAuth, refreshNotifications, refreshUser } = useAuth();
   const { profile } = useRtProfile();
   const { showToast } = useToast();
 
@@ -159,6 +159,10 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
   useEffect(() => {
     loadAllPortalData();
   }, [loadAllPortalData]);
+
+  if (loadingAuth) {
+    return <PageLoader />;
+  }
 
   if (!isAuthenticated) {
     return (

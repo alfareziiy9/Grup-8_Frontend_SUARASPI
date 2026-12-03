@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 export function Textarea({
   label,
   id,
@@ -7,7 +9,8 @@ export function Textarea({
   className = "",
   ...props
 }) {
-  const textareaId = id || props.name;
+  const fallbackId = useId();
+  const textareaId = id || props.name || fallbackId;
   return (
     <div className="space-y-1.5">
       {label && (
@@ -15,9 +18,6 @@ export function Textarea({
           {label}
           {required && <span className="text-rose-600 ml-1" aria-hidden="true">*</span>}
         </label>
-      )}
-      {!error && hint && (
-        <p className="text-sm text-slate-600 leading-snug">{hint}</p>
       )}
       <textarea
         id={textareaId}
@@ -28,6 +28,9 @@ export function Textarea({
         } ${className}`}
         {...props}
       />
+      {!error && hint && (
+        <p className="text-xs sm:text-sm text-[#526a61] leading-snug">{hint}</p>
+      )}
       {error && (
         <p role="alert" className="text-sm font-semibold text-rose-700">
           {error}

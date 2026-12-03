@@ -9,6 +9,7 @@ import { Textarea } from "../../components/ui/Textarea";
 import { Modal } from "../../components/ui/Modal";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { activityService } from "../../services/activityService";
+import { reportService } from "../../services/reportService";
 import { useRtProfile } from "../../context/RtProfileContext";
 import { useToast } from "../../context/ToastContext";
 import {
@@ -34,6 +35,7 @@ export function AdminActivitiesTab({ reports = [] }) {
   const { profile } = useRtProfile();
   const { showToast } = useToast();
   const [activities, setActivities] = useState([]);
+  const [publicReports, setPublicReports] = useState([]);
   const [loading, setLoading] = useState(true);
   const [modalState, setModalState] = useState(null);
   const [form, setForm] = useState({});
@@ -57,6 +59,21 @@ export function AdminActivitiesTab({ reports = [] }) {
   useEffect(() => {
     loadActivities();
   }, [loadActivities]);
+
+  useEffect(() => {
+    let cancelled = false;
+    reportService
+      .getAll({ visibility: "public", limit: 50 })
+      .then((res) => {
+        if (!cancelled) setPublicReports(res.data || []);
+      })
+      .catch(() => {
+        if (!cancelled) setPublicReports([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const openCreate = () => {
     setForm({
@@ -92,6 +109,7 @@ export function AdminActivitiesTab({ reports = [] }) {
     try {
       const payload = {
         ...form,
+        event_date: form.event_date ? new Date(form.event_date).toISOString() : "",
         related_report_id: form.related_report_id ? Number(form.related_report_id) : null
       };
       if (modalState.mode === "create") {
@@ -161,8 +179,12 @@ export function AdminActivitiesTab({ reports = [] }) {
                       size="sm"
                       variant="outline"
                       onClick={async () => {
-                        await copyTextToClipboard(buildActivityWhatsAppMessage(item, profile));
-                        showToast("Teks pengumuman WhatsApp disalin.", "success");
+                        try {
+                          await copyTextToClipboard(buildActivityWhatsAppMessage(item, profile));
+                          showToast("Teks pengumuman WhatsApp disalin.", "success");
+                        } catch {
+                          showToast("Gagal menyalin teks WhatsApp.", "error");
+                        }
                       }}
                     >
                       <Copy className="w-4 h-4" />
@@ -280,13 +302,21 @@ export function AdminActivitiesTab({ reports = [] }) {
             onChange={(e) => setForm((p) => ({ ...p, related_report_id: e.target.value }))}
           >
             <option value="">-- Tidak ditautkan --</option>
-            {reports
+            {(publicReports.length > 0 ? publicReports : reports)
               .filter((r) => r.visibility === "public")
               .map((r) => (
                 <option key={r.id} value={r.id}>
                   {r.tracking_code} — {r.title}
                 </option>
               ))}
+            {form.related_report_id &&
+              !(publicReports.length > 0 ? publicReports : reports).some(
+                (r) => String(r.id) === String(form.related_report_id)
+              ) && (
+                <option value={form.related_report_id}>
+                  Laporan #{form.related_report_id}
+                </option>
+              )}
           </Select>
           <Textarea
             label="Deskripsi / Pokok Bahasan"
