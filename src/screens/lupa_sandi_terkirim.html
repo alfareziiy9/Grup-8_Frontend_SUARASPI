@@ -1,0 +1,97 @@
+<div class="min-h-screen flex flex-col bg-gradient-to-br from-peach-tint/40 via-light-surface to-primary-soft/30">
+
+    <!-- Contextual Auth Header (No app nav) -->
+    <header class="border-b border-light-outline-variant/60 bg-light-surface">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-3 flex items-center justify-between gap-gutter-md">
+        <a href="../suaraspi-landing/SuaraSPILanding.html" class="flex items-center gap-gutter-sm min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md pr-2">
+          <div class="w-11 h-11 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">diversity_3</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface leading-tight">SuaraSPI</span>
+            <span data-design-text-token="label-md" class="font-mono text-label-md text-light-on-surface-variant tracking-wider uppercase leading-tight">Sidotopo Wetan</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../suaraspi-landing/SuaraSPILanding.html" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Kembali ke beranda</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Auth Split -->
+    <main class="flex-1 flex items-center py-gutter-xl md:py-section">
+      <div class="max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-center">
+
+          <!-- Left Column: Warm Community Intro & Access Info (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center self-start gap-gutter-xs px-gutter-md py-2 rounded-full bg-primary-soft text-on-primary-soft">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md uppercase">RT 14 / RW 13 · SURABAYA</span>
+            </span>
+
+            <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+              Masuk ke ruang warga &amp; pengurus RT 14.
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              Satu pintu untuk memantau laporan lingkungan, mengajukan surat administrasi, dan mengelola agenda kampung Sidotopo Wetan.
+            </p>
+
+            <!-- Role Comparison Summary Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-gutter-md pt-gutter-xs">
+              <div class="bg-light-surface-container-low rounded-lg p-gutter-md border border-light-outline-variant/50 flex items-start gap-gutter-md">
+                <div class="w-11 h-11 rounded-md bg-peach-tint text-on-peach-tint flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">person</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Akses Warga</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Masuk atau daftar akun warga cukup dengan email dan kata sandi.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-light-surface-container-low rounded-lg p-gutter-md border border-light-outline-variant/50 flex items-start gap-gutter-md">
+                <div class="w-11 h-11 rounded-md bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Akses Ketua RT</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Dilindungi verifikasi ganda: PIN 6 digit khusus Ketua RT dan kata sandi.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Auth Card (7 cols) -->
+          <div class="lg:col-span-7">
+                        <section aria-label="Tautan reset terkirim" class="bg-light-surface-container-lowest rounded-xl p-gutter-lg sm:p-gutter-xl shadow-xl border border-light-outline-variant/50 flex flex-col items-center text-center gap-gutter-lg">
+              <div class="w-16 h-16 rounded-full bg-primary-soft text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-display-md" aria-hidden="true">mark_email_read</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs max-w-md">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary uppercase">Tautan Terkirim</span>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Periksa kotak masuk email Anda</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tautan untuk mengatur ulang kata sandi telah dikirim ke <strong>ayu.warga@sidotopowetan.id</strong>.</p>
+              </div>
+              <a href="../auth-masuk/MasukSuaraSPI.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-3 rounded-full bg-accent text-on-accent font-label text-label-lg shadow-sm hover:bg-accent-bright">
+                <span data-design-text-token="label-lg">Kembali ke halaman masuk</span>
+              </a>
+            </section>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    
+
+  </div>

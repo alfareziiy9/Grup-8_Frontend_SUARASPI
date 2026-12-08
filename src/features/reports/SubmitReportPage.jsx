@@ -307,10 +307,10 @@ export function SubmitReportPage({ navigate }) {
       <div className="app-container py-12 flex justify-center">
         <Card className="max-w-lg w-full p-6 sm:p-8 space-y-5">
           <div className="space-y-2">
-            <h1 className="text-2xl font-extrabold text-[#0f261f]">
+            <h1 className="text-2xl font-extrabold text-[#17211c]">
               Masuk Terlebih Dahulu untuk Melapor
             </h1>
-            <p className="text-base text-[#526a61] leading-relaxed">
+            <p className="text-base text-[#5b6a62] leading-relaxed">
               Masuk menggunakan Nomor WhatsApp dan password untuk menyampaikan laporan lingkungan
               (tetap tersedia pilihan anonim) maupun pengajuan surat pengantar RT.
             </p>
@@ -336,12 +336,12 @@ export function SubmitReportPage({ navigate }) {
             </Button>
           </div>
 
-          <p className="text-sm text-[#526a61] pt-2 border-t border-[#dceae2]">
+          <p className="text-sm text-[#5b6a62] pt-2 border-t border-[#e6e0d4]">
             Ingin melihat laporan lingkungan tanpa login?{" "}
             <button
               type="button"
               onClick={() => navigate("reports")}
-              className="font-semibold text-[#0b4d36] hover:underline underline-offset-4 cursor-pointer"
+              className="font-semibold text-[#0e7d66] hover:underline underline-offset-4 cursor-pointer"
             >
               Buka Papan Aspirasi →
             </button>
@@ -360,7 +360,7 @@ export function SubmitReportPage({ navigate }) {
       {/* Header */}
       <div className="space-y-1">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0f261f] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17211c] tracking-tight">
             Sampaikan Laporan Warga
           </h1>
           {user?.family_verified && (
@@ -370,7 +370,7 @@ export function SubmitReportPage({ navigate }) {
             </Badge>
           )}
         </div>
-        <p className="text-sm text-[#526a61]">
+        <p className="text-sm text-[#5b6a62]">
           {profile.rt_label} {kelShort}
         </p>
       </div>
@@ -378,7 +378,7 @@ export function SubmitReportPage({ navigate }) {
       {/* Main Card */}
       <Card className="p-5 sm:p-8 space-y-7">
         {/* Stepper Header 3 Tahap */}
-        <div className="bg-[#f2faf5] border border-[#dceae2] rounded-xl px-4 py-3 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="bg-[#eef8f4] border border-[#e6e0d4] rounded-xl px-4 py-3 flex items-center justify-between gap-2 sm:gap-3">
           {[
             { num: 1, title: "1. Jenis", sub: form.category_id ? "Dipilih" : "Pilih kategori" },
             { num: 2, title: "2. Detail", sub: step === 2 ? "Aktif" : "Selesai" },
@@ -397,10 +397,10 @@ export function SubmitReportPage({ navigate }) {
                   <span
                     className={`w-7 h-7 rounded-full text-xs font-extrabold inline-flex items-center justify-center shrink-0 ${
                       isActive
-                        ? "bg-[#0b4d36] text-white"
+                        ? "bg-[#0e7d66] text-white"
                         : isDone
-                          ? "bg-[#dceee4] text-[#0b4d36]"
-                          : "bg-white border border-[#dceae2] text-[#6b857a]"
+                          ? "bg-[#dceee4] text-[#0e7d66]"
+                          : "bg-white border border-[#e6e0d4] text-[#78867d]"
                     }`}
                   >
                     {isDone && !isActive ? <Check className="w-3.5 h-3.5" /> : item.num}
@@ -408,14 +408,14 @@ export function SubmitReportPage({ navigate }) {
                   <div className="leading-tight min-w-0">
                     <div
                       className={`text-xs font-bold whitespace-nowrap ${
-                        isActive || isDone ? "text-[#0f261f]" : "text-[#6b857a]"
+                        isActive || isDone ? "text-[#17211c]" : "text-[#78867d]"
                       }`}
                     >
                       {item.title}
                     </div>
                     <div
                       className={`text-[11px] whitespace-nowrap hidden sm:block ${
-                        isActive ? "font-bold text-[#0b4d36]" : "text-[#6b857a]"
+                        isActive ? "font-bold text-[#0e7d66]" : "text-[#78867d]"
                       }`}
                     >
                       {item.sub}
@@ -423,7 +423,7 @@ export function SubmitReportPage({ navigate }) {
                   </div>
                 </div>
                 {idx < arr.length - 1 && (
-                  <div className="hidden sm:block flex-1 h-px bg-[#cde0d5]" />
+                  <div className="hidden sm:block flex-1 h-px bg-[#ded8ca]" />
                 )}
               </div>
             );
@@ -435,11 +435,11 @@ export function SubmitReportPage({ navigate }) {
             {/* Kategori Laporan Pill Buttons */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <label className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0f261f]">
-                  <Layers className="w-4 h-4 text-[#0b4d36]" />
+                <label className="inline-flex items-center gap-1.5 text-sm font-bold text-[#17211c]">
+                  <Layers className="w-4 h-4 text-[#0e7d66]" />
                   Kategori Laporan <span className="text-rose-600">*</span>
                 </label>
-                <span className="text-xs text-[#6b857a]">Pilih salah satu</span>
+                <span className="text-xs text-[#78867d]">Pilih salah satu</span>
               </div>
 
               <div className="flex flex-wrap gap-2">
@@ -452,8 +452,8 @@ export function SubmitReportPage({ navigate }) {
                       onClick={() => handleCategorySelect(cat)}
                       className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
                         active
-                          ? "bg-[#0b4d36] border-[#0b4d36] text-white"
-                          : "bg-white border-[#dceae2] text-[#244237] hover:bg-[#f4faf7]"
+                          ? "bg-[#0e7d66] border-[#0e7d66] text-white"
+                          : "bg-white border-[#e6e0d4] text-[#215247] hover:bg-[#eef8f4]"
                       }`}
                     >
                       {active && <Check className="w-3.5 h-3.5" />}
@@ -471,8 +471,8 @@ export function SubmitReportPage({ navigate }) {
 
             {/* Tipe Pengajuan: 2 Card Radio */}
             <div className="space-y-2.5">
-              <label className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0f261f]">
-                <FileText className="w-4 h-4 text-[#0b4d36]" />
+              <label className="inline-flex items-center gap-1.5 text-sm font-bold text-[#17211c]">
+                <FileText className="w-4 h-4 text-[#0e7d66]" />
                 Tipe Pengajuan <span className="text-rose-600">*</span>
               </label>
 
@@ -482,25 +482,25 @@ export function SubmitReportPage({ navigate }) {
                   onClick={() => handleTypeSwitch("lingkungan")}
                   className={`p-4 rounded-xl border-2 text-left transition-colors cursor-pointer flex items-start justify-between gap-3 ${
                     !isAdministrasi
-                      ? "border-[#0b4d36] bg-[#f4faf7]"
-                      : "border-[#dceae2] bg-white hover:border-[#b7d0c2]"
+                      ? "border-[#0e7d66] bg-[#eef8f4]"
+                      : "border-[#e6e0d4] bg-white hover:border-[#cfc8b8]"
                   }`}
                 >
                   <div className="space-y-1">
-                    <div className="flex items-center gap-2 text-sm font-extrabold text-[#0f261f]">
+                    <div className="flex items-center gap-2 text-sm font-extrabold text-[#17211c]">
                       <span>Pengaduan / Keluhan</span>
                       {!isAdministrasi && <Badge variant="success">Aktif</Badge>}
                     </div>
-                    <p className="text-xs text-[#526a61] leading-snug">
+                    <p className="text-xs text-[#5b6a62] leading-snug">
                       Laporan kendala fasilitas lingkungan atau ketertiban umum.
                     </p>
                   </div>
                   <span
                     className={`w-4 h-4 rounded-full border-2 mt-0.5 shrink-0 flex items-center justify-center ${
-                      !isAdministrasi ? "border-[#0b4d36]" : "border-[#9fb8ac]"
+                      !isAdministrasi ? "border-[#0e7d66]" : "border-[#a9b5ac]"
                     }`}
                   >
-                    {!isAdministrasi && <span className="w-2 h-2 rounded-full bg-[#0b4d36]" />}
+                    {!isAdministrasi && <span className="w-2 h-2 rounded-full bg-[#0e7d66]" />}
                   </span>
                 </button>
 
@@ -509,12 +509,12 @@ export function SubmitReportPage({ navigate }) {
                   onClick={() => handleTypeSwitch("administrasi")}
                   className={`p-4 rounded-xl border-2 text-left transition-colors cursor-pointer flex items-start justify-between gap-3 ${
                     isAdministrasi
-                      ? "border-[#0b4d36] bg-[#f4faf7]"
-                      : "border-[#dceae2] bg-white hover:border-[#b7d0c2]"
+                      ? "border-[#0e7d66] bg-[#eef8f4]"
+                      : "border-[#e6e0d4] bg-white hover:border-[#cfc8b8]"
                   }`}
                 >
                   <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-1.5 text-sm font-extrabold text-[#0f261f]">
+                    <div className="flex flex-wrap items-center gap-1.5 text-sm font-extrabold text-[#17211c]">
                       <span>Permohonan Layanan</span>
                       {isAdministrasi && <Badge variant="success">Aktif</Badge>}
                       {!isKkLinked && (
@@ -524,16 +524,16 @@ export function SubmitReportPage({ navigate }) {
                         </Badge>
                       )}
                     </div>
-                    <p className="text-xs text-[#526a61] leading-snug">
+                    <p className="text-xs text-[#5b6a62] leading-snug">
                       Surat pengantar RT atau layanan privat (memerlukan identitas).
                     </p>
                   </div>
                   <span
                     className={`w-4 h-4 rounded-full border-2 mt-0.5 shrink-0 flex items-center justify-center ${
-                      isAdministrasi ? "border-[#0b4d36]" : "border-[#9fb8ac]"
+                      isAdministrasi ? "border-[#0e7d66]" : "border-[#a9b5ac]"
                     }`}
                   >
-                    {isAdministrasi && <span className="w-2 h-2 rounded-full bg-[#0b4d36]" />}
+                    {isAdministrasi && <span className="w-2 h-2 rounded-full bg-[#0e7d66]" />}
                   </span>
                 </button>
               </div>
@@ -542,10 +542,10 @@ export function SubmitReportPage({ navigate }) {
             {isPrivateLetterBlocked ? (
               <div className="p-5 rounded-xl border-l-4 border-l-amber-600 bg-amber-50/70 border border-amber-200 space-y-4">
                 <div className="space-y-1.5">
-                  <h3 className="text-base font-bold text-[#0f261f]">
+                  <h3 className="text-base font-bold text-[#17211c]">
                     Pengajuan Surat Privat Khusus Warga Tertaut Data KK
                   </h3>
-                  <p className="text-sm text-[#3b574c] leading-relaxed">
+                  <p className="text-sm text-[#3a6358] leading-relaxed">
                     Akun Anda belum tertaut dengan Data Induk Kartu Keluarga (KK) {profile.rt_label}.
                     Silakan ajukan penautan KK di Portal Warga terlebih dahulu agar permohonan surat
                     dapat diproses Pengurus RT.
@@ -600,12 +600,12 @@ export function SubmitReportPage({ navigate }) {
                   <div className="flex items-center justify-between gap-2">
                     <label
                       htmlFor="submit-description"
-                      className="text-sm sm:text-base font-semibold text-[#0f261f]"
+                      className="text-sm sm:text-base font-semibold text-[#17211c]"
                     >
                       {isAdministrasi ? "Keperluan & Kelengkapan Berkas" : "Deskripsi Masalah"}{" "}
                       <span className="text-rose-600">*</span>
                     </label>
-                    <span className="text-xs font-medium text-[#6b857a]">
+                    <span className="text-xs font-medium text-[#78867d]">
                       {form.description.length} / 500 karakter
                     </span>
                   </div>
@@ -621,10 +621,10 @@ export function SubmitReportPage({ navigate }) {
                         ? "Tuliskan keperluan surat dan dokumen pendukung yang sudah disiapkan..."
                         : "Jelaskan kondisi di lapangan, sejak kapan terjadi, dan dampaknya bagi warga..."
                     }
-                    className={`w-full px-3.5 py-2.5 text-sm sm:text-base bg-white border rounded-xl text-[#0f261f] placeholder:text-[#7c968b] focus:outline-none focus:ring-2 ${
+                    className={`w-full px-3.5 py-2.5 text-sm sm:text-base bg-white border rounded-xl text-[#17211c] placeholder:text-[#8a978e] focus:outline-none focus:ring-2 ${
                       errors.description
                         ? "border-rose-500 focus:border-rose-600 focus:ring-rose-200"
-                        : "border-[#dceae2] focus:border-[#0b4d36] focus:ring-[#0b4d36]/15"
+                        : "border-[#e6e0d4] focus:border-[#0e7d66] focus:ring-[#0e7d66]/15"
                     }`}
                   />
                   {errors.description && (
@@ -633,7 +633,7 @@ export function SubmitReportPage({ navigate }) {
                     </p>
                   )}
                   {form.description.trim().length > 0 && form.description.trim().length < 30 && (
-                    <div className="px-3.5 py-2 rounded-xl bg-[#e7f4ed] border border-[#cde4d7] text-xs text-[#0b4d36] flex items-center gap-2">
+                    <div className="px-3.5 py-2 rounded-xl bg-[#d9f1e9] border border-[#d7efe6] text-xs text-[#0e7d66] flex items-center gap-2">
                       <Info className="w-4 h-4 shrink-0" />
                       <span>
                         <strong>Saran perbaikan:</strong> Mohon tambahkan sedikit detail patokan
@@ -656,7 +656,7 @@ export function SubmitReportPage({ navigate }) {
 
                 {/* Tingkat Urgensi Pills */}
                 <div className="space-y-2">
-                  <label className="block text-sm font-bold text-[#0f261f]">
+                  <label className="block text-sm font-bold text-[#17211c]">
                     Tingkat Urgensi <span className="text-rose-600">*</span>
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -674,10 +674,10 @@ export function SubmitReportPage({ navigate }) {
                           onClick={() => setForm((prev) => ({ ...prev, urgency: opt.value }))}
                           className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
                             active
-                              ? "bg-[#0b4d36] border-[#0b4d36] text-white"
+                              ? "bg-[#0e7d66] border-[#0e7d66] text-white"
                               : opt.value !== "Sedang"
-                                ? "bg-white border-[#dceae2] text-rose-700 hover:bg-rose-50"
-                                : "bg-white border-[#dceae2] text-[#244237] hover:bg-[#f4faf7]"
+                                ? "bg-white border-[#e6e0d4] text-rose-700 hover:bg-rose-50"
+                                : "bg-white border-[#e6e0d4] text-[#215247] hover:bg-[#eef8f4]"
                           }`}
                         >
                           <Icon className="w-3.5 h-3.5" />
@@ -691,14 +691,14 @@ export function SubmitReportPage({ navigate }) {
                 {/* Foto Bukti Lapangan */}
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <label className="text-sm font-bold text-[#0f261f]">
+                    <label className="text-sm font-bold text-[#17211c]">
                       {isAdministrasi ? "Foto Berkas Pendukung" : "Foto Bukti Lapangan"}
                     </label>
-                    <span className="text-xs text-[#6b857a]">
+                    <span className="text-xs text-[#78867d]">
                       {photoItems.length} dari 2 foto terunggah
                     </span>
                   </div>
-                  <p className="text-xs text-[#526a61]">
+                  <p className="text-xs text-[#5b6a62]">
                     {isAdministrasi
                       ? "Unggah foto berkas (maks. 2 foto, JPG/PNG/WEBP). Disimpan privat untuk verifikasi Ketua RT."
                       : "Unggah foto pendukung agar tim teknis RT dapat memperkirakan kebutuhan perbaikan (maks. 2 foto, JPG/PNG/WEBP)."}
@@ -708,17 +708,17 @@ export function SubmitReportPage({ navigate }) {
                     {photoItems.map((item, idx) => (
                       <div
                         key={item.previewUrl}
-                        className="rounded-xl overflow-hidden border border-[#dceae2] bg-white"
+                        className="rounded-xl overflow-hidden border border-[#e6e0d4] bg-white"
                       >
                         <img
                           src={item.previewUrl}
                           alt={`Foto ${idx + 1}`}
                           className="w-full h-28 object-cover"
                         />
-                        <div className="px-2.5 py-2 flex items-center justify-between gap-2 text-xs text-[#244237] border-t border-[#ebf3ee]">
+                        <div className="px-2.5 py-2 flex items-center justify-between gap-2 text-xs text-[#215247] border-t border-[#ece7dd]">
                           <div className="min-w-0">
                             <div className="truncate font-semibold">{item.file.name}</div>
-                            <div className="text-[11px] text-[#6b857a]">
+                            <div className="text-[11px] text-[#78867d]">
                               {formatFileSize(item.compressedSize)}
                             </div>
                           </div>
@@ -735,12 +735,12 @@ export function SubmitReportPage({ navigate }) {
                     ))}
 
                     {photoItems.length < 2 && (
-                      <label className="min-h-[146px] rounded-xl border-2 border-dashed border-[#c7ddd1] bg-[#f7fbf9] hover:border-[#0b4d36] hover:bg-[#eff8f3] flex flex-col items-center justify-center gap-1.5 p-4 text-center cursor-pointer transition-colors">
-                        <Camera className="w-5 h-5 text-[#0b4d36]" />
-                        <span className="text-xs font-bold text-[#0b4d36]">
+                      <label className="min-h-[146px] rounded-xl border-2 border-dashed border-[#c7ddd1] bg-[#f7f5f0] hover:border-[#0e7d66] hover:bg-[#eff8f3] flex flex-col items-center justify-center gap-1.5 p-4 text-center cursor-pointer transition-colors">
+                        <Camera className="w-5 h-5 text-[#0e7d66]" />
+                        <span className="text-xs font-bold text-[#0e7d66]">
                           {compressingPhotos ? "Memproses..." : "+ Tambah Foto"}
                         </span>
-                        <span className="text-[11px] text-[#6b857a]">Format JPG/PNG/WEBP</span>
+                        <span className="text-[11px] text-[#78867d]">Format JPG/PNG/WEBP</span>
                         <input
                           type="file"
                           accept="image/jpeg,image/png,image/webp"
@@ -755,14 +755,14 @@ export function SubmitReportPage({ navigate }) {
                 </div>
 
                 {/* Toggle Anonim */}
-                <div className="p-4 rounded-xl bg-[#f3faf6] border border-[#dceae2] flex items-center justify-between gap-4">
+                <div className="p-4 rounded-xl bg-[#eef8f4] border border-[#e6e0d4] flex items-center justify-between gap-4">
                   <div className="flex items-start gap-2.5">
-                    <EyeOff className="w-4 h-4 text-[#0b4d36] shrink-0 mt-0.5" />
+                    <EyeOff className="w-4 h-4 text-[#0e7d66] shrink-0 mt-0.5" />
                     <div className="space-y-0.5">
-                      <div className="text-sm font-bold text-[#0f261f]">
+                      <div className="text-sm font-bold text-[#17211c]">
                         Kirim Sebagai Laporan Anonim
                       </div>
-                      <p className="text-xs text-[#526a61]">
+                      <p className="text-xs text-[#5b6a62]">
                         {isAdministrasi
                           ? "Permohonan layanan memerlukan identitas Anda."
                           : "Nama dan identitas Anda akan disamarkan dari publik pada laporan umum."}
@@ -783,7 +783,7 @@ export function SubmitReportPage({ navigate }) {
                       isAdministrasi
                         ? "bg-slate-200 cursor-not-allowed"
                         : isAnonymousActive
-                          ? "bg-[#0b4d36] cursor-pointer"
+                          ? "bg-[#0e7d66] cursor-pointer"
                           : "bg-[#c8dad0] cursor-pointer"
                     }`}
                   >
@@ -825,7 +825,7 @@ export function SubmitReportPage({ navigate }) {
                 </div>
 
                 {/* Tombol Footer Step 2 */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#ebf3ee]">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#ece7dd]">
                   <Button
                     variant="outline"
                     onClick={() => navigate(isAdmin ? "admin" : "reports")}
@@ -844,9 +844,9 @@ export function SubmitReportPage({ navigate }) {
         ) : (
           /* STEP 3: Tinjau & Kirim */
           <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-            <div className="bg-[#f4faf7] border border-[#dceae2] rounded-xl p-5 space-y-4">
+            <div className="bg-[#eef8f4] border border-[#e6e0d4] rounded-xl p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-base font-extrabold text-[#0f261f]">
+                <h2 className="text-base font-extrabold text-[#17211c]">
                   Ringkasan Laporan Sebelum Dikirim
                 </h2>
                 <Badge variant={isAdministrasi ? "warning" : "success"}>
@@ -854,25 +854,25 @@ export function SubmitReportPage({ navigate }) {
                 </Badge>
               </div>
 
-              <dl className="divide-y divide-[#dceae2] text-sm">
+              <dl className="divide-y divide-[#e6e0d4] text-sm">
                 <div className="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
-                  <dt className="text-[#526a61] font-medium">Kategori</dt>
-                  <dd className="sm:col-span-2 font-bold text-[#0f261f]">
+                  <dt className="text-[#5b6a62] font-medium">Kategori</dt>
+                  <dd className="sm:col-span-2 font-bold text-[#17211c]">
                     {selectedCategoryName}
                     {isAdministrasi && form.letter_type ? ` · ${form.letter_type}` : ""}
                   </dd>
                 </div>
                 <div className="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
-                  <dt className="text-[#526a61] font-medium">Judul</dt>
-                  <dd className="sm:col-span-2 font-bold text-[#0f261f]">{form.title}</dd>
+                  <dt className="text-[#5b6a62] font-medium">Judul</dt>
+                  <dd className="sm:col-span-2 font-bold text-[#17211c]">{form.title}</dd>
                 </div>
                 <div className="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
-                  <dt className="text-[#526a61] font-medium">Lokasi</dt>
-                  <dd className="sm:col-span-2 font-semibold text-[#0f261f]">{form.location}</dd>
+                  <dt className="text-[#5b6a62] font-medium">Lokasi</dt>
+                  <dd className="sm:col-span-2 font-semibold text-[#17211c]">{form.location}</dd>
                 </div>
                 <div className="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
-                  <dt className="text-[#526a61] font-medium">Urgensi &amp; Pelapor</dt>
-                  <dd className="sm:col-span-2 text-[#0f261f]">
+                  <dt className="text-[#5b6a62] font-medium">Urgensi &amp; Pelapor</dt>
+                  <dd className="sm:col-span-2 text-[#17211c]">
                     {form.urgency} ·{" "}
                     <strong>
                       {isAnonymousActive ? "Warga Anonim" : form.reporter_name}
@@ -881,14 +881,14 @@ export function SubmitReportPage({ navigate }) {
                   </dd>
                 </div>
                 <div className="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
-                  <dt className="text-[#526a61] font-medium">Uraian</dt>
-                  <dd className="sm:col-span-2 text-[#244237] whitespace-pre-line">
+                  <dt className="text-[#5b6a62] font-medium">Uraian</dt>
+                  <dd className="sm:col-span-2 text-[#215247] whitespace-pre-line">
                     {form.description}
                   </dd>
                 </div>
                 <div className="py-2.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
-                  <dt className="text-[#526a61] font-medium">Foto Lampiran</dt>
-                  <dd className="sm:col-span-2 text-[#0f261f]">
+                  <dt className="text-[#5b6a62] font-medium">Foto Lampiran</dt>
+                  <dd className="sm:col-span-2 text-[#17211c]">
                     {photoItems.length > 0 ? `${photoItems.length} foto siap diunggah` : "Tidak ada"}
                   </dd>
                 </div>
@@ -918,13 +918,13 @@ export function SubmitReportPage({ navigate }) {
       >
         {createdReport && (
           <div className="space-y-5">
-            <div className="flex items-start gap-3 p-4 rounded-xl border-l-4 border-l-[#0b4d36] bg-[#f3faf6]">
-              <CheckCircle2 className="w-6 h-6 text-[#0b4d36] shrink-0 mt-0.5" />
+            <div className="flex items-start gap-3 p-4 rounded-xl border-l-4 border-l-[#0e7d66] bg-[#eef8f4]">
+              <CheckCircle2 className="w-6 h-6 text-[#0e7d66] shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <h4 className="text-base sm:text-lg font-bold text-[#0f261f]">
+                <h4 className="text-base sm:text-lg font-bold text-[#17211c]">
                   {createdReport.title}
                 </h4>
-                <p className="text-sm text-[#526a61]">
+                <p className="text-sm text-[#5b6a62]">
                   {createdReport.visibility === "private"
                     ? "Permohonan surat Anda disimpan secara privat dan menunggu verifikasi Pengurus RT."
                     : "Laporan lingkungan Anda sudah tercatat dan dapat dipantau progresnya."}
@@ -932,18 +932,18 @@ export function SubmitReportPage({ navigate }) {
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#f4faf7] border border-[#dceae2] space-y-2 text-center">
-              <span className="block text-sm font-semibold text-[#526a61]">
+            <div className="p-4 rounded-xl bg-[#eef8f4] border border-[#e6e0d4] space-y-2 text-center">
+              <span className="block text-sm font-semibold text-[#5b6a62]">
                 Kode Tiket Pelacakan (Simpan untuk Memantau Progres)
               </span>
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <span className="text-2xl font-mono font-extrabold text-[#0b4d36]">
+                <span className="text-2xl font-mono font-extrabold text-[#0e7d66]">
                   {createdReport.tracking_code}
                 </span>
                 <Button variant="outline" size="sm" onClick={handleCopyTicket}>
                   {copied ? (
                     <>
-                      <Check className="w-4 h-4 text-[#0b4d36]" />
+                      <Check className="w-4 h-4 text-[#0e7d66]" />
                       Disalin
                     </>
                   ) : (

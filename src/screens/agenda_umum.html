@@ -1,0 +1,368 @@
+<div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Header (Matches Landing Page Shell: Informasi RT & Agenda umum) -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-3 flex items-center justify-between gap-gutter-md">
+        <a href="../suaraspi-landing/SuaraSPILanding.html" class="flex items-center gap-gutter-sm min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md pr-2">
+          <div class="w-11 h-11 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">diversity_3</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface leading-tight">SuaraSPI</span>
+            <span data-design-text-token="label-md" class="font-mono text-label-md text-light-on-surface-variant tracking-wider uppercase leading-tight">Sidotopo Wetan</span>
+          </div>
+        </a>
+
+        <!-- Center Pill Nav: Informasi RT & Agenda umum -->
+        <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-gutter-xs bg-light-surface-container-low p-1.5 rounded-full border border-light-outline-variant/40">
+          <a href="../suaraspi-landing/SuaraSPILanding.html" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Informasi RT</span>
+          </a>
+          <a href="#jadwal-lengkap" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Agenda umum</span>
+          </a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../suaraspi-landing/SuaraSPILanding.html#cara-kerja" class="hidden md:inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">help</span>
+            <span data-design-text-token="label-lg">Bantuan</span>
+          </a>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="../auth-masuk/MasukSuaraSPI.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-3 rounded-full bg-accent text-on-accent font-label text-label-lg shadow-sm hover:bg-accent-bright hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-transform transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Masuk sebagai warga</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-light-surface">
+
+      <!-- 1. DETAIL AGENDA TERBUKA (04 Des — Sesuai Gambar Referensi) -->
+      <section class="py-gutter-xl md:py-12">
+        <div class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl">
+          <article id="detail-agenda-utama" class="bg-light-surface-container-lowest rounded-xl shadow-xl border border-light-outline-variant/50 overflow-hidden">
+            <!-- Top pine accent bar -->
+            <div class="h-1.5 w-full bg-light-primary"></div>
+
+            <div class="p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+              <!-- Back link -->
+              <div>
+                <a href="../suaraspi-landing/SuaraSPILanding.html#agenda" class="inline-flex items-center gap-gutter-xs min-h-[48px] font-label text-label-lg text-light-primary hover:text-accent underline underline-offset-4 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+                  <span data-design-text-token="label-lg">Kembali</span>
+                </a>
+              </div>
+
+              <!-- Event Title -->
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md">
+                    <span data-design-text-token="label-md">Kegiatan · Terjadwal</span>
+                  </span>
+                  <span class="inline-flex items-center px-gutter-md py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-md tabular-nums">
+                    <span data-design-text-token="mono-md">04 DES 2026</span>
+                  </span>
+                </div>
+                <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+                  Kerja bakti membersihkan saluran air
+                </h1>
+              </div>
+
+              <!-- Highlighted Schedule Box (from screenshot) -->
+              <div class="bg-primary-soft/45 rounded-lg p-gutter-md sm:p-gutter-lg flex items-start sm:items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded-md bg-light-surface-container-lowest text-light-primary flex items-center justify-center shrink-0 shadow-sm">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_today</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                    Kegiatan · Terjadwal · Jumat, 4 Desember
+                  </p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">
+                    07:00 WIB · Balai RT 14 Sidotopo Wetan
+                  </p>
+                </div>
+              </div>
+
+              <!-- Keterangan -->
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Keterangan</h2>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                  Bawa sapu atau pengki. Kita mulai dari halaman balai RT.
+                </p>
+              </div>
+
+              <!-- Divider & Penanggung Jawab -->
+              <div class="pt-gutter-md border-t border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Penanggung jawab</span>
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Pak Dedi</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Nomor WhatsApp belum dicantumkan.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. JADWAL DAN PENGUMUMAN RT LAINNYA (Desember 2026 — Kalender + Daftar Bulan Ini) -->
+      <section id="jadwal-lengkap" class="py-section bg-light-surface-container-low border-t border-light-outline-variant/40">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+            <div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent uppercase">RT 14 · RW 13</span>
+              <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface mt-gutter-xs text-balance">
+                Jadwal dan pengumuman RT bulan ini
+              </h2>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter kategori agenda">
+              <button type="button" data-filter="semua" class="filter-pill min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Semua</span>
+              </button>
+              <button type="button" data-filter="Kegiatan" class="filter-pill min-h-[48px] px-gutter-lg rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Kegiatan</span>
+              </button>
+              <button type="button" data-filter="Rapat" class="filter-pill min-h-[48px] px-gutter-lg rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Rapat</span>
+              </button>
+              <button type="button" data-filter="Pengumuman" class="filter-pill min-h-[48px] px-gutter-lg rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Pengumuman</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left Column: Calendar Card Desember 2026 (5 cols) -->
+            <div class="lg:col-span-5 bg-light-surface-container-lowest rounded-xl p-gutter-lg border border-light-outline-variant/50 shadow-sm flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Desember 2026</h3>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" aria-label="Bulan lalu" class="min-h-[48px] px-gutter-md rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-label-md inline-flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_left</span>
+                    <span data-design-text-token="label-md">Lalu</span>
+                  </button>
+                  <button type="button" aria-label="Bulan depan" class="min-h-[48px] px-gutter-md rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-label-md inline-flex items-center gap-gutter-xs">
+                    <span data-design-text-token="label-md">Depan</span>
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Weekday headers -->
+              <div class="grid grid-cols-7 gap-gutter-xs text-center">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant py-1">Sen</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant py-1">Sel</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant py-1">Rab</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant py-1">Kam</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant py-1">Jum</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant py-1">Sab</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant py-1">Min</span>
+              </div>
+
+              <!-- December 2026 Grid (1 Dec is Tuesday) -->
+              <div class="grid grid-cols-7 gap-gutter-xs text-center font-mono tabular-nums">
+                <span></span>
+                <a href="#agenda-01" class="min-h-[44px] rounded-md flex flex-col items-center justify-center hover:bg-light-surface-container text-light-on-surface">
+                  <span data-design-text-token="label-md" class="font-mono text-label-md">1</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-outline mt-0.5"></span>
+                </a>
+                <a href="#agenda-02" class="min-h-[44px] rounded-md flex flex-col items-center justify-center hover:bg-light-surface-container text-light-on-surface">
+                  <span data-design-text-token="label-md" class="font-mono text-label-md">2</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-outline mt-0.5"></span>
+                </a>
+                <a href="#agenda-03" class="min-h-[44px] rounded-md flex flex-col items-center justify-center border border-light-outline-variant bg-peach-tint/50 text-light-on-surface">
+                  <span data-design-text-token="label-md" class="font-mono text-label-md">3</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent mt-0.5"></span>
+                </a>
+                <a href="#detail-agenda-utama" aria-current="date" class="min-h-[44px] rounded-md flex flex-col items-center justify-center bg-light-primary text-light-on-primary shadow-sm">
+                  <span data-design-text-token="label-md" class="font-mono text-label-md">4</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-bright mt-0.5"></span>
+                </a>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">5</span></span>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">6</span></span>
+
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">7</span></span>
+                <a href="#agenda-08" class="min-h-[44px] rounded-md flex flex-col items-center justify-center hover:bg-light-surface-container text-light-on-surface">
+                  <span data-design-text-token="label-md" class="font-mono text-label-md">8</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-primary mt-0.5"></span>
+                </a>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">9</span></span>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">10</span></span>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">11</span></span>
+                <a href="#agenda-12" class="min-h-[44px] rounded-md flex flex-col items-center justify-center hover:bg-light-surface-container text-light-on-surface">
+                  <span data-design-text-token="label-md" class="font-mono text-label-md">12</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-primary mt-0.5"></span>
+                </a>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">13</span></span>
+
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">14</span></span>
+                <a href="#agenda-15" class="min-h-[44px] rounded-md flex flex-col items-center justify-center hover:bg-light-surface-container text-light-on-surface">
+                  <span data-design-text-token="label-md" class="font-mono text-label-md">15</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-primary mt-0.5"></span>
+                </a>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">16</span></span>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">17</span></span>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">18</span></span>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">19</span></span>
+                <a href="#agenda-20" class="min-h-[44px] rounded-md flex flex-col items-center justify-center hover:bg-light-surface-container text-light-on-surface">
+                  <span data-design-text-token="label-md" class="font-mono text-label-md">20</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-primary mt-0.5"></span>
+                </a>
+
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">21</span></span>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">22</span></span>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">23</span></span>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">24</span></span>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">25</span></span>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">26</span></span>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">27</span></span>
+
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">28</span></span>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">29</span></span>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">30</span></span>
+                <span class="min-h-[44px] flex items-center justify-center text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-mono text-label-md">31</span></span>
+              </div>
+
+              <div class="pt-gutter-sm border-t border-light-outline-variant/40 flex items-center gap-gutter-md">
+                <a href="#agenda-03" class="font-label text-label-md text-light-primary underline underline-offset-4">
+                  <span data-design-text-token="label-md">Hari ini (03 Des)</span>
+                </a>
+                <a href="#jadwal-lengkap" class="font-label text-label-md text-light-on-surface-variant underline underline-offset-4">
+                  <span data-design-text-token="label-md">Seluruh bulan</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Daftar Bulan Ini (7 cols) -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <!-- 04 Des (Sedang dibuka) -->
+              <article data-category="Kegiatan" class="agenda-row bg-light-surface-container-lowest rounded-md p-gutter-md border-2 border-light-primary flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-16 h-16 rounded-md bg-light-primary text-light-on-primary flex flex-col items-center justify-center shrink-0">
+                    <span data-design-text-token="headline-md" class="font-mono text-headline-md leading-none tabular-nums">04</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Des</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-accent">Sedang dibuka · Kegiatan · 07:00 WIB</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Kerja bakti membersihkan saluran air</h3>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Balai RT</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">check_circle</span>
+              </article>
+
+              <!-- 08 Des -->
+              <a id="agenda-08" href="#agenda-08" data-category="Rapat" class="agenda-row bg-light-surface-container-lowest rounded-md p-gutter-md border border-light-outline-variant/60 flex items-center justify-between gap-gutter-md hover:border-accent hover:-translate-y-0.5 transition-transform transition-colors duration-state-change ease-state-change">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-16 h-16 rounded-md bg-primary-soft text-on-primary-soft flex flex-col items-center justify-center shrink-0">
+                    <span data-design-text-token="headline-md" class="font-mono text-headline-md leading-none tabular-nums">08</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Des</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Rapat · 19:00 WIB · Terjadwal</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Rapat penataan parkir Gang Melati</h3>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Balai RT</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+              </a>
+
+              <!-- 12 Des -->
+              <a id="agenda-12" href="#agenda-12" data-category="Kegiatan" class="agenda-row bg-light-surface-container-lowest rounded-md p-gutter-md border border-light-outline-variant/60 flex items-center justify-between gap-gutter-md hover:border-accent hover:-translate-y-0.5 transition-transform transition-colors duration-state-change ease-state-change">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-16 h-16 rounded-md bg-primary-soft text-on-primary-soft flex flex-col items-center justify-center shrink-0">
+                    <span data-design-text-token="headline-md" class="font-mono text-headline-md leading-none tabular-nums">12</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Des</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Kegiatan · 08:30 WIB · Terjadwal</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Posyandu Balita &amp; Lansia RW 13</h3>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Balai RW 13</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+              </a>
+
+              <!-- 15 Des -->
+              <a id="agenda-15" href="#agenda-15" data-category="Kegiatan" class="agenda-row bg-light-surface-container-lowest rounded-md p-gutter-md border border-light-outline-variant/60 flex items-center justify-between gap-gutter-md hover:border-accent hover:-translate-y-0.5 transition-transform transition-colors duration-state-change ease-state-change">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-16 h-16 rounded-md bg-primary-soft text-on-primary-soft flex flex-col items-center justify-center shrink-0">
+                    <span data-design-text-token="headline-md" class="font-mono text-headline-md leading-none tabular-nums">15</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Des</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Kegiatan · 07:30 WIB · Terjadwal</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Pengecatan ulang gapura Gang Melati</h3>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Gapura RT 14</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+              </a>
+
+              <!-- 03 Des (Pengumuman mendesak) -->
+              <a id="agenda-03" href="../warga-detail-pengumuman/DetailPengumuman.html" data-category="Pengumuman" class="agenda-row bg-light-surface-container-lowest rounded-md p-gutter-md border border-light-outline-variant/60 flex items-center justify-between gap-gutter-md hover:border-accent hover:-translate-y-0.5 transition-transform transition-colors duration-state-change ease-state-change">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-16 h-16 rounded-md bg-peach-tint text-on-peach-tint flex flex-col items-center justify-center shrink-0">
+                    <span data-design-text-token="headline-md" class="font-mono text-headline-md leading-none tabular-nums">03</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Des</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-accent">Pengumuman · 08:00 WIB · Mendesak</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Penutupan sementara Gang Melati</h3>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Gang Melati</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+              </a>
+
+              <!-- 02 Des (Selesai) -->
+              <a id="agenda-02" href="#agenda-02" data-category="Rapat" class="agenda-row bg-light-surface-container-lowest rounded-md p-gutter-md border border-light-outline-variant/60 flex items-center justify-between gap-gutter-md hover:border-accent hover:-translate-y-0.5 transition-transform transition-colors duration-state-change ease-state-change">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-16 h-16 rounded-md bg-light-surface-container text-light-on-surface-variant flex flex-col items-center justify-center shrink-0">
+                    <span data-design-text-token="headline-md" class="font-mono text-headline-md leading-none tabular-nums">02</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Des</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Rapat · 19:30 WIB · Selesai</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Rapat perbaikan penerangan gang</h3>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Balai RT</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+              </a>
+
+              <!-- 01 Des (Selesai) -->
+              <a id="agenda-01" href="#agenda-01" data-category="Kegiatan" class="agenda-row bg-light-surface-container-lowest rounded-md p-gutter-md border border-light-outline-variant/60 flex items-center justify-between gap-gutter-md hover:border-accent hover:-translate-y-0.5 transition-transform transition-colors duration-state-change ease-state-change">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-16 h-16 rounded-md bg-light-surface-container text-light-on-surface-variant flex flex-col items-center justify-center shrink-0">
+                    <span data-design-text-token="headline-md" class="font-mono text-headline-md leading-none tabular-nums">01</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Des</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Kegiatan · 07:00 WIB · Selesai</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Kerja bakti halaman balai RT</h3>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Balai RT</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Matches Landing Page & Screenshot Shell) -->
+    
+
+  </div>

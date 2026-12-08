@@ -1,0 +1,479 @@
+<div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-3 flex items-center justify-between gap-gutter-md">
+        <!-- Brand -->
+        <a href="#beranda" class="flex items-center gap-gutter-sm min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md pr-2">
+          <div class="w-11 h-11 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">diversity_3</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface leading-tight">SuaraSPI</span>
+            <span data-design-text-token="label-md" class="font-mono text-label-md text-light-on-surface-variant tracking-wider uppercase leading-tight">Sidotopo Wetan</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation (matches screenshot: Informasi RT & Agenda umum) -->
+        <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-gutter-xs bg-light-surface-container-low p-1.5 rounded-full border border-light-outline-variant/40">
+          <a href="#masalah-solusi" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Informasi RT</span>
+          </a>
+          <a href="#agenda" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Agenda umum</span>
+          </a>
+        </nav>
+
+        <!-- Header Actions & Mobile Menu Toggle -->
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#cara-kerja" class="hidden md:inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">help</span>
+            <span data-design-text-token="label-lg">Bantuan</span>
+          </a>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="#masuk-warga" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-3 rounded-full bg-accent text-on-accent font-label text-label-lg shadow-sm hover:bg-accent-bright hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-transform transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Masuk sebagai warga</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-nav-panel" class="lg:hidden inline-flex items-center justify-center w-12 h-12 min-h-[48px] rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-panel" class="hidden lg:hidden border-t border-light-outline-variant/40 bg-light-surface-container-low px-gutter-md py-gutter-md">
+        <nav aria-label="Navigasi seluler" class="flex flex-col gap-gutter-sm">
+          <a href="#masalah-solusi" class="inline-flex items-center min-h-[48px] px-gutter-md rounded-md bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Informasi RT</span>
+          </a>
+          <a href="#agenda" class="inline-flex items-center min-h-[48px] px-gutter-md rounded-md text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">
+            <span data-design-text-token="label-lg">Agenda umum</span>
+          </a>
+          <a href="#cara-kerja" class="inline-flex items-center min-h-[48px] px-gutter-md rounded-md text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">
+            <span data-design-text-token="label-lg">Bantuan</span>
+          </a>
+          <a href="#masuk-warga" class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-3 rounded-full bg-accent text-on-accent font-label text-label-lg mt-2">
+            <span data-design-text-token="label-lg">Masuk sebagai warga</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. HERO SECTION (Asymmetric Split + Overlapping Announcement Card + Custom Illustration) -->
+      <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-peach-tint/60 via-light-surface to-primary-soft/40 pt-gutter-lg pb-section md:pt-gutter-xl md:pb-24">
+        <!-- Decorative organic SVG shapes with subtle parallax -->
+        <svg class="parallax-shape pointer-events-none absolute -top-16 -right-24 w-96 h-96 text-accent-soft/60" data-speed="0.06" viewBox="0 0 400 400" fill="currentColor" aria-hidden="true">
+          <path d="M318,76C364,122,386,198,361,259C336,320,264,366,189,372C114,378,36,344,18,275C0,206,42,102,108,54C174,6,272,30,318,76Z"></path>
+        </svg>
+        <svg class="parallax-shape pointer-events-none absolute -bottom-24 -left-20 w-80 h-80 text-primary-soft/70" data-speed="-0.04" viewBox="0 0 300 300" fill="currentColor" aria-hidden="true">
+          <circle cx="150" cy="150" r="140"></circle>
+        </svg>
+
+        <div class="relative max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-center">
+
+            <!-- Left Column: Value Proposition & Single Primary CTA (6 cols) -->
+            <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-primary-soft text-on-primary-soft">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md uppercase">RT 14 / RW 13 · SURABAYA</span>
+              </span>
+
+              <!-- COMPONENT: typography-display -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+                Kabar dan layanan RT 14, hangat dalam satu pintu.
+              </h1>
+
+              <!-- COMPONENT: typography-body -->
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                Di SUARASPI, siapa saja bisa membaca pengumuman dan melihat jadwal RT. Sebagai warga, Anda juga bisa melaporkan masalah, mengurus surat, dan mengikuti kabar dari pengurus.
+              </p>
+
+              <!-- Single Primary CTA Above the Fold -->
+              <div class="pt-gutter-xs">
+                <!-- COMPONENT: button-with-icon -->
+                <a href="#masuk-warga" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-3.5 rounded-full bg-accent text-on-accent font-label text-label-lg shadow-md hover:bg-accent-bright hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-transform transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Masuk sebagai warga</span>
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Custom Illustration + Overlapping Announcement Card (6 cols) -->
+            <div class="lg:col-span-6 relative pb-12 lg:pb-16">
+              <div class="relative rounded-xl overflow-hidden bg-light-primary p-2 shadow-xl">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSw1IChWIAzBllMvTPNvpgXqsflHwSF4WF2PKUZjfiywZu4iQBw92z2Lko6F01WF7z-5xH5LtlbxA_TrdEbQ0kZI_GBFZjhHEEyFpopcTwxCnGDhsJVUHn6WPc9SbShFlkXR2SEpIwTPi1VTKsKV5nbG8o758ObIVhujTQ4ZMZEAh0Znf_K4LsdNHRaXXwET1T0qYue8ONJ-ozecyfO5DO58NR5lRyny3u7EPou7Bl8lLVX2kQJIGf70JToo9TlDU" alt="Ilustrasi suasana hangat warga RT 14 Sidotopo Wetan saling menyapa di pagi hari" class="w-full h-72 sm:h-96 object-cover rounded-lg">
+              </div>
+
+              <!-- Overlapping Floating Announcement Card -->
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative -mt-14 mx-gutter-sm sm:mx-0 sm:ml-auto sm:max-w-lg lg:-mt-20 lg:-ml-8 bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-xl border border-light-outline-variant/40 flex flex-col gap-gutter-sm z-10 hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs text-accent">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wide">Pengumuman terbaru</span>
+                  </div>
+                  <!-- COMPONENT: badge-dot -->
+                  <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Pengumuman aktif" class="inline-block w-2.5 h-2.5 rounded-full bg-accent"></span>
+                </header>
+                <div>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                    Penutupan sementara Gang Melati
+                  </h2>
+                </div>
+              </article>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PROBLEM -> SOLUTION SECTION (Asymmetric Offset Contrast) -->
+      <section id="masalah-solusi" class="py-section md:py-24 bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+          <div class="max-w-2xl mb-gutter-xl reveal-item">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent uppercase">Kenapa SuaraSPI Hadir</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface mt-gutter-xs text-balance">
+              Dari kabar yang tercecer menjadi ruang warga yang tertata.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Problem Card (5 cols) -->
+            <article class="reveal-item lg:col-span-5 bg-light-surface-container-low rounded-lg p-gutter-xl border border-light-outline-variant/50 flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-12 h-12 rounded-md bg-peach-tint text-on-peach-tint flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chat_error</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wide">Kendala sebelumnya</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                  Info penting sering tenggelam di grup percakapan
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Pengumuman penutupan gang tertimbun obrolan harian, warga bingung memantau status surat pengantar, dan laporan lampu gang padam sulit dilacak tindak lanjutnya.
+                </p>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm text-body-md text-light-on-surface-variant pt-gutter-md border-t border-light-outline-variant/40">
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-accent text-title-lg" aria-hidden="true">close</span>
+                  <span data-design-text-token="body-md">Jadwal kerja bakti mudah terlewat</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-accent text-title-lg" aria-hidden="true">close</span>
+                  <span data-design-text-token="body-md">Tidak ada nomor tiket laporan warga</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Solution Card (7 cols, deep charcoal pine highlight) -->
+            <article class="reveal-item lg:col-span-7 bg-light-primary text-light-on-primary rounded-lg p-gutter-xl shadow-lg flex flex-col justify-between gap-gutter-lg relative overflow-hidden">
+              <svg class="pointer-events-none absolute -bottom-12 -right-12 w-56 h-56 text-light-primary-container opacity-60" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+                <circle cx="100" cy="100" r="95"></circle>
+              </svg>
+              <div class="relative z-10 flex flex-col gap-gutter-md">
+                <div class="w-12 h-12 rounded-md bg-primary-soft text-on-primary-soft flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary-soft uppercase tracking-wide">Solusi bersama di SuaraSPI</span>
+                <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary text-balance">
+                  Semua kabar, surat, dan laporan warga tercatat rapi dan terbuka.
+                </h3>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-primary-soft/90 max-w-prose text-pretty">
+                  Pengurus RT 14 memperbarui pengumuman dan agenda langsung di portal, sementara warga dapat mengirim laporan berfoto, mengurus surat, dan memantau progresnya kapan saja.
+                </p>
+              </div>
+              <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-md border-t border-primary-soft/20">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary-soft text-title-lg" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary">Akses terbuka untuk info publik</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary-soft text-title-lg" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary">Transparansi progres pengurus</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. HOW IT WORKS (Staggered 3-Step Community Flow) -->
+      <section id="cara-kerja" class="py-section md:py-24 bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl reveal-item">
+            <div class="max-w-xl">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent uppercase">Alur Penggunaan</span>
+              <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface mt-gutter-xs text-balance">
+                Tiga langkah mudah ikut menjaga RT 14.
+              </h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-sm">
+              Dirancang agar nyaman dipakai oleh seluruh warga Sidotopo Wetan, dari ponsel maupun komputer.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-start">
+            <!-- Step 1 -->
+            <article class="reveal-item bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant/50 flex flex-col gap-gutter-md hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-md" class="inline-flex items-center justify-center w-12 h-12 min-h-[48px] rounded-full bg-accent text-on-accent font-mono text-mono-md">1</span>
+                <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">login</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Masuk sebagai warga</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Buka portal tanpa perlu instal aplikasi tambahan. Masuk dengan akun warga untuk mengakses layanan pengajuan dan pelaporan.
+              </p>
+            </article>
+
+            <!-- Step 2 (Staggered offset on desktop) -->
+            <article class="reveal-item md:mt-8 bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant/50 flex flex-col gap-gutter-md hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-md" class="inline-flex items-center justify-center w-12 h-12 min-h-[48px] rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md">2</span>
+                <span class="material-symbols-outlined text-accent text-headline-md" aria-hidden="true">edit_document</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Kirim laporan atau surat</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Laporkan masalah gang beserta foto, ajukan surat pengantar domisili atau usaha, maupun usulkan topik rapat warga.
+              </p>
+            </article>
+
+            <!-- Step 3 (Double staggered offset on desktop) -->
+            <article class="reveal-item md:mt-16 bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant/50 flex flex-col gap-gutter-md hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-md" class="inline-flex items-center justify-center w-12 h-12 min-h-[48px] rounded-full bg-primary-soft text-on-primary-soft font-mono text-mono-md">3</span>
+                <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">event_available</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Pantau &amp; ikuti kegiatan</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Lacak tanggapan pengurus lewat nomor tiket, konfirmasi kehadiran kerja bakti, dan baca notulensi rapat setelah acara.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SERVICES & AGENDA TERDEKAT (Asymmetric 7/5 Bento Split) -->
+      <section id="layanan" class="py-section md:py-24 bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left Column: Apa yang bisa dilakukan warga? (7 cols) -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <div class="reveal-item">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent uppercase">Layanan Warga</span>
+                <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface mt-gutter-xs text-balance">
+                  Apa yang bisa dilakukan warga?
+                </h2>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant mt-gutter-xs">
+                  Masuk sebagai warga untuk menggunakan layanan berikut.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <!-- Service 1 -->
+                <!-- COMPONENT: card-action -->
+                <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="reveal-item bg-light-surface-container-low rounded-lg p-gutter-lg border border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-start gap-gutter-md hover:border-accent/60 hover:-translate-y-0.5 transition-transform transition-colors duration-state-change ease-state-change">
+                  <div class="w-12 h-12 rounded-md bg-peach-tint text-on-peach-tint flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">assignment_late</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Laporkan masalah lingkungan</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                      Lampu gang padam atau saluran air tersumbat? Kirim lokasi dan foto, lalu pantau tanggapan pengurus dari nomor tiket.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Service 2 -->
+                <article class="reveal-item bg-light-surface-container-low rounded-lg p-gutter-lg border border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-start gap-gutter-md hover:border-accent/60 hover:-translate-y-0.5 transition-transform transition-colors duration-state-change ease-state-change">
+                  <div class="w-12 h-12 rounded-md bg-accent-soft text-on-accent-soft flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">description</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Ajukan surat pengantar</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                      Pilih keperluan seperti domisili atau usaha. Buka Pengajuan saya untuk melihat perkembangan permohonan.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Service 3 -->
+                <article class="reveal-item bg-light-surface-container-low rounded-lg p-gutter-lg border border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-start gap-gutter-md hover:border-accent/60 hover:-translate-y-0.5 transition-transform transition-colors duration-state-change ease-state-change">
+                  <div class="w-12 h-12 rounded-md bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">forum</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Usulkan topik rapat</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                      Sampaikan apa yang perlu dibahas dan hasil yang diharapkan. Lihat jadwalnya setelah pengurus menetapkan rapat.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Service 4 -->
+                <article class="reveal-item bg-light-surface-container-low rounded-lg p-gutter-lg border border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-start gap-gutter-md hover:border-accent/60 hover:-translate-y-0.5 transition-transform transition-colors duration-state-change ease-state-change">
+                  <div class="w-12 h-12 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_month</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Ikuti kegiatan RT</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                      Konfirmasi kehadiran sebelum acara. Setelahnya, baca notulensi rapat atau hasil kegiatan yang diterbitkan pengurus.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Service 5 -->
+                <article class="reveal-item bg-light-surface-container-low rounded-lg p-gutter-lg border border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-start gap-gutter-md hover:border-accent/60 hover:-translate-y-0.5 transition-transform transition-colors duration-state-change ease-state-change">
+                  <div class="w-12 h-12 rounded-md bg-peach-tint text-on-peach-tint flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Periksa data keluarga</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                      Lihat anggota keluarga yang tercatat dan ajukan perbaikan jika ada data yang perlu diperbarui.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Right Column: Agenda Terdekat + Gotong Royong Illustration (5 cols) -->
+            <aside id="agenda" class="lg:col-span-5 lg:sticky lg:top-24 flex flex-col gap-gutter-lg">
+              <div class="reveal-item bg-light-surface-container-lowest rounded-xl p-gutter-lg md:p-gutter-xl border border-light-outline-variant/60 shadow-lg flex flex-col gap-gutter-lg">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Agenda terdekat</h2>
+                  <a href="#masuk-warga" class="inline-flex items-center gap-1 min-h-[48px] px-3 font-label text-label-lg text-accent hover:underline shrink-0">
+                    <span data-design-text-token="label-lg">Kalender</span>
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_today</span>
+                  </a>
+                </div>
+
+                <!-- Custom Illustration -->
+                <div class="rounded-lg overflow-hidden bg-light-surface-container-low">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsz22j4Dk-OZUxu-cMaQTzsPd51_wS4RbCdgDBSQrZ2WQyYUxT_ftnT3jrsxtmWuFIzvZFYOjHDrnfXx7dgenTr-fOUBrDfcrYJe7b0VGl5zRGk0efrlrGGmDVTMaKyqW2EL8e3ywPsvMfnKKD91oWdclP2bGal59bKgpxqi6OgCQd62Q32FLf4Rm2RL47BvdVkNgZ7Cc51vLL3_jBLsP6HvmRS9kKozoUb9Necrp9BJHSVx8-e90zob_zmbAQ7PUedhMV" alt="Ilustrasi warga RT 14 bergotong royong merawat lingkungan bersama" class="w-full h-48 object-cover">
+                </div>
+
+                <!-- Agenda Cards -->
+                <div class="flex flex-col gap-gutter-md">
+                  <!-- Agenda 1 -->
+                  <!-- COMPONENT: card-interactive -->
+                  <a href="#masuk-warga" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-low rounded-md p-gutter-md border border-light-outline-variant/60 flex items-center gap-gutter-md hover:border-accent hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-transform transition-colors duration-state-change ease-state-change">
+                    <div class="w-16 h-16 rounded-md bg-primary-soft text-on-primary-soft flex flex-col items-center justify-center shrink-0">
+                      <span data-design-text-token="headline-md" class="font-mono text-headline-md leading-none tabular-nums">04</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Des</span>
+                    </div>
+                    <div class="flex-1 min-w-0 flex flex-col gap-1">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Kegiatan · 07:00 WIB · Terjadwal</span>
+                      <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Kerja bakti membersihkan saluran air</h3>
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Balai RT</span>
+                    </div>
+                    <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+                  </a>
+
+                  <!-- Agenda 2 -->
+                  <a href="#masuk-warga" class="bg-light-surface-container-low rounded-md p-gutter-md border border-light-outline-variant/60 flex items-center gap-gutter-md hover:border-accent hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-transform transition-colors duration-state-change ease-state-change">
+                    <div class="w-16 h-16 rounded-md bg-accent-soft text-on-accent-soft flex flex-col items-center justify-center shrink-0">
+                      <span data-design-text-token="headline-md" class="font-mono text-headline-md leading-none tabular-nums">08</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Des</span>
+                    </div>
+                    <div class="flex-1 min-w-0 flex flex-col gap-1">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Rapat · 19:00 WIB · Terjadwal</span>
+                      <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Rapat penataan parkir Gang Melati</h3>
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Balai RT</span>
+                    </div>
+                    <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+                  </a>
+                </div>
+              </div>
+            </aside>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SOCIAL PROOF & ANIMATED STATISTICS -->
+      <section id="statistik" class="py-section md:py-24 bg-gradient-to-b from-light-surface-container-low to-peach-tint/40">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+          <div class="reveal-item bg-light-surface-container-lowest rounded-xl p-gutter-xl md:p-12 border border-light-outline-variant/50 shadow-md">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+              <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+                <div class="inline-flex items-center gap-gutter-xs text-success">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md uppercase">Transparansi Warga</span>
+                </div>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+                  Penanganan laporan lingkungan
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Seluruh periode · Data contoh di browser ini. Setiap laporan yang masuk dipantau bersama oleh pengurus RT 14.
+                </p>
+              </div>
+
+              <!-- Animated Counters (7 cols) -->
+              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg">
+                <div class="bg-light-surface-container-low rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+                  <span data-counter-target="0" data-design-text-token="mono-stat" class="counter-value font-mono text-mono-stat-mobile md:text-mono-stat text-light-primary tabular-nums">0</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Selesai ditangani</span>
+                </div>
+
+                <div class="bg-peach-tint rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+                  <span data-counter-target="1" data-design-text-token="mono-stat" class="counter-value font-mono text-mono-stat-mobile md:text-mono-stat text-accent tabular-nums">1</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-peach-tint">Dalam penanganan</span>
+                </div>
+
+                <div class="bg-primary-soft rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+                  <span data-counter-target="3" data-design-text-token="mono-stat" class="counter-value font-mono text-mono-stat-mobile md:text-mono-stat text-on-primary-soft tabular-nums">3</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-soft">Total laporan masuk</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. FINAL CTA SECTION -->
+      <section id="masuk-warga" class="py-section md:py-24 bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+          <div class="reveal-item relative overflow-hidden rounded-xl bg-light-primary text-light-on-primary p-gutter-xl md:p-16 shadow-xl">
+            <svg class="pointer-events-none absolute -top-20 -right-16 w-80 h-80 text-accent-bright/25" viewBox="0 0 300 300" fill="currentColor" aria-hidden="true">
+              <path d="M235,62C273,99,289,158,269,206C249,254,193,291,134,292C75,293,13,258,4,202C-5,146,39,69,99,36C159,3,197,25,235,62Z"></path>
+            </svg>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+              <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary-soft uppercase">RT 14 / RW 13 · Sidotopo Wetan</span>
+                <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-primary text-balance">
+                  Mari ikut aktif menjaga lingkungan kita bersama.
+                </h2>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-primary-soft/90 max-w-prose text-pretty">
+                  Masuk sebagai warga untuk mengajukan surat pengantar, melaporkan kendala lingkungan, atau mengusulkan topik rapat RT berikutnya.
+                </p>
+              </div>
+              <div class="lg:col-span-4 flex lg:justify-end">
+                <a href="#beranda" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-4 rounded-full bg-accent text-on-accent font-label text-label-lg shadow-lg hover:bg-accent-bright hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary transition-transform transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Masuk sebagai warga</span>
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    
+
+    <!-- Footer (Preserving original RT 14 context) -->
+    
+
+  </div>

@@ -1,0 +1,180 @@
+<div class="min-h-screen flex flex-col">
+
+    <!-- Contextual Task Flow Header -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant/60">
+      <div class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl py-3 flex items-center justify-between gap-gutter-md">
+        <a href="../warga-beranda/WargaBeranda.html" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-3 -ml-3 rounded-full text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Kembali ke Beranda</span>
+        </a>
+
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/50">
+          <span class="w-6 h-6 rounded-full bg-primary-soft text-on-primary-soft inline-flex items-center justify-center font-label text-label-md">A</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Warga · Ayu</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-xl md:py-12">
+      <div class="max-w-4xl mx-auto px-gutter-md md:px-gutter-xl">
+        <form id="lapor-form" class="bg-light-surface-container-lowest rounded-xl border-t-4 border-t-light-primary border border-light-outline-variant/60 p-gutter-lg md:p-12 shadow-lg flex flex-col gap-gutter-xl">
+
+          <!-- Form Header -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent uppercase">Laporan Warga · RT 14 / RW 13</span>
+            <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
+              Laporkan masalah lingkungan
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Sampaikan kendala fasilitas atau kebersihan di sekitar RT 14 agar pengurus dapat segera memeriksa dan menindaklanjuti.
+            </p>
+          </div>
+
+          <!-- Section 1: Masalah di lingkungan -->
+          <fieldset class="flex flex-col gap-gutter-lg pt-gutter-lg border-t border-light-outline-variant/50">
+            <legend data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary mb-gutter-xs">
+              1. Masalah di lingkungan
+            </legend>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="judul-laporan" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Judul laporan</label>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Maksimal 120 karakter.</span>
+              <input id="judul-laporan" type="text" maxlength="120" placeholder="Misalnya, lampu padam di Gang Melati" class="min-h-[48px] px-gutter-md py-3 rounded-md border font-body text-body-md text-light-on-surface placeholder:text-light-outline border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <label for="gang-jalan" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Gang atau jalan</label>
+                <input id="gang-jalan" type="text" placeholder="Misalnya, Gang Melati" class="min-h-[48px] px-gutter-md py-3 rounded-md border font-body text-body-md text-light-on-surface placeholder:text-light-outline border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="nomor-rumah" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Nomor rumah terdekat (opsional)</label>
+                <input id="nomor-rumah" type="text" placeholder="Misalnya, No. 12" class="min-h-[48px] px-gutter-md py-3 rounded-md border font-body text-body-md text-light-on-surface placeholder:text-light-outline border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="patokan" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Patokan lokasi (opsional)</label>
+              <input id="patokan" type="text" placeholder="Misalnya, seberang pos ronda" class="min-h-[48px] px-gutter-md py-3 rounded-md border font-body text-body-md text-light-on-surface placeholder:text-light-outline border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <label for="kategori" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Kategori</label>
+                <select id="kategori" class="min-h-[48px] px-gutter-md py-3 rounded-md border font-body text-body-md text-light-on-surface border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                  <option>Fasilitas umum</option>
+                  <option>Saluran air &amp; kebersihan</option>
+                  <option>Penerangan jalan</option>
+                  <option>Keamanan lingkungan</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="dampak" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Dampak menurut Anda</label>
+                <select id="dampak" class="min-h-[48px] px-gutter-md py-3 rounded-md border font-body text-body-md text-light-on-surface border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                  <option>Mengganggu aktivitas warga</option>
+                  <option>Berbahaya bagi keselamatan</option>
+                  <option>Perlu perawatan rutin</option>
+                </select>
+              </div>
+            </div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant -mt-2">
+              Pengurus menetapkan prioritas setelah memeriksa kondisi yang dilaporkan.
+            </p>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="uraian" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Uraian masalah</label>
+              <textarea id="uraian" rows="3" placeholder="Ceritakan kondisi saat ini dan sejak kapan terjadi..." class="px-gutter-md py-3 rounded-md border font-body text-body-md text-light-on-surface placeholder:text-light-outline border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"></textarea>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="harapan" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Solusi atau harapan (opsional)</label>
+              <textarea id="harapan" rows="2" placeholder="Misalnya, penggantian lampu LED atau pengecekan kabel..." class="px-gutter-md py-3 rounded-md border font-body text-body-md text-light-on-surface placeholder:text-light-outline border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"></textarea>
+            </div>
+
+            <!-- Clean Upload Dropzone -->
+            <div class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Foto kondisi awal (opsional)</span>
+              <label for="foto-kondisi" class="cursor-pointer rounded-lg border-2 border-dashed border-light-outline-variant bg-light-surface-container-low/60 hover:border-accent hover:bg-peach-tint/30 p-gutter-lg flex items-center gap-gutter-md transition-colors">
+                <div class="w-12 h-12 rounded-md bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_a_photo</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Pilih atau unggah foto kondisi</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Format JPG atau PNG · Maksimal 5 MB</span>
+                </div>
+                <input id="foto-kondisi" type="file" accept="image/*" class="sr-only">
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Section 2: Identitas pelapor -->
+          <fieldset class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-light-outline-variant/50">
+            <legend data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary mb-gutter-xs">
+              2. Identitas pelapor
+            </legend>
+
+            <label for="anonim-toggle" class="flex items-center gap-gutter-sm min-h-[48px] px-gutter-md py-2 rounded-md bg-light-surface-container-low cursor-pointer">
+              <input id="anonim-toggle" type="checkbox" class="w-5 h-5 rounded border-light-outline-variant text-accent focus:ring-accent">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Tampilkan sebagai anonim di Suara warga</span>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <label for="nama-pelapor" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Nama pelapor</label>
+                <input id="nama-pelapor" type="text" value="Ayu" class="min-h-[48px] px-gutter-md py-3 rounded-md border font-body text-body-md text-light-on-surface border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="wa-pelapor" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">WhatsApp untuk konfirmasi (opsional)</label>
+                <input id="wa-pelapor" type="tel" placeholder="08..." class="min-h-[48px] px-gutter-md py-3 rounded-md border font-body text-body-md text-light-on-surface placeholder:text-light-outline border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+              </div>
+            </div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+              9–18 karakter. Nomor hanya ditampilkan pada tampilan pengurus.
+            </p>
+          </fieldset>
+
+          <!-- Primary Submit -->
+          <div class="pt-gutter-md border-t border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <a href="../warga-beranda/WargaBeranda.html" class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">
+              <span data-design-text-token="label-lg">Batalkan</span>
+            </a>
+            <button id="submit-lapor" type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-3.5 rounded-full bg-accent text-on-accent font-label text-label-lg shadow-md hover:bg-accent-bright hover:-translate-y-0.5 transition-transform transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Kirim laporan</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </main>
+
+    
+
+  </div>
+
+  <!-- Confirmation Modal: Pengajuan diterima -->
+  <div id="success-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-on-surface/50" role="dialog" aria-modal="true" aria-labelledby="success-title">
+    <div class="bg-light-surface-container-lowest rounded-xl max-w-md w-full p-gutter-xl shadow-2xl border border-light-outline-variant/50 flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div class="w-12 h-12 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+        </div>
+        <button id="close-success-modal" type="button" class="inline-flex items-center gap-1 min-h-[48px] px-gutter-md rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          <span data-design-text-token="label-lg">Tutup</span>
+        </button>
+      </div>
+      <h2 id="success-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Pengajuan diterima</h2>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+        Pengajuan Anda sudah tercatat. Pengurus dapat membukanya di daftar pengajuan. Gunakan kode ini untuk menemukan riwayatnya.
+      </p>
+      <div class="bg-light-surface-container-low rounded-md px-gutter-md py-3 flex items-center justify-between">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Kode pengajuan</span>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">ASP-2026-0007</span>
+      </div>
+      <a href="../warga-detail-pengajuan/DetailPengajuan.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+        <span data-design-text-token="label-lg">Lihat perkembangan</span>
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+  </div>

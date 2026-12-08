@@ -101,10 +101,10 @@ export function TrackReportPage({ initialCode = "", navigate }) {
     <div className="app-container py-8 sm:py-10 space-y-6">
       {/* Header */}
       <div className="space-y-1.5">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0f261f] tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#17211c] tracking-tight">
           Lacak Status Laporan Warga
         </h1>
-        <p className="text-sm sm:text-base text-[#526a61] max-w-2xl">
+        <p className="text-sm sm:text-base text-[#5b6a62] max-w-2xl">
           {`Pantau perkembangan tindak lanjut pengaduan dan aspirasi secara transparan di ${profile.rt_label} ${kelShort}.`}
         </p>
       </div>
@@ -116,14 +116,14 @@ export function TrackReportPage({ initialCode = "", navigate }) {
             <label htmlFor="track-code-input" className="sr-only">
               Kode Tiket Laporan
             </label>
-            <Search className="w-5 h-5 text-[#526a61] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-5 h-5 text-[#5b6a62] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               id="track-code-input"
               type="text"
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
               placeholder="Contoh: ASP-2026-0001"
-              className="w-full h-12 pl-11 pr-4 text-base font-mono uppercase placeholder:normal-case placeholder:font-sans bg-[#f0f8f4] border border-[#dceae2] rounded-xl text-[#0f261f] placeholder:text-[#7a968b] focus:outline-none focus:bg-white focus:border-[#0b4d36]"
+              className="w-full h-12 pl-11 pr-4 text-base font-mono uppercase placeholder:normal-case placeholder:font-sans bg-[#f0f8f4] border border-[#e6e0d4] rounded-xl text-[#17211c] placeholder:text-[#7a968b] focus:outline-none focus:bg-white focus:border-[#0e7d66]"
             />
           </div>
           <Button type="submit" size="lg" loading={loading} className="h-12 shrink-0">
@@ -140,8 +140,8 @@ export function TrackReportPage({ initialCode = "", navigate }) {
           <div className="flex items-start gap-2.5">
             <AlertCircle className="w-5 h-5 text-rose-700 shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <h2 className="text-base font-bold text-[#0f261f]">{errorMsg}</h2>
-              <p className="text-sm text-[#526a61]">
+              <h2 className="text-base font-bold text-[#17211c]">{errorMsg}</h2>
+              <p className="text-sm text-[#5b6a62]">
                 Periksa kembali penulisan kode tiket Anda atau lihat daftar laporan lingkungan publik.
               </p>
             </div>
@@ -167,35 +167,35 @@ export function TrackReportPage({ initialCode = "", navigate }) {
             </div>
 
             <div className="space-y-1">
-              <div className="text-xs font-mono font-semibold text-[#6b857a]">
+              <div className="text-xs font-mono font-semibold text-[#78867d]">
                 Tiket #{report.tracking_code}
               </div>
-              <h2 className="text-xl font-extrabold text-[#0f261f] leading-snug">
+              <h2 className="text-xl font-extrabold text-[#17211c] leading-snug">
                 {report.title}
               </h2>
             </div>
 
             {/* Kotak Info Meta */}
-            <div className="bg-[#f3faf6] border border-[#dceae2] rounded-xl p-4 space-y-3 text-xs sm:text-sm">
+            <div className="bg-[#eef8f4] border border-[#e6e0d4] rounded-xl p-4 space-y-3 text-xs sm:text-sm">
               <div className="flex items-start gap-2.5">
-                <Calendar className="w-4 h-4 text-[#0b4d36] shrink-0 mt-0.5" />
+                <Calendar className="w-4 h-4 text-[#0e7d66] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-[11px] font-medium text-[#6b857a]">Waktu Lapor</div>
-                  <div className="font-bold text-[#0f261f]">{formatDateTime(report.created_at)}</div>
+                  <div className="text-[11px] font-medium text-[#78867d]">Waktu Lapor</div>
+                  <div className="font-bold text-[#17211c]">{formatDateTime(report.created_at)}</div>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#0b4d36] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#0e7d66] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-[11px] font-medium text-[#6b857a]">Lokasi</div>
-                  <div className="font-bold text-[#0f261f]">{report.location}</div>
+                  <div className="text-[11px] font-medium text-[#78867d]">Lokasi</div>
+                  <div className="font-bold text-[#17211c]">{report.location}</div>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <Forward className="w-4 h-4 text-[#0b4d36] shrink-0 mt-0.5" />
+                <Forward className="w-4 h-4 text-[#0e7d66] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-[11px] font-medium text-[#6b857a]">Diteruskan ke</div>
-                  <div className="font-bold text-[#0b4d36]">
+                  <div className="text-[11px] font-medium text-[#78867d]">Diteruskan ke</div>
+                  <div className="font-bold text-[#0e7d66]">
                     {report.assigned_party || `Pengurus ${profile.rt_label}`}
                   </div>
                 </div>
@@ -204,10 +204,10 @@ export function TrackReportPage({ initialCode = "", navigate }) {
 
             {/* Deskripsi Masalah */}
             <div className="space-y-2">
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#6b857a]">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#78867d]">
                 DESKRIPSI MASALAH
               </div>
-              <div className="bg-[#f3faf6] border border-[#dceae2] rounded-xl p-4 text-sm text-[#244237] leading-relaxed">
+              <div className="bg-[#eef8f4] border border-[#e6e0d4] rounded-xl p-4 text-sm text-[#215247] leading-relaxed">
                 &ldquo;{report.description}&rdquo;
               </div>
             </div>
@@ -215,7 +215,7 @@ export function TrackReportPage({ initialCode = "", navigate }) {
             {/* Lampiran Foto Lapangan */}
             {(report.photos || []).length > 0 && (
               <div className="space-y-2">
-                <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#6b857a]">
+                <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#78867d]">
                   LAMPIRAN FOTO LAPANGAN
                 </div>
                 <ReportBeforeAfterGallery
@@ -240,8 +240,8 @@ export function TrackReportPage({ initialCode = "", navigate }) {
           <div className="lg:col-span-7 space-y-6">
             <Card className="p-6 space-y-5">
               <div>
-                <h3 className="text-lg font-extrabold text-[#0f261f]">Alur Penanganan Laporan</h3>
-                <p className="text-xs sm:text-sm text-[#526a61]">
+                <h3 className="text-lg font-extrabold text-[#17211c]">Alur Penanganan Laporan</h3>
+                <p className="text-xs sm:text-sm text-[#5b6a62]">
                   Tahapan proses oleh Pengurus {profile.rt_label} {kelShort}.
                 </p>
               </div>
@@ -295,15 +295,15 @@ export function TrackReportPage({ initialCode = "", navigate }) {
                 ].map((stage, idx, arr) => (
                   <div key={idx} className="relative pl-10">
                     {idx < arr.length - 1 && (
-                      <div className="absolute left-[13px] top-10 -bottom-4 w-0.5 bg-[#dceae2]" />
+                      <div className="absolute left-[13px] top-10 -bottom-4 w-0.5 bg-[#e6e0d4]" />
                     )}
                     <span
                       className={`absolute left-0 top-3 w-7 h-7 rounded-full flex items-center justify-center border ${
                         stage.done
-                          ? "bg-[#0b4d36] border-[#0b4d36] text-white"
+                          ? "bg-[#0e7d66] border-[#0e7d66] text-white"
                           : stage.active
-                            ? "bg-[#e7f4ed] border-[#0b4d36] text-[#0b4d36]"
-                            : "bg-[#edf4f0] border-[#dceae2] text-[#8aa398]"
+                            ? "bg-[#d9f1e9] border-[#0e7d66] text-[#0e7d66]"
+                            : "bg-[#edf4f0] border-[#e6e0d4] text-[#9aa79e]"
                       }`}
                     >
                       {stage.done ? (
@@ -318,20 +318,20 @@ export function TrackReportPage({ initialCode = "", navigate }) {
                     <div
                       className={`rounded-xl border p-4 space-y-2 ${
                         stage.active
-                          ? "bg-[#f3faf6] border-[#0b4d36]/40"
+                          ? "bg-[#eef8f4] border-[#0e7d66]/40"
                           : stage.done
-                            ? "bg-[#f4faf7] border-[#dceae2]"
+                            ? "bg-[#eef8f4] border-[#e6e0d4]"
                             : "bg-[#f8fcf9] border-[#e6efe9] opacity-80"
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-extrabold text-[#0f261f]">
+                          <span className="text-sm font-extrabold text-[#17211c]">
                             {stage.title}
                           </span>
                           {stage.active && <Badge variant="warning">Tahap Aktif</Badge>}
                         </div>
-                        <span className="text-xs font-medium text-[#6b857a]">{stage.time}</span>
+                        <span className="text-xs font-medium text-[#78867d]">{stage.time}</span>
                       </div>
                       <p className="text-xs sm:text-sm text-[#436055] leading-relaxed">
                         {stage.desc}
@@ -349,26 +349,26 @@ export function TrackReportPage({ initialCode = "", navigate }) {
                   <ShieldCheck className="w-3.5 h-3.5" />
                   Keputusan Resmi Pengurus RT
                 </Badge>
-                <span className="text-xs font-medium text-[#6b857a]">
+                <span className="text-xs font-medium text-[#78867d]">
                   {formatDateTime(report.resolved_at || latestResponse?.created_at || report.updated_at)}
                 </span>
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#0b4d36] text-white flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#0e7d66] text-white flex items-center justify-center shrink-0">
                   <User className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-sm font-extrabold text-[#0f261f]">
+                  <div className="text-sm font-extrabold text-[#17211c]">
                     {latestResponse?.admin_name || profile.ketua_rt_name || "Ketua RT"}
                   </div>
-                  <div className="text-xs font-medium text-[#0b4d36]">
+                  <div className="text-xs font-medium text-[#0e7d66]">
                     Pengurus {profile.rt_label} {kelShort}
                   </div>
                 </div>
               </div>
 
-              <div className="bg-[#f3faf6] border border-[#dceae2] rounded-xl p-4 text-sm text-[#244237] leading-relaxed">
+              <div className="bg-[#eef8f4] border border-[#e6e0d4] rounded-xl p-4 text-sm text-[#215247] leading-relaxed">
                 &ldquo;
                 {report.final_decision ||
                   latestResponse?.response ||
@@ -384,15 +384,15 @@ export function TrackReportPage({ initialCode = "", navigate }) {
                     .map((item) => (
                       <div
                         key={item.id}
-                        className="p-3 rounded-xl bg-[#f4faf7] border border-[#dceae2] flex flex-wrap items-center justify-between gap-3"
+                        className="p-3 rounded-xl bg-[#eef8f4] border border-[#e6e0d4] flex flex-wrap items-center justify-between gap-3"
                       >
                         <div className="flex items-center gap-2 min-w-0">
-                          <Paperclip className="w-4 h-4 text-[#0b4d36] shrink-0" />
+                          <Paperclip className="w-4 h-4 text-[#0e7d66] shrink-0" />
                           <div className="min-w-0">
-                            <div className="text-xs font-bold text-[#0f261f] truncate">
+                            <div className="text-xs font-bold text-[#17211c] truncate">
                               {item.attachment_name || "Lampiran Resmi RT"}
                             </div>
-                            <div className="text-[11px] text-[#6b857a]">
+                            <div className="text-[11px] text-[#78867d]">
                               {formatFileSize(item.attachment_size)}
                             </div>
                           </div>
@@ -421,8 +421,8 @@ export function TrackReportPage({ initialCode = "", navigate }) {
                 </div>
               )}
 
-              <div className="text-xs text-[#6b857a] flex items-center gap-1.5 pt-1 border-t border-[#ebf3ee]">
-                <Clock className="w-3.5 h-3.5 text-[#0b4d36]" />
+              <div className="text-xs text-[#78867d] flex items-center gap-1.5 pt-1 border-t border-[#ece7dd]">
+                <Clock className="w-3.5 h-3.5 text-[#0e7d66]" />
                 Terverifikasi Resmi • Pengurus {profile.rt_label}
               </div>
             </Card>

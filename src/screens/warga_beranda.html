@@ -1,0 +1,347 @@
+<div class="min-h-screen flex flex-col">
+
+    <!-- Shared Logged-in App Header -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-3 flex items-center justify-between gap-gutter-md">
+        <a href="../warga-beranda/WargaBeranda.html" class="flex items-center gap-gutter-sm min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md pr-2">
+          <div class="w-11 h-11 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">diversity_3</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface leading-tight">SuaraSPI</span>
+            <span data-design-text-token="label-md" class="font-mono text-label-md text-light-on-surface-variant tracking-wider uppercase leading-tight">Sidotopo Wetan</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi warga" class="hidden lg:flex items-center gap-1 bg-light-surface-container-low p-1.5 rounded-full border border-light-outline-variant/40">
+          <a href="../warga-beranda/WargaBeranda.html" aria-current="page" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Beranda</span>
+          </a>
+          <a href="#suara-sekitar" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Suara warga</span>
+          </a>
+          <a href="#agenda-terdekat" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Agenda RT</span>
+          </a>
+          <a href="#pengajuan-terakhir" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Pengajuan saya</span>
+          </a>
+          <a href="#bantuan-footer" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">help</span>
+            <span data-design-text-token="label-lg">Bantuan</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../warga-keluarga/WargaKeluarga.html" class="hidden sm:inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 text-light-on-surface hover:border-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="w-7 h-7 rounded-full bg-primary-soft text-on-primary-soft inline-flex items-center justify-center font-label text-label-md">A</span>
+            <span data-design-text-token="label-lg">Warga · Ayu</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-nav-panel" class="lg:hidden inline-flex items-center justify-center w-12 h-12 min-h-[48px] rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav-panel" class="hidden lg:hidden border-t border-light-outline-variant/40 bg-light-surface-container-low px-gutter-md py-gutter-md">
+        <nav aria-label="Navigasi seluler" class="flex flex-col gap-gutter-xs">
+          <a href="../warga-beranda/WargaBeranda.html" class="inline-flex items-center min-h-[48px] px-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Beranda</span>
+          </a>
+          <a href="#suara-sekitar" class="inline-flex items-center min-h-[48px] px-gutter-md rounded-md text-light-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Suara warga</span>
+          </a>
+          <a href="#agenda-terdekat" class="inline-flex items-center min-h-[48px] px-gutter-md rounded-md text-light-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Agenda RT</span>
+          </a>
+          <a href="#pengajuan-terakhir" class="inline-flex items-center min-h-[48px] px-gutter-md rounded-md text-light-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Pengajuan saya</span>
+          </a>
+          <a href="../warga-keluarga/WargaKeluarga.html" class="inline-flex items-center min-h-[48px] px-gutter-md rounded-md text-light-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Data keluarga · Ayu</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Warga Hero & Pengumuman RT Carousel -->
+      <section class="relative overflow-hidden bg-gradient-to-br from-peach-tint/50 via-light-surface to-primary-soft/30 py-gutter-xl md:py-12">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+          <div class="relative rounded-xl bg-light-primary text-light-on-primary p-gutter-lg md:p-gutter-xl shadow-xl overflow-hidden">
+            <svg class="pointer-events-none absolute -top-16 -right-16 w-72 h-72 text-accent-bright/20" viewBox="0 0 300 300" fill="currentColor" aria-hidden="true">
+              <path d="M235,62C273,99,289,158,269,206C249,254,193,291,134,292C75,293,13,258,4,202C-5,146,39,69,99,36C159,3,197,25,235,62Z"></path>
+            </svg>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+              <!-- Greeting & Primary Action (6 cols) -->
+              <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md uppercase">RT 14 / RW 13 · SURABAYA</span>
+                </span>
+
+                <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary">
+                  Halo, Ayu.
+                </h1>
+
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-primary-soft/90 text-pretty">
+                  Ada 3 pengajuan Anda yang masih berjalan. Pantau tindak lanjut pengurus atau kirim laporan baru kapan saja.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                  <!-- COMPONENT: button-with-icon -->
+                  <button id="open-compose-modal" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md sm:px-gutter-lg py-3 rounded-full bg-accent text-on-accent font-label text-label-md shadow-md hover:bg-accent-bright hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary transition-transform transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+                    <span data-design-text-token="label-md">Buat laporan atau permohonan</span>
+                  </button>
+
+                  <a href="../warga-keluarga/WargaKeluarga.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-lg py-3 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-lg hover:bg-light-secondary/40 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+                    <span data-design-text-token="label-lg">Data keluarga (4)</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Pengumuman RT Card with Aligned Carousel Controls (6 cols) -->
+              <div class="lg:col-span-6">
+                <article class="bg-light-surface-container-lowest text-light-on-surface rounded-lg p-gutter-lg md:p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+                  <header class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-xs text-accent">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wide">Pengumuman RT</span>
+                    </div>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" id="announcement-counter">1 / 3</span>
+                  </header>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h2 id="announcement-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                      Penutupan sementara Gang Melati
+                    </h2>
+                    <p id="announcement-meta" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                      3 Desember · Gang Melati · Perbaikan saluran air
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/50">
+                    <a href="../warga-detail-pengumuman/DetailPengumuman.html" class="inline-flex items-center gap-1 min-h-[48px] font-label text-label-lg text-accent hover:underline">
+                      <span data-design-text-token="label-lg">Baca pengumuman</span>
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_outward</span>
+                    </a>
+
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" id="prev-announcement" aria-label="Pengumuman sebelumnya" class="inline-flex items-center justify-center w-12 h-12 min-h-[48px] rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors">
+                        <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                      </button>
+                      <button type="button" id="next-announcement" aria-label="Pengumuman berikutnya" class="inline-flex items-center justify-center w-12 h-12 min-h-[48px] rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors">
+                        <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Workspace: Suara dari Sekitar & Agenda Terdekat (Asymmetric 6/6 Split) -->
+      <section class="py-gutter-xl md:py-12">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left Column: Suara dari Sekitar (6 cols) -->
+            <div id="suara-sekitar" class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Suara dari sekitar</h2>
+                <a href="../warga-detail-pengajuan/DetailPengajuan.html" class="inline-flex items-center min-h-[48px] font-label text-label-lg text-light-primary hover:text-accent underline underline-offset-4">
+                  <span data-design-text-token="label-lg">Lihat semua</span>
+                </a>
+              </div>
+
+              <article class="bg-peach-tint/70 rounded-xl p-gutter-lg md:p-gutter-xl border border-accent-soft flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-soft text-on-primary-soft">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Laporan</span>
+                  </span>
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-accent-soft text-on-accent-soft">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Menunggu</span>
+                  </span>
+                </header>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                    Lampu gang dekat pos ronda padam
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Lampu penerangan belum menyala sejak Senin malam sehingga jalanan gelap saat warga pulang kerja.
+                  </p>
+                </div>
+              </article>
+
+              <div class="flex items-center justify-between px-gutter-sm">
+                <button type="button" class="inline-flex items-center gap-1 min-h-[48px] px-3 rounded-full text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+                  <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                  <span data-design-text-token="label-lg">Sebelumnya</span>
+                </button>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">1 / 6</span>
+                <button type="button" class="inline-flex items-center gap-1 min-h-[48px] px-3 rounded-full text-light-primary hover:bg-light-surface-container font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Berikutnya</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column: Agenda Terdekat (6 cols) -->
+            <div id="agenda-terdekat" class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Agenda terdekat</h2>
+                <a href="../warga-detail-pengumuman/DetailPengumuman.html" class="inline-flex items-center gap-1 min-h-[48px] font-label text-label-lg text-light-primary hover:text-accent underline underline-offset-4">
+                  <span data-design-text-token="label-lg">Kalender</span>
+                </a>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <a href="../warga-detail-pengumuman/DetailPengumuman.html" class="bg-light-surface-container-lowest rounded-lg p-gutter-md border border-light-outline-variant/60 flex items-center gap-gutter-md hover:border-accent hover:-translate-y-0.5 transition-transform transition-colors duration-state-change ease-state-change">
+                  <div class="w-16 h-16 rounded-md bg-primary-soft text-on-primary-soft flex flex-col items-center justify-center shrink-0">
+                    <span data-design-text-token="headline-md" class="font-mono text-headline-md leading-none tabular-nums">04</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Des</span>
+                  </div>
+                  <div class="flex-1 min-w-0 flex flex-col gap-1">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Kegiatan · 07:00 WIB · Terjadwal</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Kerja bakti membersihkan saluran air</h3>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Balai RT</span>
+                  </div>
+                  <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+                </a>
+
+                <a href="../warga-detail-pengumuman/DetailPengumuman.html" class="bg-light-surface-container-lowest rounded-lg p-gutter-md border border-light-outline-variant/60 flex items-center gap-gutter-md hover:border-accent hover:-translate-y-0.5 transition-transform transition-colors duration-state-change ease-state-change">
+                  <div class="w-16 h-16 rounded-md bg-accent-soft text-on-accent-soft flex flex-col items-center justify-center shrink-0">
+                    <span data-design-text-token="headline-md" class="font-mono text-headline-md leading-none tabular-nums">08</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Des</span>
+                  </div>
+                  <div class="flex-1 min-w-0 flex flex-col gap-1">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Rapat · 19:00 WIB · Terjadwal</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Rapat penataan parkir Gang Melati</h3>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Balai RT</span>
+                  </div>
+                  <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Pengajuan Terakhir Section -->
+      <section id="pengajuan-terakhir" class="py-gutter-xl pb-section">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Pengajuan terakhir</h2>
+            <a href="../warga-detail-pengajuan/DetailPengajuan.html" class="inline-flex items-center min-h-[48px] font-label text-label-lg text-light-primary hover:text-accent underline underline-offset-4">
+              <span data-design-text-token="label-lg">Buka riwayat</span>
+            </a>
+          </div>
+
+          <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 divide-y divide-light-outline-variant/50 overflow-hidden shadow-sm">
+            <!-- Item 1 -->
+            <div class="p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:bg-light-surface-container-low/50 transition-colors">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Surat pribadi</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Pengantar rekomendasi domisili</h3>
+                <div class="flex flex-wrap items-center gap-gutter-sm text-light-on-surface-variant">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">ASP-2026-0006</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">· 3 Des 2026 · Menunggu pemeriksaan pengurus</span>
+                </div>
+              </div>
+              <div class="flex sm:flex-col sm:items-end justify-between gap-gutter-sm shrink-0">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-accent-soft text-on-accent-soft">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Menunggu tanggapan RT</span>
+                </span>
+                <a href="../warga-detail-pengajuan/DetailPengajuan.html" class="inline-flex items-center gap-1 min-h-[48px] font-label text-label-lg text-light-primary hover:text-accent">
+                  <span data-design-text-token="label-lg">Lihat proses</span>
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:bg-light-surface-container-low/50 transition-colors">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Laporan lingkungan</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Lampu gang dekat pos ronda padam</h3>
+                <div class="flex flex-wrap items-center gap-gutter-sm text-light-on-surface-variant">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">ASP-2026-0007</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">· 3 Des 2026 · Menunggu pemeriksaan pengurus</span>
+                </div>
+              </div>
+              <div class="flex sm:flex-col sm:items-end justify-between gap-gutter-sm shrink-0">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-accent-soft text-on-accent-soft">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Menunggu tanggapan RT</span>
+                </span>
+                <a href="../warga-detail-pengajuan/DetailPengajuan.html" class="inline-flex items-center gap-1 min-h-[48px] font-label text-label-lg text-light-primary hover:text-accent">
+                  <span data-design-text-token="label-lg">Lihat proses</span>
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-gutter-xs">
+            <a href="../warga-keluarga/WargaKeluarga.html" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface hover:border-light-primary font-label text-label-lg transition-colors">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">home</span>
+              <span data-design-text-token="label-lg">Lihat data keluarga</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    
+
+    <!-- Shared Logged-in Footer -->
+    
+
+  </div>
+
+  <!-- Interactive Modal: Apa yang ingin Anda kirim? -->
+  <div id="compose-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-on-surface/50" role="dialog" aria-modal="true" aria-labelledby="compose-modal-title">
+    <div class="bg-light-surface-container-lowest rounded-xl max-w-lg w-full p-gutter-lg md:p-gutter-xl shadow-2xl border border-light-outline-variant/50 flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <h2 id="compose-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Apa yang ingin Anda kirim?</h2>
+        <button id="close-compose-modal" type="button" class="inline-flex items-center gap-1 min-h-[48px] px-gutter-md rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          <span data-design-text-token="label-lg">Tutup</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <a href="../warga-lapor-lingkungan/LaporkanMasalahLingkungan.html" class="p-gutter-md rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low/40 hover:border-accent hover:bg-peach-tint/40 flex items-center justify-between gap-gutter-md transition-colors">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Laporan lingkungan</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sampaikan masalah yang perlu ditangani.</span>
+          </div>
+          <span class="material-symbols-outlined text-accent" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <a href="../warga-lapor-lingkungan/LaporkanMasalahLingkungan.html" class="p-gutter-md rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low/40 hover:border-accent hover:bg-peach-tint/40 flex items-center justify-between gap-gutter-md transition-colors">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Aspirasi warga</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Usulkan ide untuk lingkungan.</span>
+          </div>
+          <span class="material-symbols-outlined text-accent" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <a href="../warga-surat-administrasi/SuratAdministrasi.html" class="p-gutter-md rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low/40 hover:border-accent hover:bg-peach-tint/40 flex items-center justify-between gap-gutter-md transition-colors">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Surat &amp; administrasi</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Minta surat pengantar, KK baru, atau perbaikan data keluarga.</span>
+          </div>
+          <span class="material-symbols-outlined text-accent" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </div>

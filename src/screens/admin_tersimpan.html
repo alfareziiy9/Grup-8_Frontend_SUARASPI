@@ -1,0 +1,95 @@
+<div class="min-h-screen flex flex-col">
+
+    <!-- Shared Ketua RT Header -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-3 flex items-center justify-between gap-gutter-md">
+        <a href="../admin-ringkasan/AdminRingkasan.html" class="flex items-center gap-gutter-sm min-h-[48px] rounded-md pr-2">
+          <div class="w-11 h-11 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">diversity_3</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface leading-tight">SuaraSPI</span>
+            <span data-design-text-token="label-md" class="font-mono text-label-md text-light-on-surface-variant tracking-wider uppercase leading-tight">Sidotopo Wetan</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi pengurus RT" class="hidden lg:flex items-center gap-1 bg-light-surface-container-low p-1.5 rounded-full border border-light-outline-variant/40">
+          <a href="../admin-ringkasan/AdminRingkasan.html" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Ringkasan</span>
+          </a>
+          <a href="../admin-tangani-pengajuan/AdminTanganiPengajuan.html" aria-current="page" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Tangani pengajuan</span>
+          </a>
+          <a href="../admin-agenda-kehadiran/AdminAgendaKehadiran.html" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Agenda &amp; kehadiran</span>
+          </a>
+          <a href="../admin-data-warga/AdminDataWarga.html" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Data warga</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../admin-profil/AdminProfil.html" class="hidden sm:inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 text-light-on-surface hover:border-light-primary font-label text-label-lg transition-colors">
+            <span class="w-7 h-7 rounded-full bg-accent text-on-accent inline-flex items-center justify-center font-label text-label-md">R</span>
+            <span data-design-text-token="label-lg">Ketua RT · Rina</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-xl md:py-12">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+        <div>
+          <a href="../admin-ringkasan/AdminRingkasan.html" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Kembali ke Ringkasan</span>
+          </a>
+        </div>
+
+        <!-- Success Notification Toast / Banner -->
+        <div role="status" aria-live="polite" class="rounded-xl bg-light-primary text-light-on-primary p-gutter-lg shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-11 h-11 rounded-full bg-success text-on-success flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary">Perubahan berhasil disimpan!</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container">
+                Tindak lanjut laporan <span class="font-mono text-primary-soft">ASP-2026-0007</span> telah diperbarui ke status <strong>Selesai</strong> dan notifikasi dikirim ke warga.
+              </p>
+            </div>
+          </div>
+          <a href="../admin-tangani-pengajuan/AdminTanganiPengajuan.html" aria-label="Tutup notifikasi" class="inline-flex items-center justify-center w-12 h-12 min-h-[48px] rounded-full bg-light-primary-container/60 text-light-on-primary hover:bg-light-primary-container shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent uppercase">Tindak Lanjut · RT 14 / RW 13</span>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
+            Daftar pengajuan warga
+          </h1>
+        </div>
+
+        <!-- Queue List with Updated Item -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="bg-primary-soft/25 rounded-lg p-gutter-lg border border-success/40 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="inline-flex items-center px-3 py-0.5 rounded-full bg-success text-on-success"><span data-design-text-token="label-md" class="font-label text-label-md">Selesai · Baru diperbarui</span></span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Lampu gang dekat pos ronda padam</h2>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ayu · Gang Melati · ASP-2026-0007</span>
+            </div>
+            <a href="../admin-detail-pengajuan/AdminDetailPengajuan.html" class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg shrink-0">
+              <span data-design-text-token="label-lg">Lihat detail</span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    
+
+  </div>

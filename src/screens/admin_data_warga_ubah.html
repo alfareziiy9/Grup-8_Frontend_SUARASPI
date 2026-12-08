@@ -1,0 +1,120 @@
+<div class="min-h-screen flex flex-col">
+
+    <!-- Shared Ketua RT Header -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-3 flex items-center justify-between gap-gutter-md">
+        <a href="../admin-ringkasan/AdminRingkasan.html" class="flex items-center gap-gutter-sm min-h-[48px] rounded-md pr-2">
+          <div class="w-11 h-11 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">diversity_3</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface leading-tight">SuaraSPI</span>
+            <span data-design-text-token="label-md" class="font-mono text-label-md text-light-on-surface-variant tracking-wider uppercase leading-tight">Sidotopo Wetan</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi pengurus RT" class="hidden lg:flex items-center gap-1 bg-light-surface-container-low p-1.5 rounded-full border border-light-outline-variant/40">
+          <a href="../admin-ringkasan/AdminRingkasan.html" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Ringkasan</span>
+          </a>
+          <a href="../admin-tangani-pengajuan/AdminTanganiPengajuan.html" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Tangani pengajuan</span>
+          </a>
+          <a href="../admin-agenda-kehadiran/AdminAgendaKehadiran.html" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Agenda &amp; kehadiran</span>
+          </a>
+          <a href="../admin-data-warga/AdminDataWarga.html" aria-current="page" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Data warga</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../admin-profil/AdminProfil.html" class="hidden sm:inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 text-light-on-surface hover:border-light-primary font-label text-label-lg transition-colors">
+            <span class="w-7 h-7 rounded-full bg-accent text-on-accent inline-flex items-center justify-center font-label text-label-md">R</span>
+            <span data-design-text-token="label-lg">Ketua RT · Rina</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-light-surface py-gutter-xl md:py-12">
+      <div class="max-w-3xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-md">
+
+        <div>
+          <a href="../admin-data-warga/AdminDataWarga.html" class="inline-flex items-center gap-gutter-xs min-h-[48px] font-label text-label-lg text-light-on-surface hover:text-accent transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Kembali ke Data Warga</span>
+          </a>
+        </div>
+
+        <article class="bg-light-surface-container-lowest rounded-xl shadow-sm border border-light-outline-variant overflow-hidden">
+          <div class="h-1.5 w-full bg-light-primary"></div>
+
+          <div class="p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-light-outline-variant/50">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent uppercase tracking-wide">Administrasi Penduduk · RT 14 / RW 13</span>
+              <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
+                Tambah atau perbarui data warga
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Catat keluarga baru atau perbarui status tempat tinggal warga di wilayah RT 14.
+              </p>
+            </div>
+
+            <form action="../admin-notif-tersimpan/AdminNotifTersimpan.html" method="get" class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="nama-kk" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Nama kepala keluarga</label>
+                  <input id="nama-kk" type="text" placeholder="Contoh: Hendra Wijaya" required class="w-full min-h-[48px] px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20" value="Hendra Wijaya">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="nomor-kk" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Nomor Kartu Keluarga (KK)</label>
+                  <input id="nomor-kk" type="text" placeholder="16 digit nomor KK" required class="w-full min-h-[48px] px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20" value="3578101408850004">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="alamat-kk" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Alamat / gang rumah</label>
+                  <input id="alamat-kk" type="text" placeholder="Contoh: Gang Melati No. 18" required class="w-full min-h-[48px] px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20" value="Gang Melati No. 18, RT 14">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="status-tinggal" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Status tempat tinggal</label>
+                  <select id="status-tinggal" class="w-full min-h-[48px] px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                    <option selected>Warga tetap</option>
+                    <option>Kontrak / kos</option>
+                    <option>Baru pindah masuk</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="jumlah-jiwa" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Jumlah anggota keluarga</label>
+                  <input id="jumlah-jiwa" type="number" min="1" value="4" class="w-full min-h-[48px] px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="no-wa" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Nomor WhatsApp aktif</label>
+                  <input id="no-wa" type="tel" placeholder="08xxxxxxxxxx" class="w-full min-h-[48px] px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20" value="081330445566">
+                </div>
+              </div>
+
+              <div class="pt-gutter-md border-t border-light-outline-variant/50 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-gutter-sm">
+                <a href="../admin-data-warga/AdminDataWarga.html" class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors">
+                  <span data-design-text-token="label-lg">Batal</span>
+                </a>
+                <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-xl py-3 rounded-full bg-accent text-on-accent hover:bg-accent-bright font-label text-label-lg shadow-sm transition-colors">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">save</span>
+                  <span data-design-text-token="label-lg">Simpan perubahan data</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    
+
+  </div>

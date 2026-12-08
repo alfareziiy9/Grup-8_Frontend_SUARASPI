@@ -1,0 +1,168 @@
+<div class="min-h-screen flex flex-col">
+
+    <!-- Shared Logged-in App Header -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-3 flex items-center justify-between gap-gutter-md">
+        <a href="../warga-beranda/WargaBeranda.html" class="flex items-center gap-gutter-sm min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md pr-2">
+          <div class="w-11 h-11 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">diversity_3</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface leading-tight">SuaraSPI</span>
+            <span data-design-text-token="label-md" class="font-mono text-label-md text-light-on-surface-variant tracking-wider uppercase leading-tight">Sidotopo Wetan</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi warga" class="hidden lg:flex items-center gap-1 bg-light-surface-container-low p-1.5 rounded-full border border-light-outline-variant/40">
+          <a href="../warga-beranda/WargaBeranda.html" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">
+            <span data-design-text-token="label-lg">Beranda</span>
+          </a>
+          <a href="../warga-suara-warga/SuaraWarga.html" aria-current="page" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Suara warga</span>
+          </a>
+          <a href="../warga-agenda-rt/WargaAgendaRT.html" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">
+            <span data-design-text-token="label-lg">Agenda RT</span>
+          </a>
+          <a href="../warga-pengajuan-saya/PengajuanSaya.html" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">
+            <span data-design-text-token="label-lg">Pengajuan saya</span>
+          </a>
+          <a href="#bantuan-footer" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">help</span>
+            <span data-design-text-token="label-lg">Bantuan</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../warga-keluarga/WargaKeluarga.html" class="hidden sm:inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 text-light-on-surface hover:border-light-primary font-label text-label-lg">
+            <span class="w-7 h-7 rounded-full bg-primary-soft text-on-primary-soft inline-flex items-center justify-center font-label text-label-md">A</span>
+            <span data-design-text-token="label-lg">Warga · Ayu</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-light-surface py-gutter-xl md:py-12">
+      <div class="max-w-3xl mx-auto px-gutter-md md:px-gutter-xl">
+
+        <article class="bg-light-surface-container-lowest rounded-xl shadow-xl border border-light-outline-variant/50 overflow-hidden">
+          <div class="h-1.5 w-full bg-light-primary"></div>
+
+          <div class="p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div>
+              <a href="../warga-beranda/WargaBeranda.html#suara-sekitar" class="inline-flex items-center gap-gutter-xs min-h-[48px] font-label text-label-lg text-light-primary hover:text-accent underline underline-offset-4">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+                <span data-design-text-token="label-lg">Kembali</span>
+              </a>
+            </div>
+
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+              Lampu gang dekat pos ronda padam
+            </h1>
+
+            <!-- Status pengajuan box -->
+            <div class="bg-primary-soft/45 rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-soft">Status pengajuan</span>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Menunggu tanggapan RT</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Pengurus akan memeriksa isi pengajuan. Perkembangannya akan muncul di sini.
+              </p>
+            </div>
+
+            <!-- 2-Column Metadata Grid (matching screenshot) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Jenis</span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Laporan</span>
+              </div>
+
+              <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs items-start">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Kategori</span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-peach-tint text-on-peach-tint font-label text-label-md">
+                  <span data-design-text-token="label-md">Fasilitas umum</span>
+                </span>
+              </div>
+
+              <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Prioritas dari RT</span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Belum dinilai</span>
+              </div>
+
+              <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Dampak menurut warga</span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Mengganggu aktivitas warga</span>
+              </div>
+
+              <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Tanggal diterima</span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tabular-nums">3/12/2026</span>
+              </div>
+
+              <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Pengirim</span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Anonim</span>
+              </div>
+
+              <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Lokasi</span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Gang Melati</span>
+              </div>
+
+              <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Kode pengajuan</span>
+                <span data-design-text-token="title-lg" class="font-mono text-title-lg text-light-primary tabular-nums">ASP-2026-0007</span>
+              </div>
+            </div>
+
+            <!-- Keterangan & Harapan -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Keterangan warga</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Lampu penerangan di tiang dekat pos ronda belum menyala sejak Senin malam sehingga jalan gang menjadi gelap saat warga pulang kerja.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                <strong class="text-light-on-surface">Harapan warga ·</strong> Mohon pengecekan kabel dan penggantian lampu dalam pekan ini.
+              </p>
+            </div>
+
+            <!-- Tabs: Riwayat proses / Bukti foto -->
+            <div class="flex flex-col gap-gutter-md">
+              <div role="tablist" class="grid grid-cols-2 gap-gutter-xs bg-light-surface-container-low p-1 rounded-full border border-light-outline-variant/40">
+                <button id="tab-riwayat" type="button" role="tab" aria-selected="true" class="min-h-[48px] rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Riwayat proses</span>
+                </button>
+                <button id="tab-foto" type="button" role="tab" aria-selected="false" class="min-h-[48px] rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Bukti foto</span>
+                </button>
+              </div>
+
+              <div id="panel-riwayat" class="pl-gutter-md border-l-2 border-light-primary/40 flex flex-col gap-gutter-xs py-1">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Pengajuan diterima</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">3 Desember 2026</span>
+              </div>
+
+              <div id="panel-foto" class="hidden bg-light-surface-container-low rounded-lg p-gutter-lg text-center">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Belum ada foto kondisi lapangan yang dilampirkan.</p>
+              </div>
+            </div>
+
+            <!-- Saya juga mengalami ini (matching screenshot) -->
+            <div class="pt-gutter-md border-t border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <p id="confirm-count" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                4 warga juga mengalami masalah ini.
+              </p>
+              <button id="btn-confirm-issue" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-lg rounded-full bg-peach-tint text-on-peach-tint hover:bg-accent-soft font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">thumb_up</span>
+                <span data-design-text-token="label-lg">Saya juga mengalami ini</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- Shared Logged-in Footer -->
+
+    
+
+  </div>

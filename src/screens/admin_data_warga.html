@@ -1,0 +1,260 @@
+<div class="min-h-screen flex flex-col">
+
+    <!-- Shared Ketua RT Header -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-3 flex items-center justify-between gap-gutter-md">
+        <a href="../admin-ringkasan/AdminRingkasan.html" class="flex items-center gap-gutter-sm min-h-[48px] rounded-md pr-2">
+          <div class="w-11 h-11 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">diversity_3</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface leading-tight">SuaraSPI</span>
+            <span data-design-text-token="label-md" class="font-mono text-label-md text-light-on-surface-variant tracking-wider uppercase leading-tight">Sidotopo Wetan</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi pengurus RT" class="hidden lg:flex items-center gap-1 bg-light-surface-container-low p-1.5 rounded-full border border-light-outline-variant/40">
+          <a href="../admin-ringkasan/AdminRingkasan.html" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Ringkasan</span>
+          </a>
+          <a href="../admin-tangani-pengajuan/AdminTanganiPengajuan.html" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Tangani pengajuan</span>
+          </a>
+          <a href="../admin-agenda-kehadiran/AdminAgendaKehadiran.html" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Agenda &amp; kehadiran</span>
+          </a>
+          <a href="../admin-data-warga/AdminDataWarga.html" aria-current="page" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Data warga</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../admin-profil/AdminProfil.html" class="hidden sm:inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 text-light-on-surface hover:border-light-primary font-label text-label-lg transition-colors">
+            <span class="w-7 h-7 rounded-full bg-accent text-on-accent inline-flex items-center justify-center font-label text-label-md">R</span>
+            <span data-design-text-token="label-lg">Ketua RT · Rina</span>
+          </a>
+          <button type="button" aria-label="Buka menu navigasi" class="lg:hidden inline-flex items-center justify-center w-12 h-12 min-h-[48px] rounded-full bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-xl md:py-12">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+        <div>
+          <a href="../admin-ringkasan/AdminRingkasan.html" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:bg-light-surface-container transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Kembali ke Ringkasan</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent uppercase">RT 14 / RW 13 · Sidotopo Wetan</span>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
+            Data warga
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Ringkasan ini dihitung dari anggota rumah tangga dalam direktori contoh RT 14.
+          </p>
+        </div>
+
+        <!-- 3 KPI Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+          <article class="bg-light-primary text-light-on-primary rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-sm shadow-md h-full">
+            <span class="material-symbols-outlined text-headline-md text-primary-soft" aria-hidden="true">group</span>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="mono-stat" class="font-mono text-mono-stat-mobile md:text-mono-stat text-light-on-primary tabular-nums">100</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary-soft">jiwa tercatat</span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-xl p-gutter-lg border border-light-outline-variant/60 flex flex-col justify-between gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">home</span>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="mono-stat" class="font-mono text-mono-stat-mobile md:text-mono-stat text-light-on-surface tabular-nums">34</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">rumah tangga</span>
+            </div>
+          </article>
+
+          <article class="bg-peach-tint/70 rounded-xl p-gutter-lg border border-accent-soft flex flex-col justify-between gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">elderly</span>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="mono-stat" class="font-mono text-mono-stat-mobile md:text-mono-stat text-on-peach-tint tabular-nums">13</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-peach-tint">warga berusia 60 tahun ke atas</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Search & Age Filter -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+          <div class="md:col-span-7 flex flex-col gap-1.5">
+            <label for="cari-warga" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Cari rumah tangga atau warga</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-light-outline pointer-events-none" aria-hidden="true">search</span>
+              <input id="cari-warga" type="search" placeholder="Nomor KK, NIK, kepala keluarga, atau anggota" class="px-gutter-md w-full min-h-[48px] pl-12 pr-12 py-3 rounded-md border font-body text-body-md text-light-on-surface placeholder:text-light-outline border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+              <button id="btn-clear-cari-warga" type="button" aria-label="Hapus pencarian" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+              </button>
+            </div>
+          </div>
+          <div class="md:col-span-3 flex flex-col gap-1.5">
+            <label for="kelompok-usia" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Kelompok usia</label>
+            <select id="kelompok-usia" class="w-full min-h-[48px] px-gutter-md py-3 rounded-md border font-body text-body-md text-light-on-surface border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+              <option value="semua">Semua usia</option>
+              <option value="anak">Anak (&lt; 18 tahun)</option>
+              <option value="dewasa">Dewasa (18–59 tahun)</option>
+              <option value="lansia">Lansia (60+ tahun)</option>
+            </select>
+          </div>
+          <div class="md:col-span-2 flex flex-col gap-1.5">
+            <button id="btn-reset-warga" type="button" class="w-full min-h-[48px] px-gutter-md py-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-lg transition-colors">
+              <span data-design-text-token="label-lg">Reset filter</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Households Directory List -->
+        <section class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">34 rumah tangga ditemukan</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <a href="../warga-keluarga/WargaKeluarga.html" class="bg-light-surface-container-lowest rounded-lg p-gutter-md border border-light-outline-variant/60 flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div class="w-11 h-11 rounded-md bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">home</span>
+                </div>
+                <div class="min-w-0 flex flex-col">
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Ayu</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant truncate">Gang Melati No. 12 · KK 0000000000020012</span>
+                </div>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">4 jiwa</span>
+              </span>
+            </a>
+
+            <a href="../warga-keluarga/WargaKeluarga.html" class="bg-light-surface-container-lowest rounded-lg p-gutter-md border border-light-outline-variant/60 flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div class="w-11 h-11 rounded-md bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">home</span>
+                </div>
+                <div class="min-w-0 flex flex-col">
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Eko Santoso</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant truncate">Gang Mawar No. 13 · KK 0000000000020013</span>
+                </div>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">1 jiwa</span>
+              </span>
+            </a>
+
+            <a href="../warga-keluarga/WargaKeluarga.html" class="bg-light-surface-container-lowest rounded-lg p-gutter-md border border-light-outline-variant/60 flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div class="w-11 h-11 rounded-md bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">home</span>
+                </div>
+                <div class="min-w-0 flex flex-col">
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Fitri Santoso</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant truncate">Gang Kenanga No. 14 · KK 0000000000020014</span>
+                </div>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">3 jiwa</span>
+              </span>
+            </a>
+
+            <a href="../warga-keluarga/WargaKeluarga.html" class="bg-light-surface-container-lowest rounded-lg p-gutter-md border border-light-outline-variant/60 flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div class="w-11 h-11 rounded-md bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">home</span>
+                </div>
+                <div class="min-w-0 flex flex-col">
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Indra Santoso</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant truncate">Gang Melati No. 15 · KK 0000000000020015</span>
+                </div>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">2 jiwa</span>
+              </span>
+            </a>
+
+            <a href="../warga-keluarga/WargaKeluarga.html" class="bg-light-surface-container-lowest rounded-lg p-gutter-md border border-light-outline-variant/60 flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div class="w-11 h-11 rounded-md bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">home</span>
+                </div>
+                <div class="min-w-0 flex flex-col">
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Ayu Lestari</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant truncate">Gang Mawar No. 16 · KK 0000000000020016</span>
+                </div>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">5 jiwa</span>
+              </span>
+            </a>
+
+            <a href="../warga-keluarga/WargaKeluarga.html" class="bg-light-surface-container-lowest rounded-lg p-gutter-md border border-light-outline-variant/60 flex items-center justify-between gap-gutter-md hover:border-light-primary transition-colors">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div class="w-11 h-11 rounded-md bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined" aria-hidden="true">home</span>
+                </div>
+                <div class="min-w-0 flex flex-col">
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Fitri Lestari</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant truncate">Gang Kenanga No. 17 · KK 0000000000020017</span>
+                </div>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">4 jiwa</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Empty State (saat 0 hasil) -->
+          <div id="warga-empty-state" class="hidden bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+            <div class="w-16 h-16 rounded-full bg-peach-tint text-accent flex items-center justify-center">
+              <span class="material-symbols-outlined text-display-md-mobile" aria-hidden="true">person_search</span>
+            </div>
+            <div class="flex flex-col gap-1 max-w-md">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">0 rumah tangga ditemukan</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tidak ada nama warga, NIK, atau nomor KK yang cocok dengan pencarian atau filter usia.</p>
+            </div>
+            <button id="btn-empty-reset-warga" type="button" class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm">
+              <span data-design-text-token="label-lg">Reset pencarian &amp; filter</span>
+            </button>
+          </div>
+
+          <!-- Pagination Bar (Konfigurasi pageSize dikelola Frontend/Backend) -->
+          <nav id="warga-pagination" data-page-size="6" data-total-items="34" aria-label="Navigasi halaman data warga" class="pt-gutter-md border-t border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <p id="warga-pagination-info" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">
+              Menampilkan 1–6 dari 34 rumah tangga · Halaman 1 dari 6
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button id="btn-page-prev" type="button" disabled aria-disabled="true" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-gutter-md rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md disabled:opacity-45 disabled:cursor-not-allowed hover:border-light-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+                <span>Sebelumnya</span>
+              </button>
+              <div id="warga-page-numbers" class="flex flex-wrap items-center gap-1">
+                <button type="button" data-page="1" aria-current="page" class="min-w-[48px] min-h-[48px] px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-md tabular-nums">1</button>
+                <button type="button" data-page="2" class="min-w-[48px] min-h-[48px] px-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-md tabular-nums">2</button>
+                <button type="button" data-page="3" class="min-w-[48px] min-h-[48px] px-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-md tabular-nums">3</button>
+                <button type="button" data-page="4" class="min-w-[48px] min-h-[48px] px-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-md tabular-nums">4</button>
+                <button type="button" data-page="5" class="min-w-[48px] min-h-[48px] px-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-md tabular-nums">5</button>
+                <button type="button" data-page="6" class="min-w-[48px] min-h-[48px] px-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-md tabular-nums">6</button>
+              </div>
+              <button id="btn-page-next" type="button" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-gutter-md rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md disabled:opacity-45 disabled:cursor-not-allowed hover:border-light-primary">
+                <span>Berikutnya</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </nav>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Shared Ketua RT Footer -->
+
+    
+
+  </div>

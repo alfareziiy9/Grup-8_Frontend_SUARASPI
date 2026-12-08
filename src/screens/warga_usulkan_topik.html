@@ -1,0 +1,196 @@
+<div class="min-h-screen flex flex-col">
+
+    <!-- Shared Warga Header -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-3 flex items-center justify-between gap-gutter-md">
+        <a href="../warga-beranda/WargaBeranda.html" class="flex items-center gap-gutter-sm min-h-[48px] rounded-md pr-2">
+          <div class="w-11 h-11 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">diversity_3</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface leading-tight">SuaraSPI</span>
+            <span data-design-text-token="label-md" class="font-mono text-label-md text-light-on-surface-variant tracking-wider uppercase leading-tight">Sidotopo Wetan</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi warga" class="hidden lg:flex items-center gap-1 bg-light-surface-container-low p-1.5 rounded-full border border-light-outline-variant/40">
+          <a href="../warga-beranda/WargaBeranda.html" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Beranda</span>
+          </a>
+          <a href="../warga-suara-warga/SuaraWarga.html" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Suara warga</span>
+          </a>
+          <a href="../warga-agenda-rt/WargaAgendaRT.html" aria-current="page" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Agenda RT</span>
+          </a>
+          <a href="../warga-pengajuan-saya/PengajuanSaya.html" class="inline-flex items-center min-h-[48px] px-gutter-lg rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Pengajuan saya</span>
+          </a>
+          <a href="../warga-bantuan/BantuanWarga.html" class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full text-light-on-surface hover:bg-light-surface-container font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">help</span>
+            <span data-design-text-token="label-lg">Bantuan</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../warga-keluarga/WargaKeluarga.html" class="hidden sm:inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 text-light-on-surface hover:border-light-primary font-label text-label-lg transition-colors">
+            <span class="w-7 h-7 rounded-full bg-primary-soft text-on-primary-soft inline-flex items-center justify-center font-label text-label-md">A</span>
+            <span data-design-text-token="label-lg">Warga · Ayu</span>
+          </a>
+          <button type="button" aria-label="Buka menu navigasi" class="lg:hidden inline-flex items-center justify-center w-12 h-12 min-h-[48px] rounded-full bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-xl md:py-12">
+      <div class="max-w-5xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Back link + Title -->
+        <div class="flex flex-col gap-gutter-md">
+          <a href="../warga-agenda-rt/WargaAgendaRT.html" class="inline-flex items-center gap-gutter-xs min-h-[48px] self-start font-label text-label-lg text-light-primary hover:text-accent transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Kembali ke Agenda RT</span>
+          </a>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent uppercase">Agenda RT · Usulan warga</span>
+            <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
+              Usulkan topik rapat RT
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-2xl">
+              Ajukan persoalan lingkungan atau ide kegiatan agar dibahas bersama warga pada pertemuan RT berikutnya.
+            </p>
+          </div>
+        </div>
+
+        <!-- Asymmetric 2-Column Layout: Form (7 cols) + Usulan Topik Saya (5 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left: Form Card -->
+          <section class="lg:col-span-7 bg-light-surface-container-lowest rounded-xl p-gutter-lg md:p-gutter-xl border border-light-outline-variant/70 flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant/50">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Formulir topik rapat</h2>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Dikirim ke Ketua RT</span>
+            </div>
+
+            <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="topik-judul" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                  Apa yang perlu dibahas?
+                </label>
+                <input id="topik-judul" type="text" placeholder="Contoh: Penambahan lampu sorot di pertigaan Gang Melati" class="w-full min-h-[48px] px-gutter-md py-3 rounded-md border focus: font-body text-body-md text-light-on-surface border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="topik-kategori" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                    Kategori
+                  </label>
+                  <select id="topik-kategori" class="w-full min-h-[48px] px-gutter-md py-3 rounded-md border focus: font-body text-body-md text-light-on-surface border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                    <option selected>Fasilitas umum &amp; penerangan</option>
+                    <option>Kebersihan &amp; saluran air</option>
+                    <option>Keamanan &amp; ronda malam</option>
+                    <option>Kegiatan sosial &amp; iuran warga</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="topik-waktu" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                    Kapan perlu dibahas?
+                  </label>
+                  <select id="topik-waktu" class="w-full min-h-[48px] px-gutter-md py-3 rounded-md border focus: font-body text-body-md text-light-on-surface border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                    <option selected>Rapat rutin bulan ini</option>
+                    <option>Segera (dalam minggu ini)</option>
+                    <option>Agenda bulan depan</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="topik-masalah" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                  Apa masalahnya dan siapa yang terdampak?
+                </label>
+                <textarea id="topik-masalah" rows="3" placeholder="Jelaskan kondisi di lapangan, misalnya warga yang pulang malam sering kesulitan melihat lubang jalan di dekat pos ronda..." class="w-full px-gutter-md py-3 rounded-md border focus: font-body text-body-md text-light-on-surface border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"></textarea>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="topik-hasil" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                  Hasil yang diharapkan dari rapat
+                </label>
+                <textarea id="topik-hasil" rows="2" placeholder="Contoh: Kesepakatan pemasangan 1 titik lampu tenaga surya menggunakan kas RT dan jadwal pemasangan bersama." class="w-full px-gutter-md py-3 rounded-md border focus: font-body text-body-md text-light-on-surface border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"></textarea>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="topik-laporan-terkait" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                  Laporan lingkungan terkait (opsional)
+                </label>
+                <select id="topik-laporan-terkait" class="w-full min-h-[48px] px-gutter-md py-3 rounded-md border focus: font-body text-body-md text-light-on-surface border-light-outline-variant bg-light-surface-container-lowest focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                  <option value>Tidak ada laporan terkait</option>
+                  <option selected>SPI-2612-008 · Lampu PJU mati di pertigaan Gang Melati</option>
+                  <option>SPI-2612-004 · Saluran air tersumbat depan rumah no. 12</option>
+                </select>
+              </div>
+
+              <div class="pt-gutter-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+                  Usulan akan ditinjau oleh Ketua RT sebelum masuk jadwal rapat.
+                </span>
+                <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-xl py-3 rounded-full bg-accent text-on-accent font-label text-label-lg shadow-sm hover:bg-accent-bright hover:-translate-y-0.5 transition-transform transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+                  <span data-design-text-token="label-lg">Kirim usulan ke Ketua RT</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Right: Usulan Topik Saya -->
+          <aside class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="bg-peach-tint/50 rounded-xl p-gutter-lg border border-accent-soft flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Usulan topik saya</h2>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent">2 topik</span>
+              </div>
+
+              <article class="bg-light-surface-container-lowest rounded-lg p-gutter-md border border-light-outline-variant/60 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md">
+                    <span data-design-text-token="label-md">Dijadwalkan</span>
+                  </span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">02 Des 2026</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                  Penambahan lampu sorot pertigaan Gang Melati
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Akan dibahas pada Rapat Rutin RT 14 tanggal 8 Desember 2026 pukul 19.30 WIB.
+                </p>
+              </article>
+
+              <article class="bg-light-surface-container-lowest rounded-lg p-gutter-md border border-light-outline-variant/60 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-accent-soft text-on-accent-soft font-label text-label-md">
+                    <span data-design-text-token="label-md">Menunggu tinjauan</span>
+                  </span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">28 Nov 2026</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                  Jadwal pengangkutan sampah gerobak pagi hari
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Menyesuaikan jam angkut agar tidak menumpuk di depan gang saat jam berangkat kerja.
+                </p>
+              </article>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Shared Warga Footer -->
+
+    
+
+  </div>
