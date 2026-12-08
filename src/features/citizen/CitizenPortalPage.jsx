@@ -11,8 +11,19 @@ import {
   Link2,
   FileBadge2,
   Eye,
-  EyeOff
+  EyeOff,
+  Send,
+  Search,
+  CalendarDays,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Plus,
+  Megaphone
 } from "lucide-react";
+import { motion } from "framer-motion";
+import { AgendaCalendar } from "../../components/ui/AgendaCalendar";
+import { Reveal, Stagger, StaggerItem } from "../../components/ui/Motion";
 import { Card } from "../../components/ui/Card";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
@@ -168,10 +179,10 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
     return (
       <div className="app-container py-12 flex justify-center">
         <Card className="max-w-md w-full p-6 sm:p-8 space-y-4">
-          <h1 className="text-2xl font-extrabold text-slate-900">
+          <h1 className="text-2xl font-extrabold text-[#17211c]">
             Masuk untuk Mengakses Portal Warga
           </h1>
-          <p className="text-base text-slate-600 leading-relaxed">
+          <p className="text-base text-[#5b6a62] leading-relaxed">
             Data Kartu Keluarga (KK), riwayat surat pengantar privat, dan notifikasi keputusan
             Pengurus RT hanya dapat diakses setelah masuk ke akun warga Anda.
           </p>
@@ -313,65 +324,122 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
     return true;
   });
 
+  const kelShort = formatKelurahanShort(profile.kelurahan);
+  const hour = new Date().getHours();
+  const greeting =
+    hour < 11 ? "Selamat pagi" : hour < 15 ? "Selamat siang" : hour < 18 ? "Selamat sore" : "Selamat malam";
+  const firstName = (user?.name || "Warga").split(" ")[0];
+  const doneCount = myReports.filter((r) => r.status === "Selesai").length;
+  const procCount = myReports.filter((r) => r.status !== "Selesai" && r.status !== "Ditolak").length;
+
+  const portalTabs = [
+    { id: "family", label: "Keluarga", icon: Users },
+    { id: "reports", label: "Laporan", icon: FileText, count: myReports.length },
+    { id: "notifications", label: "Notifikasi", icon: Bell, badge: unreadCount }
+  ];
+
   return (
-    <div className="app-container py-8 sm:py-10 max-w-5xl space-y-6">
-      {/* Header */}
-      <div className="space-y-1.5">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-          Halo, {user.name}
-        </h1>
-        <p className="text-base text-slate-600">
-          Kelola data Kartu Keluarga, pantau laporan dan surat pengantar pribadi, serta baca pemberitahuan Pengurus RT.
-        </p>
-      </div>
+    <div className="app-container py-6 sm:py-8 max-w-5xl space-y-6 pb-28 lg:pb-10">
+      {/* ===== GREETING + STATUS SUMMARY (satu kartu menonjol) ===== */}
+      <Reveal>
+        <div className="relative overflow-hidden rounded-3xl bg-brand-700 text-white p-6 sm:p-8">
+          <div aria-hidden className="pointer-events-none absolute -top-16 -right-10 w-64 h-64 rounded-full bg-white/10 blur-2xl" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-20 left-10 w-56 h-56 rounded-full bg-[#e59f24]/20 blur-2xl" />
+          <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-white/70">{greeting}, selamat datang kembali</p>
+              <h1 className="text-2xl sm:text-3xl font-extrabold mt-1 tracking-tight">Halo, {firstName} 👋</h1>
+              <p className="mt-2 text-white/85 text-base max-w-md leading-relaxed">
+                Pantau laporan dan layanan {profile.rt_label} {kelShort} dalam satu tempat yang mudah.
+              </p>
+              <Button variant="accent" size="lg" className="mt-5" onClick={() => navigate("submit")}>
+                <Send className="w-5 h-5" /> Buat Laporan Baru
+              </Button>
+            </div>
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+              {[
+                { n: myReports.length, label: "Total", Icon: FileText },
+                { n: doneCount, label: "Selesai", Icon: CheckCircle2 },
+                { n: procCount, label: "Proses", Icon: Clock }
+              ].map((s) => {
+                const Icon = s.Icon;
+                return (
+                  <div key={s.label} className="w-[90px] sm:w-24 rounded-2xl bg-white/12 border border-white/15 backdrop-blur-sm p-3.5 text-center">
+                    <Icon className="w-5 h-5 mx-auto mb-1.5 text-white/80" />
+                    <div className="text-2xl font-extrabold">{s.n}</div>
+                    <div className="text-[11px] font-semibold text-white/75 mt-0.5">{s.label}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </Reveal>
 
-      {/* Tab Bar Horizontal Penuh Ber-Underline (Tidak Pernah Terpotong 2 Baris) */}
-      <div className="border-b border-slate-200 overflow-x-auto">
-        <nav className="flex items-center gap-1 sm:gap-2 min-w-max" aria-label="Menu Portal Warga">
-          <button
-            type="button"
-            onClick={() => setActiveTab("family")}
-            className={`min-h-12 inline-flex items-center gap-2 px-4 text-sm sm:text-base font-semibold border-b-2 transition-colors cursor-pointer ${
-              activeTab === "family"
-                ? "border-emerald-700 text-emerald-800"
-                : "border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300"
-            }`}
-          >
-            <Users className="w-4 h-4" />
-            Data Keluarga (KK)
-          </button>
+      {/* ===== MENU LAYANAN — kartu ikon besar, ramah lansia ===== */}
+      <Stagger className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        {[
+          { icon: Send, label: "Lapor Masalah", desc: "Adukan kendala lingkungan", onClick: () => navigate("submit") },
+          { icon: Search, label: "Lacak Laporan", desc: "Cek status laporan Anda", onClick: () => navigate("track") },
+          { icon: CalendarDays, label: "Agenda & Rapat", desc: "Info kegiatan RT", onClick: () => navigate("activities") },
+          { icon: Users, label: "Data Keluarga", desc: "Kelola data KK", onClick: () => setActiveTab("family") }
+        ].map((act) => {
+          const Icon = act.icon;
+          return (
+            <StaggerItem key={act.label}>
+              <button
+                type="button"
+                onClick={act.onClick}
+                className="lift-on-hover motion-ease group w-full h-full bg-white border border-[#ece7dd] hover:border-[#8fd4bd] rounded-2xl p-4 sm:p-5 text-left flex flex-col gap-3 shadow-soft hover:shadow-soft-md cursor-pointer active:scale-[0.98]"
+              >
+                <span className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 inline-flex items-center justify-center group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                  <Icon className="w-6 h-6" />
+                </span>
+                <span>
+                  <span className="block text-base font-extrabold text-[#17211c] leading-snug">{act.label}</span>
+                  <span className="block text-xs text-[#5b6a62] mt-0.5">{act.desc}</span>
+                </span>
+              </button>
+            </StaggerItem>
+          );
+        })}
+      </Stagger>
 
-          <button
-            type="button"
-            onClick={() => setActiveTab("reports")}
-            className={`min-h-12 inline-flex items-center gap-2 px-4 text-sm sm:text-base font-semibold border-b-2 transition-colors cursor-pointer ${
-              activeTab === "reports"
-                ? "border-emerald-700 text-emerald-800"
-                : "border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300"
-            }`}
-          >
-            <FileText className="w-4 h-4" />
-            Laporan Saya ({myReports.length})
-          </button>
+      {/* ===== AGENDA RT ===== */}
+      <Reveal delay={0.05}>
+        <AgendaCalendar onOpenAgenda={() => navigate("activities")} />
+      </Reveal>
 
-          <button
-            type="button"
-            onClick={() => setActiveTab("notifications")}
-            className={`min-h-12 inline-flex items-center gap-2 px-4 text-sm sm:text-base font-semibold border-b-2 transition-colors cursor-pointer ${
-              activeTab === "notifications"
-                ? "border-emerald-700 text-emerald-800"
-                : "border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300"
-            }`}
-          >
-            <Bell className="w-4 h-4" />
-            <span>Notifikasi</span>
-            {unreadCount > 0 && (
-              <span className="min-w-5 h-5 px-1.5 rounded-full bg-rose-700 text-white text-xs font-bold inline-flex items-center justify-center">
-                {unreadCount}
+      {/* ===== SEGMENTED TAB CONTROL (pill, sliding indicator) ===== */}
+      <div className="bg-white border border-[#ece7dd] rounded-2xl p-1.5 flex items-center gap-1 shadow-soft overflow-x-auto">
+        {portalTabs.map((t) => {
+          const Icon = t.icon;
+          const active = activeTab === t.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setActiveTab(t.id)}
+              className={`relative flex-1 min-w-max min-h-12 inline-flex items-center justify-center gap-2 px-4 rounded-xl text-sm sm:text-base font-bold transition-colors cursor-pointer ${
+                active ? "text-white" : "text-[#5b6a62] hover:text-[#17211c]"
+              }`}
+            >
+              {active && (
+                <motion.span layoutId="portal-tab" className="absolute inset-0 rounded-xl bg-brand-600 -z-0" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
+              )}
+              <span className="relative z-10 inline-flex items-center gap-2">
+                <Icon className="w-4 h-4" />
+                {t.label}
+                {t.count !== undefined && <span className="opacity-70">({t.count})</span>}
+                {t.badge > 0 && (
+                  <span className={`min-w-5 h-5 px-1.5 rounded-full text-xs font-bold inline-flex items-center justify-center ${active ? "bg-white/25 text-white" : "bg-[#e5484d] text-white"}`}>
+                    {t.badge}
+                  </span>
+                )}
               </span>
-            )}
-          </button>
-        </nav>
+            </button>
+          );
+        })}
       </div>
 
       {loading ? (
@@ -385,14 +453,14 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
           {!familyData ? (
             <Card className="p-6 sm:p-8 space-y-4">
               <div className="space-y-2 max-w-2xl">
-                <h2 className="text-xl font-extrabold text-slate-900">
+                <h2 className="text-xl font-extrabold text-[#17211c]">
                   Tautkan Akun dengan Data Kartu Keluarga (KK)
                 </h2>
-                <p className="text-base text-slate-700 leading-relaxed">
+                <p className="text-base text-[#245449] leading-relaxed">
                   Masukkan <strong>16 digit Nomor KK</strong>, <strong>16 digit NIK</strong>, dan{" "}
                   <strong>Tanggal Lahir</strong> untuk menautkan akun ke data keluarga {profile.rt_label}.
                 </p>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-[#5b6a62] leading-relaxed">
                   Setelah tertaut KK, Anda dapat melihat data keluarga dan mengajukan{" "}
                   <strong>Surat Pengantar Pribadi (Privat)</strong>. Sementara belum tertaut,
                   Anda tetap dapat mengirim <strong>Laporan Lingkungan (Publik)</strong>.
@@ -418,10 +486,10 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
           ) : (
             <Card className="p-5 sm:p-7 space-y-6">
               {/* Header Keluarga + Aksi Utama */}
-              <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-slate-200">
+              <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-[#e6e0d4]">
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#17211c]">
                       Keluarga {familyData.head_of_family}
                     </h2>
                     <Badge variant="success">
@@ -435,27 +503,27 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
 
                   <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1.5 pt-2 text-sm sm:text-base">
                     <div className="flex items-baseline gap-2">
-                      <dt className="text-slate-600 shrink-0">No. KK:</dt>
-                      <dd className="font-mono font-bold text-slate-900">
+                      <dt className="text-[#5b6a62] shrink-0">No. KK:</dt>
+                      <dd className="font-mono font-bold text-[#17211c]">
                         {revealedFamily
                           ? revealedFamily.kk_number
                           : maskSensitiveNumber(familyData.kk_number)}
                       </dd>
                     </div>
                     <div className="flex items-baseline gap-2">
-                      <dt className="text-slate-600 shrink-0">Status Hunian:</dt>
-                      <dd className="font-semibold text-slate-900">{familyData.housing_status}</dd>
+                      <dt className="text-[#5b6a62] shrink-0">Status Hunian:</dt>
+                      <dd className="font-semibold text-[#17211c]">{familyData.housing_status}</dd>
                     </div>
                     <div className="flex items-baseline gap-2 sm:col-span-2">
-                      <dt className="text-slate-600 shrink-0">Alamat:</dt>
-                      <dd className="font-medium text-slate-900">
+                      <dt className="text-[#5b6a62] shrink-0">Alamat:</dt>
+                      <dd className="font-medium text-[#17211c]">
                         {familyData.address}
                         {familyData.house_number ? ` (${familyData.house_number})` : ""}
                       </dd>
                     </div>
                     <div className="flex items-baseline gap-2">
-                      <dt className="text-slate-600 shrink-0">Telp / WA:</dt>
-                      <dd className="font-medium text-slate-900">{familyData.phone || "-"}</dd>
+                      <dt className="text-[#5b6a62] shrink-0">Telp / WA:</dt>
+                      <dd className="font-medium text-[#17211c]">{familyData.phone || "-"}</dd>
                     </div>
                   </dl>
                 </div>
@@ -500,7 +568,7 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
               </div>
 
               {!familyAccess.canManageFamily && (
-                <div className="p-4 rounded-md border-l-4 border-l-slate-500 bg-slate-50 text-sm text-slate-700">
+                <div className="p-4 rounded-md border-l-4 border-l-[#9aa79e] bg-[#eef8f4] text-sm text-[#245449]">
                   Anda masuk sebagai <strong>{familyAccess.memberRelation || "Anggota Keluarga"}</strong>.
                   Anda dapat melihat daftar anggota KK, mengajukan surat pengantar pribadi, dan mengoreksi data diri sendiri. Perubahan data induk KK hanya dapat diajukan oleh Kepala Keluarga.
                 </div>
@@ -509,97 +577,75 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
               {/* Daftar Anggota Keluarga */}
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-[#17211c]">
                     Daftar Anggota Keluarga ({familyData.members?.length || 0} Orang)
                   </h3>
-                  <span className="text-sm text-slate-600">
+                  <span className="text-sm text-[#5b6a62]">
                     {revealedFamily
                       ? "No. KK & NIK terbuka sementara (otomatis tersamar dalam 60 detik)."
                       : "No. KK & NIK disamarkan demi privasi layar."}
                   </span>
                 </div>
 
-                <div className="overflow-x-auto border border-slate-200 rounded-lg">
-                  <table className="w-full text-left border-collapse text-sm sm:text-base">
-                    <thead>
-                      <tr className="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
-                        <th className="py-3 px-4">Nama Lengkap &amp; NIK</th>
-                        <th className="py-3 px-4">Hubungan</th>
-                        <th className="py-3 px-4">L/P &amp; Tgl Lahir</th>
-                        <th className="py-3 px-4">Pekerjaan &amp; Kontak</th>
-                        <th className="py-3 px-4 text-right">Pengajuan Perubahan</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-200">
-                      {(familyData.members || []).map((m) => {
-                        const isSelf =
-                          familyAccess.memberId && Number(m.id) === Number(familyAccess.memberId);
-                        const canEditThis = familyAccess.canManageFamily || isSelf;
-                        const canDeleteThis = familyAccess.canManageFamily;
-                        return (
-                          <tr key={m.id} className="hover:bg-emerald-50/20">
-                            <td className="py-3.5 px-4">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-bold text-slate-900">{m.full_name}</span>
-                                {isSelf && <Badge variant="success">Akun Anda</Badge>}
-                                {!isSelf && m.has_account && <Badge variant="info">Tertaut Akun</Badge>}
-                              </div>
-                              {m.nik && (
-                                <div className="text-sm font-mono text-slate-600 mt-0.5">
-                                  NIK:{" "}
-                                  {revealedFamily?.membersById?.[m.id]?.revealed
-                                    ? revealedFamily.membersById[m.id].nik
-                                    : maskSensitiveNumber(m.nik)}
-                                  {revealedFamily && !revealedFamily.membersById?.[m.id]?.revealed && (
-                                    <span className="ml-2 font-sans text-xs text-slate-600">
-                                      (Terlindung)
-                                    </span>
-                                  )}
-                                </div>
+                <div className="space-y-2.5">
+                  {(familyData.members || []).map((m) => {
+                    const isSelf =
+                      familyAccess.memberId && Number(m.id) === Number(familyAccess.memberId);
+                    const canEditThis = familyAccess.canManageFamily || isSelf;
+                    const canDeleteThis = familyAccess.canManageFamily;
+                    const mInit = (m.full_name || "?").trim()[0]?.toUpperCase() || "?";
+                    const nikDisplay = m.nik
+                      ? revealedFamily?.membersById?.[m.id]?.revealed
+                        ? revealedFamily.membersById[m.id].nik
+                        : maskSensitiveNumber(m.nik)
+                      : null;
+                    return (
+                      <div
+                        key={m.id}
+                        className="group bg-white border border-[#ece7dd] hover:border-[#8fd4bd] rounded-2xl p-4 flex items-start gap-3.5 shadow-soft motion-ease"
+                      >
+                        <span className={`w-11 h-11 rounded-full flex items-center justify-center text-base font-extrabold shrink-0 ${isSelf ? "bg-brand-600 text-white" : "bg-brand-50 text-brand-700"}`}>
+                          {mInit}
+                        </span>
+                        <div className="min-w-0 flex-1 space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-base font-extrabold text-[#17211c]">{m.full_name}</span>
+                            <Badge variant="neutral">{m.relation_to_head}</Badge>
+                            {isSelf && <Badge variant="success">Akun Anda</Badge>}
+                            {!isSelf && m.has_account && <Badge variant="info">Tertaut Akun</Badge>}
+                          </div>
+                          {nikDisplay && (
+                            <div className="text-sm font-mono text-[#5b6a62]">
+                              NIK: {nikDisplay}
+                              {revealedFamily && !revealedFamily.membersById?.[m.id]?.revealed && (
+                                <span className="ml-2 font-sans text-xs">(Terlindung)</span>
                               )}
-                            </td>
-                            <td className="py-3.5 px-4 font-medium text-slate-800 whitespace-nowrap">
-                              {m.relation_to_head}
-                            </td>
-                            <td className="py-3.5 px-4 text-sm text-slate-700 whitespace-nowrap">
-                              <div>{m.gender || "-"}</div>
-                              <div>{m.birth_date ? formatDate(m.birth_date) : "-"}</div>
-                            </td>
-                            <td className="py-3.5 px-4 text-sm text-slate-700">
-                              <div>{m.occupation || "-"}</div>
-                              <div>{m.phone || "-"}</div>
-                            </td>
-                            <td className="py-3.5 px-4 text-right whitespace-nowrap">
-                              {canEditThis || canDeleteThis ? (
-                                <div className="inline-flex items-center gap-2">
-                                  {canEditThis && (
-                                    <Button
-                                      size="sm"
-                                      variant="outline"
-                                      onClick={() => openRequestModal("update_member", m)}
-                                    >
-                                      Ubah
-                                    </Button>
-                                  )}
-                                  {canDeleteThis && (
-                                    <Button
-                                      size="sm"
-                                      variant="danger-outline"
-                                      onClick={() => openRequestModal("remove_member", m)}
-                                    >
-                                      Ajukan Hapus
-                                    </Button>
-                                  )}
-                                </div>
-                              ) : (
-                                <span className="text-sm text-slate-500">Hanya baca</span>
+                            </div>
+                          )}
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#5b6a62]">
+                            <span>{m.gender || "-"}</span>
+                            <span>{m.birth_date ? formatDate(m.birth_date) : "-"}</span>
+                            <span>{m.occupation || "-"}</span>
+                            {m.phone && <span>{m.phone}</span>}
+                          </div>
+                          {(canEditThis || canDeleteThis) && (
+                            <div className="flex flex-wrap items-center gap-2 pt-1.5">
+                              {canEditThis && (
+                                <Button size="sm" variant="outline" onClick={() => openRequestModal("update_member", m)}>
+                                  <Edit3 className="w-3.5 h-3.5" /> Ubah
+                                </Button>
                               )}
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
+                              {canDeleteThis && (
+                                <Button size="sm" variant="danger-outline" onClick={() => openRequestModal("remove_member", m)}>
+                                  Ajukan Hapus
+                                </Button>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </Card>
@@ -609,15 +655,15 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
           {changeRequests.length > 0 && (
             <Card className="p-5 sm:p-6 space-y-4">
               <div>
-                <h3 className="text-lg font-bold text-slate-900">
+                <h3 className="text-lg font-bold text-[#17211c]">
                   Riwayat Pengajuan Data KK ({changeRequests.length})
                 </h3>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-[#5b6a62]">
                   Setiap pengajuan akan diterapkan otomatis setelah diverifikasi Pengurus RT.
                 </p>
               </div>
 
-              <div className="divide-y divide-slate-200 border-t border-slate-200">
+              <div className="divide-y divide-[#e6e0d4] border-t border-[#e6e0d4]">
                 {changeRequests.map((req) => {
                   const statusMeta =
                     REQUEST_STATUS_CONFIG[req.status] || REQUEST_STATUS_CONFIG.pending;
@@ -625,22 +671,22 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
                     <div key={req.id} className="py-4 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-base font-bold text-slate-900">
+                          <span className="text-base font-bold text-[#17211c]">
                             {REQUEST_TYPE_LABELS[req.request_type] || req.request_type}
                           </span>
                           <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
                         </div>
-                        <span className="text-sm text-slate-600">
+                        <span className="text-sm text-[#5b6a62]">
                           {formatDateTime(req.created_at)}
                         </span>
                       </div>
                       {req.kk_number_input && (
-                        <div className="text-sm font-mono text-slate-700">
+                        <div className="text-sm font-mono text-[#245449]">
                           No. KK: {maskSensitiveNumber(req.kk_number_input)}
                           {req.nik_input ? ` · NIK: ${maskSensitiveNumber(req.nik_input)}` : ""}
                         </div>
                       )}
-                      <p className="text-sm sm:text-base text-slate-700">
+                      <p className="text-sm sm:text-base text-[#245449]">
                         <strong>Keterangan:</strong> {req.reason}
                       </p>
                       {req.review_note && (
@@ -679,7 +725,7 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
                   className={`min-h-10 px-3.5 py-2 rounded-md text-sm font-semibold transition-colors cursor-pointer ${
                     reportVisibilityFilter === opt.id
                       ? "bg-emerald-700 text-white"
-                      : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"
+                      : "bg-white border border-[#d8d2c4] text-[#245449] hover:bg-[#eef8f4]"
                   }`}
                 >
                   {opt.label}
@@ -694,7 +740,7 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
 
           {filteredMyReports.length === 0 ? (
             <Card className="p-8 text-center space-y-3">
-              <p className="text-base text-slate-600">
+              <p className="text-base text-[#5b6a62]">
                 Belum ada laporan atau permohonan surat pada kategori ini.
               </p>
               <div>
@@ -702,7 +748,7 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
               </div>
             </Card>
           ) : (
-            <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-200">
+            <div className="bg-white border border-[#e6e0d4] rounded-lg divide-y divide-[#e6e0d4]">
               {filteredMyReports.map((rep) => {
                 const statusMeta = STATUS_CONFIG[rep.status] || STATUS_CONFIG.Menunggu;
                 return (
@@ -716,8 +762,8 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
                         <span className="font-mono font-bold text-emerald-800">
                           {rep.tracking_code}
                         </span>
-                        <span className="text-slate-400">·</span>
-                        <span className="text-slate-600">{formatDate(rep.created_at)}</span>
+                        <span className="text-[#9aa79e]">·</span>
+                        <span className="text-[#5b6a62]">{formatDate(rep.created_at)}</span>
                         {rep.visibility === "private" && (
                           <Badge variant="warning">
                             <Lock className="w-3.5 h-3.5" />
@@ -728,13 +774,13 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
                       <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
                     </div>
 
-                    <h3 className="text-lg font-bold text-slate-900 leading-snug">{rep.title}</h3>
-                    <p className="text-sm sm:text-base text-slate-700 line-clamp-2 leading-relaxed">
+                    <h3 className="text-lg font-bold text-[#17211c] leading-snug">{rep.title}</h3>
+                    <p className="text-sm sm:text-base text-[#245449] line-clamp-2 leading-relaxed">
                       {rep.description}
                     </p>
 
                     {rep.final_decision && (
-                      <div className="border-l-4 border-emerald-700 bg-emerald-50/40 pl-3.5 py-2 text-sm sm:text-base text-slate-800">
+                      <div className="border-l-4 border-emerald-700 bg-emerald-50/40 pl-3.5 py-2 text-sm sm:text-base text-[#1f3a30]">
                         <strong className="text-emerald-950">Keputusan Akhir:</strong>{" "}
                         {rep.final_decision}
                       </div>
@@ -754,10 +800,10 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
       ) : (
         /* TAB NOTIFIKASI (Daftar Datar Tanpa Kartu-dalam-Kartu) */
         <Card className="overflow-hidden">
-          <div className="px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div className="px-5 sm:px-6 py-4 border-b border-[#e6e0d4] flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg font-bold text-slate-900">Pemberitahuan Pengurus RT</h2>
-              <p className="text-sm text-slate-600">
+              <h2 className="text-lg font-bold text-[#17211c]">Pemberitahuan Pengurus RT</h2>
+              <p className="text-sm text-[#5b6a62]">
                 Pembaruan status laporan, keputusan akhir Ketua RT, dan verifikasi data KK.
               </p>
             </div>
@@ -770,47 +816,116 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
           </div>
 
           {notifications.length === 0 ? (
-            <div className="p-8 text-center text-base text-slate-600">
+            <div className="p-8 text-center text-base text-[#5b6a62]">
               Belum ada notifikasi baru.
             </div>
           ) : (
-            <div className="divide-y divide-slate-200">
+            <div className="divide-y divide-[#e6e0d4]">
               {notifications.map((n) => (
                 <div
                   key={n.id}
                   onClick={() => !n.is_read && handleMarkRead(n.id)}
-                  className={`p-5 sm:px-6 transition-colors cursor-pointer space-y-2 ${
-                    n.is_read
-                      ? "bg-white hover:bg-slate-50"
-                      : "bg-emerald-50/40 border-l-4 border-l-emerald-700 hover:bg-emerald-50/70"
+                  className={`p-5 sm:px-6 flex items-start gap-3.5 transition-colors cursor-pointer ${
+                    n.is_read ? "bg-white hover:bg-[#eef8f4]" : "bg-[#eef8f4] hover:bg-brand-100/60"
                   }`}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-base font-bold text-slate-900">{n.title}</h3>
-                    <span className="text-sm text-slate-600">{formatDateTime(n.created_at)}</span>
+                  <span className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${n.is_read ? "bg-[#f3f0e9] text-[#8a978f]" : "bg-brand-600 text-white"}`}>
+                    <Megaphone className="w-5 h-5" />
+                  </span>
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-base font-bold text-[#17211c] inline-flex items-center gap-2">
+                        {!n.is_read && <span className="w-2 h-2 rounded-full bg-[#e5484d]" />}
+                        {n.title}
+                      </h3>
+                      <span className="text-xs text-[#78867d]">{formatDateTime(n.created_at)}</span>
+                    </div>
+                    <p className="text-sm sm:text-base text-[#245449] leading-relaxed">{n.message}</p>
+                    {n.reference_code && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (!n.is_read) handleMarkRead(n.id);
+                          navigate("track", { code: n.reference_code });
+                        }}
+                        className="inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:underline underline-offset-4 cursor-pointer"
+                      >
+                        Buka Tiket {n.reference_code} <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                   </div>
-                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                    {n.message}
-                  </p>
-                  {n.reference_code && (
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (!n.is_read) handleMarkRead(n.id);
-                        navigate("track", { code: n.reference_code });
-                      }}
-                      className="text-sm font-semibold text-emerald-800 hover:underline underline-offset-4 cursor-pointer"
-                    >
-                      Buka Tiket {n.reference_code} →
-                    </button>
-                  )}
                 </div>
               ))}
             </div>
           )}
         </Card>
       )}
+
+      {/* ===== BOTTOM NAV (mobile) ===== */}
+      <nav
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-xl border-t border-[#e6e0d4] flex items-stretch justify-around px-2"
+        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+        aria-label="Navigasi Portal Warga"
+      >
+        {[
+          { id: "family", label: "Keluarga", icon: Users },
+          { id: "reports", label: "Laporan", icon: FileText }
+        ].map((t) => {
+          const Icon = t.icon;
+          const active = activeTab === t.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setActiveTab(t.id)}
+              className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-2 min-h-16 cursor-pointer active:scale-[0.96] motion-ease ${
+                active ? "text-brand-600" : "text-[#8a978f]"
+              }`}
+            >
+              <Icon className="w-5 h-5" />
+              <span className="text-[11px] font-semibold">{t.label}</span>
+            </button>
+          );
+        })}
+
+        <button
+          type="button"
+          onClick={() => navigate("submit")}
+          className="flex-1 flex flex-col items-center justify-center gap-1 py-2 min-h-16 cursor-pointer active:scale-[0.94] motion-ease"
+          aria-label="Buat laporan baru"
+        >
+          <span className="w-12 h-12 -mt-5 rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-soft-md border-4 border-white">
+            <Plus className="w-6 h-6" />
+          </span>
+          <span className="text-[11px] font-bold text-brand-600 -mt-0.5">Lapor</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigate("track")}
+          className="flex-1 flex flex-col items-center justify-center gap-0.5 py-2 min-h-16 text-[#8a978f] cursor-pointer active:scale-[0.96] motion-ease"
+        >
+          <Search className="w-5 h-5" />
+          <span className="text-[11px] font-semibold">Lacak</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab("notifications")}
+          className={`relative flex-1 flex flex-col items-center justify-center gap-0.5 py-2 min-h-16 cursor-pointer active:scale-[0.96] motion-ease ${
+            activeTab === "notifications" ? "text-brand-600" : "text-[#8a978f]"
+          }`}
+        >
+          <Bell className="w-5 h-5" />
+          {unreadCount > 0 && (
+            <span className="absolute top-1.5 right-1/2 translate-x-3.5 min-w-4 h-4 px-1 rounded-full bg-[#e5484d] text-white text-[10px] font-bold inline-flex items-center justify-center">
+              {unreadCount > 9 ? "9+" : unreadCount}
+            </span>
+          )}
+          <span className="text-[11px] font-semibold">Notif</span>
+        </button>
+      </nav>
 
       {/* Modal Pengajuan Penautan / Perubahan Data Keluarga */}
       <Modal
@@ -895,7 +1010,7 @@ export function CitizenPortalPage({ initialTab = "family", navigate }) {
                 </button>
 
                 {showOptionalNewKk && (
-                  <div className="space-y-4 p-4 rounded-lg bg-slate-50 border border-slate-200">
+                  <div className="space-y-4 p-4 rounded-lg bg-[#eef8f4] border border-[#e6e0d4]">
                     <Input
                       label="Nama Kepala Keluarga"
                       value={reqForm.head_of_family || ""}

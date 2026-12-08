@@ -137,23 +137,23 @@ export function ReportsPage({ navigate }) {
       {/* Header Papan Aspirasi */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-2.5">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#dff1e7] text-[#0b4d36] text-xs font-semibold">
-            <span className="w-2 h-2 rounded-full bg-[#0b4d36]" />
+          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#d9f1e9] text-[#0e7d66] text-xs font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[#0e7d66]" />
             {`Portal Aspirasi & Aduan ${profile.rt_label} ${kelShort}`}
           </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0f261f] tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#17211c] tracking-tight">
             {`Papan Aspirasi Warga ${profile.rt_label}`}
           </h1>
-          <p className="text-sm sm:text-base text-[#526a61] max-w-xl leading-relaxed">
+          <p className="text-sm sm:text-base text-[#5b6a62] max-w-xl leading-relaxed">
             Transparansi usulan perbaikan lingkungan, keluhan fasilitas gang, dan suara warga demi
             lingkungan rukun dan tertata.
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#dceae2] text-xs sm:text-sm font-semibold text-[#0f261f] shadow-2xs self-start md:self-center shrink-0">
-          <span className="w-2 h-2 rounded-full bg-[#0b4d36]" />
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#e6e0d4] text-xs sm:text-sm font-semibold text-[#17211c] shadow-2xs self-start md:self-center shrink-0">
+          <span className="w-2 h-2 rounded-full bg-[#0e7d66]" />
           <span>
-            Total <strong className="text-[#0b4d36]">{pagination.total || totalPublicAll}</strong> Usulan Aktif
+            Total <strong className="text-[#0e7d66]">{pagination.total || totalPublicAll}</strong> Usulan Aktif
           </span>
         </div>
       </div>
@@ -164,14 +164,14 @@ export function ReportsPage({ navigate }) {
           <label htmlFor="public-report-search" className="sr-only">
             Cari aspirasi warga
           </label>
-          <Search className="w-4 h-4 text-[#526a61] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#5b6a62] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             id="public-report-search"
             type="text"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Cari aspirasi warga (contoh: lampu, got, paving)..."
-            className="w-full min-h-11 pl-10 pr-4 py-2 text-sm bg-[#f4faf7] border border-[#dceae2] rounded-xl text-[#0f261f] placeholder:text-[#7c968b] focus:outline-none focus:bg-white focus:border-[#0b4d36]"
+            className="w-full min-h-11 pl-10 pr-4 py-2 text-sm bg-[#eef8f4] border border-[#e6e0d4] rounded-xl text-[#17211c] placeholder:text-[#8a978e] focus:outline-none focus:bg-white focus:border-[#0e7d66]"
           />
         </div>
 
@@ -184,8 +184,8 @@ export function ReportsPage({ navigate }) {
             }}
             className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
               categoryId === ""
-                ? "bg-[#0b4d36] text-white"
-                : "bg-[#f4faf7] text-[#284238] hover:bg-[#e7f4ed]"
+                ? "bg-[#0e7d66] text-white"
+                : "bg-[#eef8f4] text-[#284238] hover:bg-[#d9f1e9]"
             }`}
           >
             Semua ({totalPublicAll || pagination.total})
@@ -204,8 +204,8 @@ export function ReportsPage({ navigate }) {
                 }}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#0b4d36] text-white"
-                    : "bg-[#f4faf7] text-[#284238] hover:bg-[#e7f4ed]"
+                    ? "bg-[#0e7d66] text-white"
+                    : "bg-[#eef8f4] text-[#284238] hover:bg-[#d9f1e9]"
                 }`}
               >
                 {cat.name}
@@ -226,7 +226,7 @@ export function ReportsPage({ navigate }) {
         </div>
       ) : errorMsg ? (
         <Card className="p-8 text-center space-y-4 border-l-4 border-l-rose-700">
-          <p className="text-base font-bold text-[#0f261f]">{errorMsg}</p>
+          <p className="text-base font-bold text-[#17211c]">{errorMsg}</p>
           <Button variant="outline" onClick={() => loadReports(1, false)}>
             <RotateCcw className="w-4 h-4" />
             Muat Ulang
@@ -234,8 +234,8 @@ export function ReportsPage({ navigate }) {
         </Card>
       ) : reports.length === 0 ? (
         <Card className="p-10 text-center space-y-4">
-          <h2 className="text-lg font-bold text-[#0f261f]">Tidak Ada Aspirasi yang Cocok</h2>
-          <p className="text-sm text-[#526a61] max-w-md mx-auto">
+          <h2 className="text-lg font-bold text-[#17211c]">Tidak Ada Aspirasi yang Cocok</h2>
+          <p className="text-sm text-[#5b6a62] max-w-md mx-auto">
             Coba ubah kata kunci pencarian atau pilih kategori lain.
           </p>
           <div className="flex justify-center gap-3">
@@ -259,7 +259,7 @@ export function ReportsPage({ navigate }) {
                 <article
                   key={report.id}
                   onClick={() => setSelectedReport(report)}
-                  className="bg-white border border-[#dceae2] hover:border-[#9ecab3] rounded-2xl p-6 flex flex-col justify-between space-y-5 cursor-pointer transition-all shadow-[0_1px_3px_rgba(11,77,54,0.04)] hover:shadow-[0_6px_20px_rgba(11,77,54,0.08)]"
+                  className="bg-white border border-[#e6e0d4] hover:border-[#8fd4bd] rounded-2xl p-6 flex flex-col justify-between space-y-5 cursor-pointer transition-all shadow-[0_1px_3px_rgba(11,77,54,0.04)] hover:shadow-[0_6px_20px_rgba(11,77,54,0.08)]"
                 >
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -267,21 +267,21 @@ export function ReportsPage({ navigate }) {
                       <Badge variant={statusMeta.variant}>{report.status}</Badge>
                     </div>
 
-                    <div className="text-xs font-medium text-[#6b857a]">
+                    <div className="text-xs font-medium text-[#78867d]">
                       <span className="font-mono font-semibold">{report.tracking_code || `#${report.id}`}</span>{" "}
                       • {formatDate(report.created_at)}
                     </div>
 
-                    <h2 className="text-lg font-extrabold text-[#0f261f] leading-snug">
+                    <h2 className="text-lg font-extrabold text-[#17211c] leading-snug">
                       {report.title}
                     </h2>
 
-                    <p className="text-sm text-[#526a61] line-clamp-2 leading-relaxed">
+                    <p className="text-sm text-[#5b6a62] line-clamp-2 leading-relaxed">
                       {report.description}
                     </p>
 
-                    <div className="flex items-center gap-1.5 text-xs text-[#6b857a] pt-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#0b4d36] shrink-0" />
+                    <div className="flex items-center gap-1.5 text-xs text-[#78867d] pt-1">
+                      <MapPin className="w-3.5 h-3.5 text-[#0e7d66] shrink-0" />
                       <span className="truncate">{report.location}</span>
                     </div>
                   </div>
@@ -293,12 +293,12 @@ export function ReportsPage({ navigate }) {
                     onClick={(e) => handleUpvote(e, report.id)}
                     className={`w-full min-h-10 rounded-xl border text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                       isUpvoted
-                        ? "bg-[#e7f4ed] border-[#0b4d36] text-[#0b4d36]"
-                        : "bg-white border-[#dceae2] text-[#2a4a3d] hover:bg-[#f4faf7] hover:border-[#0b4d36]/40"
+                        ? "bg-[#d9f1e9] border-[#0e7d66] text-[#0e7d66]"
+                        : "bg-white border-[#e6e0d4] text-[#245449] hover:bg-[#eef8f4] hover:border-[#0e7d66]/40"
                     }`}
                   >
                     <ThumbsUp
-                      className="w-3.5 h-3.5 text-[#0b4d36]"
+                      className="w-3.5 h-3.5 text-[#0e7d66]"
                       fill={isUpvoted ? "currentColor" : "none"}
                     />
                     <span>{report.upvotes || 0} Warga Mendukung</span>

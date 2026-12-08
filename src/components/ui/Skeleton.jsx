@@ -1,5 +1,11 @@
 export function Skeleton({ className = "" }) {
-  return <div className={`animate-pulse bg-slate-200/80 rounded-lg ${className}`} />;
+  return (
+    <div
+      className={`relative overflow-hidden rounded-xl bg-[#ece7dd] ${className}`}
+    >
+      <div className="absolute inset-0 -translate-x-full animate-[spi-shimmer_1.6s_infinite] bg-gradient-to-r from-transparent via-white/60 to-transparent" />
+    </div>
+  );
 }
 
 export function PageLoader() {

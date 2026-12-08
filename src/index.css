@@ -5,29 +5,59 @@
    Kanvas bersemu hijau lembut, permukaan kartu putih datar, aksen tunggal emerald-700.
    ============================================================================ */
 :root {
-  --color-primary: #0b4d36;
-  --color-primary-dark: #083d2a;
-  --color-primary-light: #e7f4ed;
+  --color-primary: #0e7d66;
+  --color-primary-dark: #0b6553;
+  --color-primary-light: #d9f1e9;
   --color-accent: #e59f24;
-  --color-secondary: #0f261f;
-  --color-bg: #eff9f4;
+  --color-secondary: #17211c;
+  --color-bg: #faf8f4;
   --color-surface: #ffffff;
-  --color-border: #dceae2;
-  --color-text: #0f261f;
-  --color-text-muted: #526a61;
+  --color-border: #e6e0d4;
+  --color-text: #17211c;
+  --color-text-muted: #5b6a62;
+
+  /* Radius & shadow berlapis lembut */
+  --radius-md: 14px; --radius-lg: 18px; --radius-xl: 22px;
+  --shadow-xs: 0 1px 2px rgba(23, 33, 28, 0.05);
+  --shadow-sm: 0 1px 3px rgba(23, 33, 28, 0.06), 0 1px 2px rgba(23, 33, 28, 0.04);
+  --shadow-md: 0 6px 16px -6px rgba(14, 125, 102, 0.12), 0 2px 6px -2px rgba(23, 33, 28, 0.06);
+  --shadow-lg: 0 18px 40px -16px rgba(14, 125, 102, 0.22), 0 6px 14px -8px rgba(23, 33, 28, 0.08);
+
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --color-brand-50: #eff9f4;
-  --color-brand-100: #d9efe3;
-  --color-brand-500: #15805b;
-  --color-brand-600: #116648;
-  --color-brand-700: #0b4d36;
-  --color-brand-800: #083d2a;
-  --color-brand-900: #062f20;
-  --color-brand-950: #031e14;
+  /* Brand teal-emerald 50–950 */
+  --color-brand-50: #f0faf7;
+  --color-brand-100: #d9f1e9;
+  --color-brand-200: #b2e3d4;
+  --color-brand-300: #80d0ba;
+  --color-brand-400: #49b79b;
+  --color-brand-500: #15936f;
+  --color-brand-600: #0e7d66;
+  --color-brand-700: #0b6553;
+  --color-brand-800: #0c5044;
+  --color-brand-900: #0c4038;
+  --color-brand-950: #052620;
+  /* Accent hangat */
+  --color-accent-400: #f2b24d;
+  --color-accent-500: #e59f24;
+  --color-accent-600: #c9821a;
+  /* Neutral hangat (sand) */
+  --color-sand-50: #faf8f4;
+  --color-sand-100: #f3f1ea;
+  --color-sand-200: #e6e0d4;
+  --color-sand-300: #d8d2c4;
+  --color-sand-400: #a9a593;
+  --color-sand-500: #7b7365;
+  --color-sand-700: #433f38;
+  --color-sand-900: #17211c;
+  /* Semantic */
+  --color-success: #15803d;  --color-success-soft: #e8f5ec;
+  --color-warning: #b45309;  --color-warning-soft: #fdf3df;
+  --color-danger:  #be123c;  --color-danger-soft:  #fdeef0;
+  --color-info:    #1d6fb8;  --color-info-soft:    #e6f1fb;
 }
 
 @layer base {
@@ -42,8 +72,9 @@
     background-color: var(--color-bg);
     color: var(--color-text);
     min-height: 100vh;
-    line-height: 1.55;
+    line-height: 1.65;
   }
+  h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.01em; }
 }
 
 /* Container responsif desktop-first yang rapi pada semua ukuran layar */
@@ -69,3 +100,106 @@
     padding-right: 2rem;
   }
 }
+
+/* ============================================================================
+   PENINGKATAN UX — Ramah lansia, modern, konsisten dengan design system
+   ============================================================================ */
+
+/* Ramah lansia: naikkan skala teks dasar & jarak baca */
+html {
+  font-size: 17px;
+}
+
+/* Target sentuh minimum & transisi halus untuk semua kontrol */
+button, a, [role="button"] {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease,
+    box-shadow .18s ease, transform .08s ease;
+}
+
+/* Umpan balik "ditekan" — warna gelap saat tombol navigasi header ditekan */
+header .nav-btn:active,
+header button:active {
+  transform: translateY(1px);
+}
+header .nav-btn:active {
+  background-color: #084c3f !important;
+  color: #ffffff !important;
+}
+
+/* Fokus keyboard jelas & konsisten (aksesibilitas) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #e59f24;
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+/* Bayangan lembut modern untuk header sticky saat digulir */
+header.sticky {
+  transition: box-shadow .3s ease, background-color .3s ease, backdrop-filter .3s ease;
+}
+header.sticky.is-scrolled {
+  background-color: rgba(11, 101, 83, 0.88);
+  backdrop-filter: saturate(140%) blur(10px);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  box-shadow: 0 10px 30px -14px rgba(5, 38, 32, 0.5);
+}
+
+/* Kartu interaktif terasa "terangkat" saat disentuh */
+.lift-on-hover {
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.lift-on-hover:hover {
+  transform: translateY(-2px);
+}
+.lift-on-hover:active {
+  transform: translateY(0);
+}
+
+/* ============================================================================
+   TIMELESS MODERN — utilitas shadow, motion, & aksesibilitas
+   ============================================================================ */
+.shadow-soft    { box-shadow: var(--shadow-sm); }
+.shadow-soft-md { box-shadow: var(--shadow-md); }
+.shadow-soft-lg { box-shadow: var(--shadow-lg); }
+
+/* Fokus memakai warna brand (lebih tenang dari accent keras) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-primary) 55%, white);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+/* Reveal saat scroll (dipakai komponen Reveal + fallback no-JS) */
+@keyframes spi-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes spi-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Easing standar: cubic-bezier(0.22, 1, 0.36, 1) */
+.motion-ease { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Hormati preferensi pengurangan gerak */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes spi-shimmer { 100% { transform: translateX(100%); } }

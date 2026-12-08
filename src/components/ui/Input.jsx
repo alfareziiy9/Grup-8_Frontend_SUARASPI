@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 
 export function Input({
   label,
@@ -18,23 +19,23 @@ export function Input({
   const resolvedType = canToggle && visible ? "text" : type;
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
       {label && (
-        <label htmlFor={inputId} className="block text-sm sm:text-base font-semibold text-slate-900">
+        <label htmlFor={inputId} className="block text-sm sm:text-base font-semibold text-[#17211c]">
           {label}
-          {required && <span className="text-rose-600 ml-1" aria-hidden="true">*</span>}
+          {required && <span className="text-[#be123c] ml-1" aria-hidden="true">*</span>}
         </label>
       )}
       <div className="relative">
         <input
           id={inputId}
           type={resolvedType}
-          className={`w-full min-h-11 px-3.5 py-2.5 text-base bg-white border rounded-md text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 disabled:bg-slate-100 disabled:text-slate-600 ${
-            canToggle ? "pr-28" : ""
+          className={`w-full min-h-12 px-4 py-3 text-base bg-white border rounded-xl text-[#17211c] placeholder:text-[#9aa79e] transition-all duration-200 focus:outline-none focus:ring-4 disabled:bg-[#f3f1ea] disabled:text-[#5b6a62] ${
+            canToggle ? "pr-12" : ""
           } ${
             error
-              ? "border-rose-500 focus:border-rose-600 focus:ring-rose-200"
-              : "border-slate-300 focus:border-emerald-700 focus:ring-emerald-700/20"
+              ? "border-[#e8a2ae] focus:border-[#be123c] focus:ring-[#be123c]/15"
+              : "border-[#e6e0d4] hover:border-[#d8d2c4] focus:border-brand-600 focus:ring-brand-600/15"
           } ${className}`}
           {...props}
         />
@@ -42,17 +43,18 @@ export function Input({
           <button
             type="button"
             onClick={() => setVisible((v) => !v)}
-            className="absolute right-2 top-1/2 -translate-y-1/2 min-h-9 px-2.5 rounded text-sm font-semibold text-emerald-800 hover:bg-emerald-50 cursor-pointer"
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg text-brand-700 hover:bg-brand-50 inline-flex items-center justify-center cursor-pointer"
+            aria-label={visible ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
           >
-            {visible ? "Sembunyikan" : "Tampilkan"}
+            {visible ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
           </button>
         )}
       </div>
       {!error && hint && (
-        <p className="text-xs sm:text-sm text-[#526a61] leading-snug">{hint}</p>
+        <p className="text-sm text-[#5b6a62] leading-snug">{hint}</p>
       )}
       {error && (
-        <p role="alert" className="text-sm font-semibold text-rose-700">
+        <p role="alert" className="text-sm font-semibold text-[#be123c]">
           {error}
         </p>
       )}

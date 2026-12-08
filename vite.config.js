@@ -3,7 +3,6 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-// Deteksi exact case folder public/ agar aman di Windows maupun Vercel (Linux case-sensitive)
 const rootEntries = fs.readdirSync(process.cwd());
 const resolvedPublicDir = rootEntries.includes("public")
   ? "public"
@@ -16,7 +15,14 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,
-    open: false
+    open: false,
+    proxy: {
+      "/api": {
+        target: "https://api.suaraspi.web.id",
+        changeOrigin: true,
+        secure: true
+      }
+    }
   },
   build: {
     rollupOptions: {

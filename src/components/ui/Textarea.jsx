@@ -12,27 +12,27 @@ export function Textarea({
   const fallbackId = useId();
   const textareaId = id || props.name || fallbackId;
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
       {label && (
-        <label htmlFor={textareaId} className="block text-sm sm:text-base font-semibold text-slate-900">
+        <label htmlFor={textareaId} className="block text-sm sm:text-base font-semibold text-[#17211c]">
           {label}
-          {required && <span className="text-rose-600 ml-1" aria-hidden="true">*</span>}
+          {required && <span className="text-[#be123c] ml-1" aria-hidden="true">*</span>}
         </label>
       )}
       <textarea
         id={textareaId}
-        className={`w-full px-3.5 py-2.5 text-base bg-white border rounded-md text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
+        className={`w-full px-4 py-3 text-base bg-white border rounded-xl text-[#17211c] placeholder:text-[#9aa79e] transition-all duration-200 focus:outline-none focus:ring-4 ${
           error
-            ? "border-rose-500 focus:border-rose-600 focus:ring-rose-200"
-            : "border-slate-300 focus:border-emerald-700 focus:ring-emerald-700/20"
+            ? "border-[#e8a2ae] focus:border-[#be123c] focus:ring-[#be123c]/15"
+            : "border-[#e6e0d4] hover:border-[#d8d2c4] focus:border-brand-600 focus:ring-brand-600/15"
         } ${className}`}
         {...props}
       />
       {!error && hint && (
-        <p className="text-xs sm:text-sm text-[#526a61] leading-snug">{hint}</p>
+        <p className="text-sm text-[#5b6a62] leading-snug">{hint}</p>
       )}
       {error && (
-        <p role="alert" className="text-sm font-semibold text-rose-700">
+        <p role="alert" className="text-sm font-semibold text-[#be123c]">
           {error}
         </p>
       )}
