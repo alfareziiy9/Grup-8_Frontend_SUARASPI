@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { ChevronDown, MapPin, RotateCcw, Search, ThumbsUp } from "lucide-react";
 import { Card } from "../../components/ui/Card";
 import { Badge } from "../../components/ui/Badge";
@@ -11,20 +11,39 @@ import { useRtProfile } from "../../context/RtProfileContext";
 import { useToast } from "../../context/ToastContext";
 import { formatDate, formatKelurahanShort, STATUS_CONFIG } from "../../utils/formatters";
 import { ReportDetailModal } from "./ReportDetailModal";
+import { swrCache } from "../../utils/swrCache";
 
 export function ReportsPage({ navigate }) {
   const { isAdmin, isAuthenticated, user } = useAuth();
   const { profile } = useRtProfile();
   const { showToast } = useToast();
 
-  const [reports, setReports] = useState([]);
-  const [categories, setCategories] = useState([]);
-  const [categoryCounts, setCategoryCounts] = useState({});
-  const [totalPublicAll, setTotalPublicAll] = useState(0);
-  const [pagination, setPagination] = useState({ page: 1, totalPages: 1, total: 0 });
-  const [loading, setLoading] = useState(true);
+  const userScope = user?.id || "guest";
+
+  const [reports, setReports] = useState(
+    () => swrCache.get(`reports:list:${userScope}:p1`)?.reports || []
+  );
+  const [categories, setCategories] = useState(
+    () => swrCache.get("reports:meta")?.categories || []
+  );
+  const [categoryCounts, setCategoryCounts] = useState(
+    () => swrCache.get("reports:meta")?.categoryCounts || {}
+  );
+  const [totalPublicAll, setTotalPublicAll] = useState(
+    () => swrCache.get("reports:meta")?.totalPublicAll || 0
+  );
+  const [pagination, setPagination] = useState(
+    () =>
+      swrCache.get(`reports:list:${userScope}:p1`)?.pagination || {
+        page: 1,
+        totalPages: 1,
+        total: 0
+      }
+  );
+  const [loading, setLoading] = useState(() => !swrCache.get(`reports:list:${userScope}:p1`));
   const [loadingMore, setLoadingMore] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const requestSeqRef = useRef(0);
 
   const [searchInput, setSearchInput] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -43,24 +62,50 @@ export function ReportsPage({ navigate }) {
   }, [searchInput]);
 
   useEffect(() => {
+    let cancelled = false;
     Promise.all([categoryService.getAll(), reportService.getStats()])
       .then(([catsRes, statsRes]) => {
-        setCategories((catsRes.data || []).filter((c) => c.default_visibility !== "private"));
+        if (cancelled) return;
+        const publicCategories = (catsRes.data || []).filter((c) => c.default_visibility !== "private");
         const byCat = statsRes?.data?.byCategory || [];
         const map = {};
         byCat.forEach((c) => {
           map[c.id] = c.count || 0;
         });
+        const totalAll = statsRes?.data?.summary?.total || 0;
+
+        setCategories(publicCategories);
         setCategoryCounts(map);
-        setTotalPublicAll(statsRes?.data?.summary?.total || 0);
+        setTotalPublicAll(totalAll);
+        swrCache.set("reports:meta", {
+          categories: publicCategories,
+          categoryCounts: map,
+          totalPublicAll: totalAll
+        });
       })
       .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const loadReports = useCallback(
     async (targetPage = 1, append = false) => {
-      if (append) setLoadingMore(true);
-      else setLoading(true);
+      const reqId = ++requestSeqRef.current;
+      const isDefaultFirstPage = !append && targetPage === 1 && !categoryId && !debouncedSearch;
+      const listCacheKey = `reports:list:${userScope}:p1`;
+      const cachedList = isDefaultFirstPage ? swrCache.get(listCacheKey) : null;
+
+      if (append) {
+        setLoadingMore(true);
+      } else if (cachedList) {
+        setReports(cachedList.reports || []);
+        setPagination(cachedList.pagination || { page: 1, totalPages: 1, total: 0 });
+        setLoading(false);
+      } else {
+        setLoading(true);
+      }
+
       setErrorMsg("");
       try {
         const res = await reportService.getAll({
@@ -70,22 +115,36 @@ export function ReportsPage({ navigate }) {
           search: debouncedSearch,
           sort: "newest"
         });
+        if (reqId !== requestSeqRef.current) return;
         const nextList = res.data || [];
+        const nextPagination = res.pagination || { page: targetPage, totalPages: 1, total: res.total || 0 };
         setReports((prev) => (append ? [...prev, ...nextList] : nextList));
-        setPagination(res.pagination || { page: targetPage, totalPages: 1, total: res.total || 0 });
+        setPagination(nextPagination);
+
+        if (isDefaultFirstPage) {
+          swrCache.set(listCacheKey, {
+            reports: nextList,
+            pagination: nextPagination
+          });
+        }
       } catch (err) {
-        setErrorMsg(err.message || "Gagal memuat papan aspirasi.");
+        if (reqId !== requestSeqRef.current) return;
+        if (!cachedList) {
+          setErrorMsg(err.message || "Gagal memuat papan aspirasi.");
+        }
       } finally {
-        setLoading(false);
-        setLoadingMore(false);
+        if (reqId === requestSeqRef.current) {
+          setLoading(false);
+          setLoadingMore(false);
+        }
       }
     },
-    [categoryId, debouncedSearch]
+    [categoryId, debouncedSearch, userScope]
   );
 
   useEffect(() => {
     loadReports(1, false);
-  }, [loadReports, user?.id]);
+  }, [loadReports]);
 
   const handleLoadMore = () => {
     if (page >= pagination.totalPages || loadingMore) return;

@@ -6,6 +6,7 @@ import {
   setStoredToken,
   clearStoredToken
 } from "../services/apiClient";
+import { swrCache } from "../utils/swrCache";
 
 const AuthContext = createContext(null);
 const MANAGER_ROLES = ["admin", "ketua_rt", "sekretaris_rt", "kepala_desa"];
@@ -17,6 +18,7 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(() => {
     clearStoredToken();
+    swrCache.invalidateByPrefix("reports:");
     setUser(null);
     setUnreadNotifications(0);
   }, []);

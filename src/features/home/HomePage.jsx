@@ -37,6 +37,7 @@ import {
 } from "../../utils/formatters";
 import { ReportDetailModal } from "../reports/ReportDetailModal";
 import { Reveal, Stagger, StaggerItem, CountUp } from "../../components/ui/Motion";
+import { swrCache } from "../../utils/swrCache";
 
 const THREE_STEPS = [
   {
@@ -119,41 +120,69 @@ export function HomePage({ navigate }) {
   const { isAdmin, isAuthenticated, user } = useAuth();
   const { profile } = useRtProfile();
   const { showToast } = useToast();
-  const [recentReports, setRecentReports] = useState([]);
-  const [featuredReport, setFeaturedReport] = useState(null);
-  const [stats, setStats] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const userScope = user?.id || "guest";
+  const [recentReports, setRecentReports] = useState(
+    () => swrCache.get(`reports:home:${userScope}`)?.recentReports || []
+  );
+  const [featuredReport, setFeaturedReport] = useState(() => {
+    const cached = swrCache.get(`reports:home:${userScope}`);
+    return cached?.featuredReport || cached?.recentReports?.[0] || null;
+  });
+  const [stats, setStats] = useState(
+    () => swrCache.get(`reports:home:${userScope}`)?.stats || null
+  );
+  const [loading, setLoading] = useState(() => !swrCache.get(`reports:home:${userScope}`));
   const [selectedReport, setSelectedReport] = useState(null);
   const [upvotingId, setUpvotingId] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
-    const loadOverview = async () => {
+    const cacheKey = `reports:home:${userScope}`;
+    const cached = swrCache.get(cacheKey);
+
+    if (cached) {
+      setRecentReports(cached.recentReports || []);
+      setFeaturedReport(cached.featuredReport || cached.recentReports?.[0] || null);
+      if (cached.stats) setStats(cached.stats);
+      setLoading(false);
+    } else {
       setLoading(true);
+    }
+
+    const loadOverview = async () => {
       try {
-        const reportsRes = await reportService.getAll({ limit: 3, sort: "newest" });
-        const list = reportsRes.data || [];
+        const [reportsResult, statsResult] = await Promise.allSettled([
+          reportService.getAll({ limit: 3, sort: "newest" }),
+          reportService.getStats()
+        ]);
         if (cancelled) return;
-        setRecentReports(list);
 
-        reportService
-          .getStats({ scope: "all" })
-          .then((st) => {
-            if (!cancelled) setStats(st?.data || null);
-          })
-          .catch(() => {});
+        let nextRecent = cached?.recentReports || [];
+        let nextFeatured = cached?.featuredReport || nextRecent[0] || null;
+        let nextStats = cached?.stats || null;
 
-        if (list[0]?.id) {
-          try {
-            const detailRes = await reportService.getById(list[0].id);
-            if (!cancelled) setFeaturedReport(detailRes.data || list[0]);
-          } catch {
-            if (!cancelled) setFeaturedReport(list[0]);
-          }
+        if (reportsResult.status === "fulfilled") {
+          nextRecent = reportsResult.value?.data || [];
+          nextFeatured = nextRecent[0] || null;
+          setRecentReports(nextRecent);
+          setFeaturedReport(nextFeatured);
+        } else {
+          console.warn("Gagal memuat ringkasan beranda:", reportsResult.reason?.message);
         }
-      } catch (err) {
-        console.warn("Gagal memuat ringkasan beranda:", err.message);
+
+        if (statsResult.status === "fulfilled") {
+          nextStats = statsResult.value?.data || null;
+          setStats(nextStats);
+        }
+
+        if (reportsResult.status === "fulfilled" || statsResult.status === "fulfilled") {
+          swrCache.set(cacheKey, {
+            recentReports: nextRecent,
+            featuredReport: nextFeatured,
+            stats: nextStats
+          });
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -162,7 +191,7 @@ export function HomePage({ navigate }) {
     return () => {
       cancelled = true;
     };
-  }, [user?.id]);
+  }, [userScope]);
 
   const handleUpvote = async (e, reportId) => {
     e.stopPropagation();
@@ -203,13 +232,14 @@ export function HomePage({ navigate }) {
   const previewStatus = preview ? STATUS_CONFIG[preview.status] || STATUS_CONFIG.Menunggu : null;
   const previewStep = previewStatus?.stepIndex ?? 0;
   const latestResponse = preview?.responses?.[preview.responses.length - 1];
+  const statsSummary = stats?.summary || stats || {};
 
   const EASE = [0.22, 1, 0.36, 1];
 
   const STAT_ITEMS = [
-    { n: stats?.total ?? 0, label: "Aspirasi warga masuk", icon: Megaphone, suffix: "" },
-    { n: stats?.selesai ?? 0, label: "Laporan selesai ditangani", icon: CheckCircle2, suffix: "" },
-    { n: stats?.dalam_proses ?? stats?.diproses ?? 0, label: "Sedang ditindaklanjuti", icon: Clock, suffix: "" },
+    { n: statsSummary.total ?? 0, label: "Aspirasi warga masuk", icon: Megaphone, suffix: "" },
+    { n: statsSummary.selesai ?? 0, label: "Laporan selesai ditangani", icon: CheckCircle2, suffix: "" },
+    { n: statsSummary.dalam_proses ?? statsSummary.diproses ?? 0, label: "Sedang ditindaklanjuti", icon: Clock, suffix: "" },
     { n: 100, label: "Terbuka & transparan", icon: ShieldCheck, suffix: "%" }
   ];
 
@@ -300,9 +330,9 @@ export function HomePage({ navigate }) {
           {/* kanan: kartu pelacakan live yang "mengambang" */}
           <div className="lg:col-span-6">
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: EASE, delay: 0.15 }}
+              transition={{ duration: 0.3, ease: EASE, delay: 0 }}
               className="relative"
             >
               {/* chip statistik mengambang */}
@@ -312,7 +342,7 @@ export function HomePage({ navigate }) {
                 </span>
                 <div className="leading-tight">
                   <div className="text-lg font-extrabold text-[#17211c]">
-                    <CountUp value={stats?.selesai ?? 0} />
+                    <CountUp value={statsSummary.selesai ?? 0} />
                   </div>
                   <div className="text-[11px] text-[#5b6a62] font-medium">Laporan selesai</div>
                 </div>
@@ -368,7 +398,7 @@ export function HomePage({ navigate }) {
                       <Info className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
                       <div className="text-xs leading-relaxed text-[#245449]">
                         <div className="font-bold text-brand-700 mb-0.5">Catatan {profile.ketua_rt_name || "Ketua RT"}:</div>
-                        <p className="line-clamp-3">&ldquo;{preview.final_decision || latestResponse?.response || preview.description}&rdquo;</p>
+                        <p className="line-clamp-3">&ldquo;{preview.final_decision || preview.latest_response || latestResponse?.response || preview.description}&rdquo;</p>
                       </div>
                     </div>
                   </>

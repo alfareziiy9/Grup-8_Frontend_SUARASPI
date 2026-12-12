@@ -1,4 +1,5 @@
 import { apiClient } from "./apiClient";
+import { swrCache } from "../utils/swrCache";
 
 const buildQuery = (params = {}) => {
   const searchParams = new URLSearchParams();
@@ -16,8 +17,9 @@ export const reportService = {
   getStats: (params = {}) => apiClient.get(`/reports/stats${buildQuery(params)}`),
   getById: (id) => apiClient.get(`/reports/${id}`),
   trackByCode: (code) => apiClient.get(`/reports/track/${encodeURIComponent(code.trim())}`),
-  create: (payload) => {
+  create: async (payload) => {
     const photos = Array.isArray(payload?.photos) ? payload.photos.filter((f) => f instanceof File) : [];
+    let res;
     if (photos.length > 0) {
       const formData = new FormData();
       Object.entries(payload).forEach(([key, val]) => {
@@ -25,20 +27,36 @@ export const reportService = {
         formData.append(key, typeof val === "boolean" ? String(val) : String(val));
       });
       photos.slice(0, 2).forEach((file) => formData.append("photos", file));
-      return apiClient.post("/reports", formData, { timeoutMs: 30000 });
+      res = await apiClient.post("/reports", formData, { timeoutMs: 30000 });
+    } else {
+      const cleanPayload = { ...payload };
+      delete cleanPayload.photos;
+      res = await apiClient.post("/reports", cleanPayload);
     }
-    const cleanPayload = { ...payload };
-    delete cleanPayload.photos;
-    return apiClient.post("/reports", cleanPayload);
+    swrCache.invalidateByPrefix("reports:");
+    return res;
   },
-  update: (id, payload) => apiClient.put(`/reports/${id}`, payload),
-  upvote: (id) => apiClient.patch(`/reports/${id}/upvote`),
-  remove: (id) => apiClient.delete(`/reports/${id}`),
-  addResponse: (id, payload) => {
+  update: async (id, payload) => {
+    const res = await apiClient.put(`/reports/${id}`, payload);
+    swrCache.invalidateByPrefix("reports:");
+    return res;
+  },
+  upvote: async (id) => {
+    const res = await apiClient.patch(`/reports/${id}/upvote`);
+    swrCache.invalidateByPrefix("reports:");
+    return res;
+  },
+  remove: async (id) => {
+    const res = await apiClient.delete(`/reports/${id}`);
+    swrCache.invalidateByPrefix("reports:");
+    return res;
+  },
+  addResponse: async (id, payload) => {
     const afterPhotos = Array.isArray(payload?.after_photos)
       ? payload.after_photos.filter((f) => f instanceof File)
       : [];
     const hasAttachment = payload?.attachment instanceof File;
+    let res;
 
     if (hasAttachment || afterPhotos.length > 0) {
       const formData = new FormData();
@@ -54,12 +72,15 @@ export const reportService = {
         formData.append("attachment", payload.attachment);
       }
       afterPhotos.slice(0, 2).forEach((file) => formData.append("after_photos", file));
-      return apiClient.post(`/reports/${id}/responses`, formData, { timeoutMs: 30000 });
+      res = await apiClient.post(`/reports/${id}/responses`, formData, { timeoutMs: 30000 });
+    } else {
+      const cleanPayload = { ...payload };
+      delete cleanPayload.after_photos;
+      delete cleanPayload.attachment;
+      res = await apiClient.post(`/reports/${id}/responses`, cleanPayload);
     }
-    const cleanPayload = { ...payload };
-    delete cleanPayload.after_photos;
-    delete cleanPayload.attachment;
-    return apiClient.post(`/reports/${id}/responses`, cleanPayload);
+    swrCache.invalidateByPrefix("reports:");
+    return res;
   },
   getAttachmentUrlById: (reportId, responseId, download = false) =>
     apiClient.get(
